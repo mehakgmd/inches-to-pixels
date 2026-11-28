@@ -6,7 +6,7 @@ import { INFO_PATH, PAGE_PATH, type InfoKey, type PageKey } from "../../lib/hubs
 const PATHS: Record<string, string> = { ...PAGE_PATH, ...INFO_PATH } satisfies Record<PageKey | InfoKey, string>;
 
 /**
- * Text with internal links written as [words](page), where page is a page key such as "print" or "dpi".
+ * Text with internal links written as [words](page), where page is a page key such as "print" or "sizes".
  * Each link opens that page in the current language. Unknown keys are left as plain words.
  */
 export default function LinkedText({ text, locale }: { text: string; locale: Locale }) {

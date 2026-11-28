@@ -6,7 +6,7 @@
  * {name} marks a value filled in by the page.
  */
 import type { HubText, InfoText } from "../../lib/hubs";
-import { chartHub, dpiTable, homeTable, printTable, sizesHub, softwareTable } from "../build";
+import { chartHub, homeTable, printTable, sizesHub, softwareTable } from "../build";
 
 const sizeLabels = [
   "8.5 × 11 inches (Letter)",
@@ -24,7 +24,6 @@ const ui = {
   common: {
     pageNames: {
       home: "Home",
-      dpi: "DPI",
       software: "Software",
       print: "Print & photo",
       sizes: "Sizes",
@@ -524,7 +523,7 @@ const content = {
               type: "list",
               items: [
                 "An inches to pixels converter for single lengths and full width × height sizes.",
-                "Calculators for DPI and PPI, software, printing and photos, and common paper sizes.",
+                "Calculators for software, printing and photos, and common paper sizes.",
                 "Reference tables and a full conversion chart from 1/8 inch to 96 inches.",
                 "Clear explanations of PPI, DPI and CSS pixels, with worked examples.",
               ],
@@ -665,181 +664,6 @@ const content = {
     } as InfoText,
   },
   hubs: {
-    // Content: Content/Inches to Pixels by DPI Content.docx
-    dpi: {
-      nav: "DPI",
-      h1: "Inches to Pixels DPI Converter",
-      seoTitle: "Inches to Pixels DPI Converter | Calculate Print Size",
-      description:
-        "Convert inches to pixels with DPI for your project. Use the formula, worked examples, and a 72–600 DPI reference table to check image dimensions for print.",
-      answer:
-        "Calculate pixel dimensions from a physical measurement and your chosen resolution. Multiply inches by the specified DPI: at 300 DPI, 4 inches equals 1,200 pixels.",
-      introNotes: [
-        "For this conversion, DPI means the target image pixel density, technically called PPI. Use the resolution required for your project; there is no single pixel value for an inch.",
-      ],
-      sections: [
-        {
-          heading: "How to convert inches to pixels",
-          blocks: [
-            {
-              type: "steps",
-              items: [
-                "Enter the physical length in inches.",
-                "Enter the target resolution. For print work, use the image resolution requested by your print provider.",
-                "Multiply the inches by that resolution to find the pixel length.",
-                "For an image, calculate width and height separately using the same resolution.",
-              ],
-            },
-            {
-              type: "note",
-              text: "Keep the original width-to-height ratio when converting an existing design. Changing that ratio requires cropping or stretching.",
-            },
-          ],
-        },
-        {
-          heading: "Formula and worked examples",
-          blocks: [
-            { type: "math", lines: ["Pixels = Inches × DPI"], large: true },
-            { type: "p", text: "Here:" },
-            {
-              type: "list",
-              items: [
-                "Pixels is the digital length in pixels, abbreviated px.",
-                "Inches is the intended physical length.",
-                "DPI is the chosen conversion value, interpreted as image pixels per inch.",
-              ],
-            },
-            { type: "p", text: "For a rectangular image:" },
-            {
-              type: "math",
-              lines: ["Width in pixels = Width in inches × DPI", "Height in pixels = Height in inches × DPI"],
-            },
-            {
-              type: "sub",
-              heading: "An 8 × 10-inch image at 300 DPI",
-              blocks: [
-                { type: "p", text: "If your project requires 300 PPI:" },
-                { type: "math", lines: ["Width: 8 × 300 = 2,400 px", "Height: 10 × 300 = 3,000 px"] },
-                { type: "p", text: "The required dimensions are 2,400 × 3,000 pixels. These results are exact." },
-              ],
-            },
-            {
-              type: "sub",
-              heading: "A 2.5-inch length at 96 DPI",
-              blocks: [
-                { type: "math", lines: ["2.5 × 96 = 240 px"] },
-                {
-                  type: "p",
-                  text: "At a specified density of 96 pixels per inch, 2.5 inches corresponds to exactly 240 pixels. The same length at another density produces a different result.",
-                },
-              ],
-            },
-            {
-              type: "sub",
-              heading: "A fractional result at 150 DPI",
-              blocks: [
-                { type: "math", lines: ["1.23 × 150 = 184.5 px"] },
-                {
-                  type: "p",
-                  text: "A raster image needs whole-pixel dimensions. Rounding to the nearest whole pixel, with half values rounded up, gives 185 px.",
-                },
-              ],
-            },
-            {
-              type: "note",
-              text: "Round only the final result. If a production specification sets a minimum pixel count, round upward. Rounding width and height independently can slightly alter the aspect ratio, so check the final dimensions when precise proportions matter.",
-            },
-          ],
-        },
-        {
-          heading: "Inches-to-pixels reference table",
-          blocks: [
-            {
-              type: "p",
-              text: "All values below are exact. The DPI column represents the target image density in PPI for this calculation.",
-            },
-            {
-              type: "table",
-              caption: "Pixels for 1, 4 and 6 inches at 72 to 600 DPI",
-              table: dpiTable("en", {
-                corner: "Specified DPI",
-                cols: ["1 inch", "4 inches", "6 inches"],
-                row: "{dpi} DPI",
-                cell: "{px} px",
-              }),
-            },
-            {
-              type: "p",
-              text: "For example, a 4 × 6-inch image at 300 DPI requires 1,200 × 1,800 pixels. At 72 DPI, the same physical size corresponds to 288 × 432 pixels.",
-            },
-          ],
-        },
-        {
-          heading: "Choose the right resolution for the job",
-          blocks: [
-            {
-              type: "sub",
-              heading: "DPI and PPI describe different things",
-              blocks: [
-                {
-                  type: "p",
-                  text: "PPI means pixels per inch: the image pixels assigned to each inch of output. DPI means dots per inch: the dots a printer can produce. These are distinct measurements.",
-                },
-                {
-                  type: "p",
-                  text: "When a print specification uses “300 DPI” to request a 300 PPI image, use 300 in the calculation. Do not substitute a printer’s hardware DPI rating for the required image PPI.",
-                },
-              ],
-            },
-            {
-              type: "sub",
-              heading: "Physical size and pixel dimensions work together",
-              blocks: [
-                {
-                  type: "p",
-                  text: "Inches describe physical size; pixel dimensions describe the image’s digital width and height. At a fixed physical size, a higher target PPI requires more pixels.",
-                },
-                {
-                  type: "p",
-                  text: "Changing an existing image’s resolution setting without resampling does not add pixels. It changes the relationship between its print size and pixel density. Resampling changes the pixel count, so calculating a larger target alone does not improve the source image.",
-                },
-              ],
-            },
-            {
-              type: "sub",
-              heading: "Screen measurements need context",
-              blocks: [
-                {
-                  type: "p",
-                  text: "Do not assume every screen has 72 or 96 physical pixels per inch. CSS defines 1 inch as 96 CSS pixels, but CSS pixels are not necessarily individual device pixels or a literal physical measurement on a screen.",
-                },
-                {
-                  type: "p",
-                  text: "For an image upload, follow the destination’s required pixel dimensions. For printing, follow its physical-size and image-resolution requirements.",
-                },
-              ],
-            },
-          ],
-        },
-      ],
-      faq: [
-        {
-          question: "How do I use this as a 300 DPI calculator?",
-          answer:
-            "Use 300 as the target resolution and multiply each inch measurement by 300. For example, a 5 × 7-inch image requires 1,500 × 2,100 pixels at 300 PPI.",
-        },
-        {
-          question: "Can I convert inches to pixels without knowing the DPI?",
-          answer:
-            "There is no unique answer without a target pixel density. A 2-inch length corresponds to 144 pixels at 72 PPI, 192 pixels at 96 PPI, or 600 pixels at 300 PPI.",
-        },
-        {
-          question: "Should I include bleed in the dimensions?",
-          answer:
-            "If your print provider requires bleed, calculate from the full artwork size including that bleed. For example, a 4 × 6-inch design with 0.125-inch bleed on every side becomes 4.25 × 6.25 inches. At 300 PPI, that is 1,275 × 1,875 pixels. Use your provider’s actual bleed specification.",
-        },
-      ],
-    } as HubText,
     // Content: Content/Inches to Pixels in Software.docx
     software: {
       nav: "Software",

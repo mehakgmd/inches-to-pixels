@@ -1,6 +1,6 @@
 /** Italian (Italiano). Same shape as en.ts. */
 import type { HubText, InfoText } from "../../lib/hubs";
-import { chartHub, dpiTable, homeTable, printTable, sizesHub, softwareTable } from "../build";
+import { chartHub, homeTable, printTable, sizesHub, softwareTable } from "../build";
 import type { Messages } from "./en";
 
 const sizeLabels = [
@@ -18,7 +18,7 @@ const sizeLabels = [
 export const it: Messages = {
   ui: {
     common: {
-      pageNames: { home: "Home", dpi: "DPI", software: "Software", print: "Stampa e foto", sizes: "Formati", chart: "Tabella" },
+      pageNames: { home: "Home", software: "Software", print: "Stampa e foto", sizes: "Formati", chart: "Tabella" },
       quality: { archival: "Qualità di stampa d’archivio", proof: "Qualità di prova di stampa", screen: "Risoluzione schermo" },
       qualityInline: { archival: "qualità di stampa d’archivio", proof: "qualità di prova di stampa", screen: "risoluzione schermo" },
       copied: "Copiato!",
@@ -482,7 +482,7 @@ export const it: Messages = {
                 type: "list",
                 items: [
                   "Un convertitore da pollici a pixel per lunghezze singole e dimensioni complete larghezza × altezza.",
-                  "Calcolatori per DPI e PPI, software, stampa e foto, e formati di carta comuni.",
+                  "Calcolatori per software, stampa e foto, e formati di carta comuni.",
                   "Tabelle di riferimento e una tabella di conversione completa da 1/8 a 96 pollici.",
                   "Spiegazioni chiare su PPI, DPI e pixel CSS, con esempi svolti.",
                 ],
@@ -623,180 +623,6 @@ export const it: Messages = {
       } as InfoText,
     },
     hubs: {
-      dpi: {
-        nav: "DPI",
-        h1: "Convertitore da pollici a pixel in base ai DPI",
-        seoTitle: "Convertitore pollici-pixel DPI | Calcola la dimensione di stampa",
-        description:
-          "Converti pollici in pixel con i DPI del tuo progetto. Formula, esempi svolti e una tabella da 72 a 600 DPI per verificare le dimensioni d’immagine per la stampa.",
-        answer:
-          "Calcola le dimensioni in pixel partendo da una misura fisica e dalla risoluzione scelta. Moltiplica i pollici per i DPI indicati: a 300 DPI, 4 pollici corrispondono a 1.200 pixel.",
-        introNotes: [
-          "In questa conversione, DPI indica la densità di pixel dell’immagine di destinazione, tecnicamente chiamata PPI. Usa la risoluzione richiesta dal progetto: un pollice non ha un unico valore in pixel.",
-        ],
-        sections: [
-          {
-            heading: "Come convertire pollici in pixel",
-            blocks: [
-              {
-                type: "steps",
-                items: [
-                  "Inserisci la lunghezza fisica in pollici.",
-                  "Inserisci la risoluzione di destinazione. Per la stampa, usa la risoluzione d’immagine richiesta dallo stampatore.",
-                  "Moltiplica i pollici per quella risoluzione per ottenere la lunghezza in pixel.",
-                  "Per un’immagine, calcola larghezza e altezza separatamente con la stessa risoluzione.",
-                ],
-              },
-              {
-                type: "note",
-                text: "Quando converti un progetto esistente, mantieni il rapporto originale tra larghezza e altezza. Cambiarlo richiede di ritagliare o deformare.",
-              },
-            ],
-          },
-          {
-            heading: "Formula ed esempi svolti",
-            blocks: [
-              { type: "math", lines: ["Pixel = Pollici × DPI"], large: true },
-              { type: "p", text: "Dove:" },
-              {
-                type: "list",
-                items: [
-                  "Pixel è la lunghezza digitale in pixel, abbreviata px.",
-                  "Pollici è la lunghezza fisica prevista.",
-                  "DPI è il valore di conversione scelto, inteso come pixel d’immagine per pollice.",
-                ],
-              },
-              { type: "p", text: "Per un’immagine rettangolare:" },
-              {
-                type: "math",
-                lines: ["Larghezza in pixel = Larghezza in pollici × DPI", "Altezza in pixel = Altezza in pollici × DPI"],
-              },
-              {
-                type: "sub",
-                heading: "Un’immagine di 8 × 10 pollici a 300 DPI",
-                blocks: [
-                  { type: "p", text: "Se il progetto richiede 300 PPI:" },
-                  { type: "math", lines: ["Larghezza: 8 × 300 = 2.400 px", "Altezza: 10 × 300 = 3.000 px"] },
-                  { type: "p", text: "Le dimensioni necessarie sono 2.400 × 3.000 pixel. Questi risultati sono esatti." },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Una lunghezza di 2,5 pollici a 96 DPI",
-                blocks: [
-                  { type: "math", lines: ["2,5 × 96 = 240 px"] },
-                  {
-                    type: "p",
-                    text: "Con una densità di 96 pixel per pollice, 2,5 pollici corrispondono esattamente a 240 pixel. La stessa lunghezza con un’altra densità dà un risultato diverso.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Un risultato decimale a 150 DPI",
-                blocks: [
-                  { type: "math", lines: ["1,23 × 150 = 184,5 px"] },
-                  {
-                    type: "p",
-                    text: "Un’immagine raster richiede pixel interi. Arrotondando al pixel intero più vicino, con le metà per eccesso, si ottengono 185 px.",
-                  },
-                ],
-              },
-              {
-                type: "note",
-                text: "Arrotonda solo il risultato finale. Se una specifica di produzione fissa un numero minimo di pixel, arrotonda per eccesso. Arrotondare larghezza e altezza separatamente può alterare leggermente le proporzioni: controlla le dimensioni finali quando le proporzioni esatte contano.",
-              },
-            ],
-          },
-          {
-            heading: "Tabella di riferimento da pollici a pixel",
-            blocks: [
-              {
-                type: "p",
-                text: "Tutti i valori sono esatti. La colonna DPI rappresenta la densità d’immagine di destinazione in PPI per questo calcolo.",
-              },
-              {
-                type: "table",
-                caption: "Pixel per 1, 4 e 6 pollici da 72 a 600 DPI",
-                table: dpiTable("it", {
-                  corner: "DPI indicati",
-                  cols: ["1 pollice", "4 pollici", "6 pollici"],
-                  row: "{dpi} DPI",
-                  cell: "{px} px",
-                }),
-              },
-              {
-                type: "p",
-                text: "Per esempio, un’immagine di 4 × 6 pollici a 300 DPI richiede 1.200 × 1.800 pixel. A 72 DPI la stessa dimensione fisica corrisponde a 288 × 432 pixel.",
-              },
-            ],
-          },
-          {
-            heading: "Scegli la risoluzione giusta per il lavoro",
-            blocks: [
-              {
-                type: "sub",
-                heading: "DPI e PPI indicano cose diverse",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "PPI significa pixel per pollice: i pixel d’immagine assegnati a ogni pollice di output. DPI significa punti per pollice: i punti che una stampante può produrre. Sono misure distinte.",
-                  },
-                  {
-                    type: "p",
-                    text: "Quando una specifica di stampa scrive «300 DPI» per chiedere un’immagine a 300 PPI, usa 300 nel calcolo. Non sostituire i PPI d’immagine richiesti con la risoluzione DPI hardware della stampante.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Dimensione fisica e dimensioni in pixel vanno insieme",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "I pollici descrivono la dimensione fisica; le dimensioni in pixel descrivono larghezza e altezza digitali dell’immagine. A parità di dimensione fisica, PPI di destinazione più alti richiedono più pixel.",
-                  },
-                  {
-                    type: "p",
-                    text: "Cambiare la risoluzione di un’immagine esistente senza ricampionare non aggiunge pixel. Cambia il rapporto tra dimensione di stampa e densità di pixel. Il ricampionamento cambia il numero di pixel, quindi calcolare un obiettivo più grande non migliora da solo l’immagine di partenza.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Le misure a schermo richiedono contesto",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "Non dare per scontato che ogni schermo abbia 72 o 96 pixel fisici per pollice. Il CSS definisce 1 pollice come 96 pixel CSS, ma i pixel CSS non sono necessariamente singoli pixel del dispositivo né una misura fisica reale sullo schermo.",
-                  },
-                  {
-                    type: "p",
-                    text: "Per caricare un’immagine, segui le dimensioni in pixel richieste dalla destinazione. Per la stampa, segui i requisiti di dimensione fisica e risoluzione d’immagine.",
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-        faq: [
-          {
-            question: "Come lo uso come calcolatore a 300 DPI?",
-            answer:
-              "Imposta 300 come risoluzione di destinazione e moltiplica ogni misura in pollici per 300. Per esempio, un’immagine di 5 × 7 pollici richiede 1.500 × 2.100 pixel a 300 PPI.",
-          },
-          {
-            question: "Posso convertire pollici in pixel senza conoscere i DPI?",
-            answer:
-              "Senza una densità di pixel di destinazione non c’è una risposta unica. Una lunghezza di 2 pollici corrisponde a 144 pixel a 72 PPI, 192 pixel a 96 PPI o 600 pixel a 300 PPI.",
-          },
-          {
-            question: "Devo includere l’abbondanza nelle dimensioni?",
-            answer:
-              "Se lo stampatore richiede l’abbondanza, calcola dalla dimensione totale del lavoro compresa l’abbondanza. Per esempio, un progetto di 4 × 6 pollici con 0,125 pollici di abbondanza per lato diventa 4,25 × 6,25 pollici. A 300 PPI sono 1.275 × 1.875 pixel. Usa la specifica di abbondanza reale del tuo stampatore.",
-          },
-        ],
-      } as HubText,
       software: {
         nav: "Software",
         h1: "Da pollici a pixel nei software",

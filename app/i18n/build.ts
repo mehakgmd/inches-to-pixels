@@ -5,7 +5,6 @@
 import type { Locale } from "./config";
 import { fill, numberFormat } from "./format";
 import {
-  CALC_DPIS,
   CHART_HIGHLIGHTS,
   CHART_VALUES,
   COMMON_SIZES,
@@ -16,19 +15,6 @@ import {
 } from "../lib/hubs";
 
 /* ---------- tables used inside written content ---------- */
-
-/** DPI page: 1, 4 and 6 inches at every calculator DPI. `row` and `cell` use {dpi} and {px}. */
-export function dpiTable(locale: Locale, t: { corner: string; cols: [string, string, string]; row: string; cell: string }): Table {
-  const f = numberFormat(locale);
-  return {
-    corner: t.corner,
-    cols: t.cols,
-    rows: CALC_DPIS.map((d) => ({
-      label: fill(t.row, { dpi: d }),
-      cells: [1, 4, 6].map((i) => fill(t.cell, { px: f.px(i, d) })),
-    })),
-  };
-}
 
 /** Software page: 1–8 inches at 96, 150 and 300 PPI. */
 export function softwareTable(locale: Locale, t: { corner: string; cols: [string, string, string] }): Table {

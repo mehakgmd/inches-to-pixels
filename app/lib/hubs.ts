@@ -3,7 +3,7 @@
  * The words live in app/i18n/messages/<language>.ts; app/i18n/content.ts joins the two.
  */
 
-export type HubKey = "dpi" | "software" | "print" | "sizes" | "chart";
+export type HubKey = "software" | "print" | "sizes" | "chart";
 
 export interface Table {
   corner: string;
@@ -133,10 +133,9 @@ export const HOME = {
 
 /* ---------- the topic pages ---------- */
 
-export const HUB_KEYS: HubKey[] = ["dpi", "software", "print", "sizes", "chart"];
+export const HUB_KEYS: HubKey[] = ["software", "print", "sizes", "chart"];
 
 export const HUB_CONFIG: Record<HubKey, Pick<Hub, "path" | "calc" | "showRelated">> = {
-  dpi: { path: "/inches-to-pixels-dpi-converter/", showRelated: false, calc: { mode: "in", w: 4, h: 6, dpi: 300 } },
   software: { path: "/inches-to-pixels-software/", calc: { mode: "in", w: 4, h: 6, dpi: 300 } },
   print: { path: "/inches-to-pixels-for-print-and-photos/", calc: { mode: "in", w: 6, h: 4, dpi: 300 } },
   sizes: { path: "/common-sizes-in-pixels/", calc: { mode: "in", w: 8.5, h: 11, dpi: 300, presets: true } },
@@ -145,12 +144,6 @@ export const HUB_CONFIG: Record<HubKey, Pick<Hub, "path" | "calc" | "showRelated
 
 /** Section ids per page, in section order. Kept in English so links and anchors work in every language. */
 export const SECTION_IDS: Record<HubKey, string[]> = {
-  dpi: [
-    "how-to-convert-inches-to-pixels",
-    "formula-and-worked-examples",
-    "inches-to-pixels-reference-table",
-    "choose-the-right-resolution-for-the-job",
-  ],
   software: [
     "how-to-convert-your-dimensions",
     "formula-and-examples",

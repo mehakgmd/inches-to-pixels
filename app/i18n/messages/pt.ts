@@ -1,6 +1,6 @@
 /** Portuguese (Português). Same shape as en.ts. */
 import type { HubText, InfoText } from "../../lib/hubs";
-import { chartHub, dpiTable, homeTable, printTable, sizesHub, softwareTable } from "../build";
+import { chartHub, homeTable, printTable, sizesHub, softwareTable } from "../build";
 import type { Messages } from "./en";
 
 const sizeLabels = [
@@ -18,7 +18,7 @@ const sizeLabels = [
 export const pt: Messages = {
   ui: {
     common: {
-      pageNames: { home: "Início", dpi: "DPI", software: "Software", print: "Impressão e foto", sizes: "Tamanhos", chart: "Tabela" },
+      pageNames: { home: "Início", software: "Software", print: "Impressão e foto", sizes: "Tamanhos", chart: "Tabela" },
       quality: { archival: "Qualidade de impressão de arquivo", proof: "Qualidade de prova de impressão", screen: "Resolução de ecrã" },
       qualityInline: { archival: "qualidade de impressão de arquivo", proof: "qualidade de prova de impressão", screen: "resolução de ecrã" },
       copied: "Copiado!",
@@ -482,7 +482,7 @@ export const pt: Messages = {
                 type: "list",
                 items: [
                   "Um conversor de polegadas para píxeis para comprimentos simples e tamanhos completos de largura × altura.",
-                  "Calculadoras para DPI e PPI, software, impressão e fotografias, e formatos de papel comuns.",
+                  "Calculadoras para software, impressão e fotografias, e formatos de papel comuns.",
                   "Tabelas de referência e uma tabela de conversão completa de 1/8 a 96 polegadas.",
                   "Explicações claras sobre PPI, DPI e píxeis CSS, com exemplos resolvidos.",
                 ],
@@ -623,180 +623,6 @@ export const pt: Messages = {
       } as InfoText,
     },
     hubs: {
-      dpi: {
-        nav: "DPI",
-        h1: "Conversor de polegadas para píxeis por DPI",
-        seoTitle: "Conversor de polegadas para píxeis por DPI | Tamanho de impressão",
-        description:
-          "Converta polegadas para píxeis com o DPI do seu projeto. Use a fórmula, exemplos resolvidos e uma tabela de 72 a 600 DPI para verificar as dimensões de imagem para impressão.",
-        answer:
-          "Calcule as dimensões em píxeis a partir de uma medida física e da resolução escolhida. Multiplique as polegadas pelo DPI indicado: a 300 DPI, 4 polegadas equivalem a 1200 píxeis.",
-        introNotes: [
-          "Nesta conversão, DPI significa a densidade de píxeis pretendida para a imagem, tecnicamente chamada PPI. Use a resolução exigida pelo seu projeto; uma polegada não tem um valor único em píxeis.",
-        ],
-        sections: [
-          {
-            heading: "Como converter polegadas em píxeis",
-            blocks: [
-              {
-                type: "steps",
-                items: [
-                  "Introduza o comprimento físico em polegadas.",
-                  "Introduza a resolução de destino. Para impressão, use a resolução de imagem pedida pela gráfica.",
-                  "Multiplique as polegadas por essa resolução para obter o comprimento em píxeis.",
-                  "Para uma imagem, calcule a largura e a altura separadamente com a mesma resolução.",
-                ],
-              },
-              {
-                type: "note",
-                text: "Mantenha a proporção original entre largura e altura ao converter um design existente. Alterar essa proporção obriga a recortar ou esticar.",
-              },
-            ],
-          },
-          {
-            heading: "Fórmula e exemplos resolvidos",
-            blocks: [
-              { type: "math", lines: ["Píxeis = Polegadas × DPI"], large: true },
-              { type: "p", text: "Em que:" },
-              {
-                type: "list",
-                items: [
-                  "Píxeis é o comprimento digital em píxeis, abreviado px.",
-                  "Polegadas é o comprimento físico pretendido.",
-                  "DPI é o valor de conversão escolhido, entendido como píxeis de imagem por polegada.",
-                ],
-              },
-              { type: "p", text: "Para uma imagem retangular:" },
-              {
-                type: "math",
-                lines: ["Largura em píxeis = Largura em polegadas × DPI", "Altura em píxeis = Altura em polegadas × DPI"],
-              },
-              {
-                type: "sub",
-                heading: "Uma imagem de 8 × 10 polegadas a 300 DPI",
-                blocks: [
-                  { type: "p", text: "Se o seu projeto exige 300 PPI:" },
-                  { type: "math", lines: ["Largura: 8 × 300 = 2400 px", "Altura: 10 × 300 = 3000 px"] },
-                  { type: "p", text: "As dimensões necessárias são 2400 × 3000 píxeis. Estes resultados são exatos." },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Um comprimento de 2,5 polegadas a 96 DPI",
-                blocks: [
-                  { type: "math", lines: ["2,5 × 96 = 240 px"] },
-                  {
-                    type: "p",
-                    text: "Com uma densidade de 96 píxeis por polegada, 2,5 polegadas correspondem exatamente a 240 píxeis. O mesmo comprimento com outra densidade dá outro resultado.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Um resultado decimal a 150 DPI",
-                blocks: [
-                  { type: "math", lines: ["1,23 × 150 = 184,5 px"] },
-                  {
-                    type: "p",
-                    text: "Uma imagem raster precisa de dimensões em píxeis inteiros. Arredondando ao píxel inteiro mais próximo, com as metades para cima, obtêm-se 185 px.",
-                  },
-                ],
-              },
-              {
-                type: "note",
-                text: "Arredonde apenas o resultado final. Se uma especificação de produção fixar um mínimo de píxeis, arredonde para cima. Arredondar largura e altura separadamente pode alterar ligeiramente a proporção, por isso verifique as dimensões finais quando a proporção exata for importante.",
-              },
-            ],
-          },
-          {
-            heading: "Tabela de referência de polegadas para píxeis",
-            blocks: [
-              {
-                type: "p",
-                text: "Todos os valores são exatos. A coluna DPI representa a densidade de imagem pretendida, em PPI, para este cálculo.",
-              },
-              {
-                type: "table",
-                caption: "Píxeis para 1, 4 e 6 polegadas de 72 a 600 DPI",
-                table: dpiTable("pt", {
-                  corner: "DPI indicado",
-                  cols: ["1 polegada", "4 polegadas", "6 polegadas"],
-                  row: "{dpi} DPI",
-                  cell: "{px} px",
-                }),
-              },
-              {
-                type: "p",
-                text: "Por exemplo, uma imagem de 4 × 6 polegadas a 300 DPI precisa de 1200 × 1800 píxeis. A 72 DPI, o mesmo tamanho físico corresponde a 288 × 432 píxeis.",
-              },
-            ],
-          },
-          {
-            heading: "Escolha a resolução certa para cada trabalho",
-            blocks: [
-              {
-                type: "sub",
-                heading: "DPI e PPI descrevem coisas diferentes",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "PPI significa píxeis por polegada: os píxeis de imagem atribuídos a cada polegada de saída. DPI significa pontos por polegada: os pontos que uma impressora consegue produzir. São medidas distintas.",
-                  },
-                  {
-                    type: "p",
-                    text: "Quando uma especificação de impressão indica «300 DPI» para pedir uma imagem de 300 PPI, use 300 no cálculo. Não substitua o PPI de imagem exigido pela resolução DPI do hardware da impressora.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Tamanho físico e dimensões em píxeis andam juntos",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "As polegadas descrevem o tamanho físico; as dimensões em píxeis descrevem a largura e a altura digitais da imagem. Com um tamanho físico fixo, um PPI de destino mais alto exige mais píxeis.",
-                  },
-                  {
-                    type: "p",
-                    text: "Alterar a resolução de uma imagem existente sem reamostragem não acrescenta píxeis. Muda a relação entre o tamanho de impressão e a densidade de píxeis. A reamostragem altera o número de píxeis, por isso calcular um alvo maior não melhora, por si só, a imagem original.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "As medidas no ecrã precisam de contexto",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "Não presuma que todos os ecrãs têm 72 ou 96 píxeis físicos por polegada. O CSS define 1 polegada como 96 píxeis CSS, mas os píxeis CSS não são necessariamente píxeis individuais do dispositivo nem uma medida física real no ecrã.",
-                  },
-                  {
-                    type: "p",
-                    text: "Para enviar uma imagem, siga as dimensões em píxeis exigidas pelo destino. Para imprimir, siga os requisitos de tamanho físico e de resolução de imagem.",
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-        faq: [
-          {
-            question: "Como uso isto como calculadora de 300 DPI?",
-            answer:
-              "Use 300 como resolução de destino e multiplique cada medida em polegadas por 300. Por exemplo, uma imagem de 5 × 7 polegadas precisa de 1500 × 2100 píxeis a 300 PPI.",
-          },
-          {
-            question: "Posso converter polegadas em píxeis sem saber o DPI?",
-            answer:
-              "Sem uma densidade de píxeis de destino não há uma resposta única. Um comprimento de 2 polegadas corresponde a 144 píxeis a 72 PPI, 192 píxeis a 96 PPI ou 600 píxeis a 300 PPI.",
-          },
-          {
-            question: "Devo incluir a sangria nas dimensões?",
-            answer:
-              "Se a gráfica exigir sangria, calcule a partir do tamanho total da arte, incluindo essa sangria. Por exemplo, um design de 4 × 6 polegadas com 0,125 polegadas de sangria em cada lado passa a 4,25 × 6,25 polegadas. A 300 PPI, isso dá 1275 × 1875 píxeis. Use a especificação de sangria real da sua gráfica.",
-          },
-        ],
-      } as HubText,
       software: {
         nav: "Software",
         h1: "Polegadas para píxeis em software",

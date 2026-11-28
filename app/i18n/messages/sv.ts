@@ -1,6 +1,6 @@
 /** Swedish (Svenska). Same shape as en.ts. */
 import type { HubText, InfoText } from "../../lib/hubs";
-import { chartHub, dpiTable, homeTable, printTable, sizesHub, softwareTable } from "../build";
+import { chartHub, homeTable, printTable, sizesHub, softwareTable } from "../build";
 import type { Messages } from "./en";
 
 const sizeLabels = [
@@ -18,7 +18,7 @@ const sizeLabels = [
 export const sv: Messages = {
   ui: {
     common: {
-      pageNames: { home: "Start", dpi: "DPI", software: "Program", print: "Tryck & foto", sizes: "Format", chart: "Tabell" },
+      pageNames: { home: "Start", software: "Program", print: "Tryck & foto", sizes: "Format", chart: "Tabell" },
       quality: { archival: "Arkivkvalitet för tryck", proof: "Provtryckskvalitet", screen: "Skärmupplösning" },
       qualityInline: { archival: "arkivkvalitet för tryck", proof: "provtryckskvalitet", screen: "skärmupplösning" },
       copied: "Kopierat!",
@@ -482,7 +482,7 @@ export const sv: Messages = {
                 type: "list",
                 items: [
                   "En omvandlare från tum till pixlar för enskilda längder och hela mått i bredd × höjd.",
-                  "Räknare för DPI och PPI, program, tryck och foton samt vanliga pappersformat.",
+                  "Räknare för program, tryck och foton samt vanliga pappersformat.",
                   "Referenstabeller och en fullständig omräkningstabell från 1/8 tum till 96 tum.",
                   "Tydliga förklaringar av PPI, DPI och CSS-pixlar, med räkneexempel.",
                 ],
@@ -623,180 +623,6 @@ export const sv: Messages = {
       } as InfoText,
     },
     hubs: {
-      dpi: {
-        nav: "DPI",
-        h1: "Omvandlare från tum till pixlar efter DPI",
-        seoTitle: "Tum till pixlar efter DPI | Räkna ut tryckstorlek",
-        description:
-          "Omvandla tum till pixlar med ditt projekts DPI. Använd formeln, räkneexempel och en referenstabell för 72–600 DPI för att kontrollera bildmått för tryck.",
-        answer:
-          "Räkna ut pixelmått utifrån ett fysiskt mått och vald upplösning. Multiplicera tum med angiven DPI: vid 300 DPI motsvarar 4 tum 1 200 pixlar.",
-        introNotes: [
-          "I den här omvandlingen betyder DPI bildens målpixeltäthet, tekniskt kallad PPI. Använd den upplösning ditt projekt kräver; en tum har inget enskilt pixelvärde.",
-        ],
-        sections: [
-          {
-            heading: "Så omvandlar du tum till pixlar",
-            blocks: [
-              {
-                type: "steps",
-                items: [
-                  "Ange den fysiska längden i tum.",
-                  "Ange målupplösningen. För tryckjobb, använd den bildupplösning som tryckeriet begär.",
-                  "Multiplicera tum med den upplösningen för att få längden i pixlar.",
-                  "För en bild räknar du ut bredd och höjd var för sig med samma upplösning.",
-                ],
-              },
-              {
-                type: "note",
-                text: "Behåll det ursprungliga förhållandet mellan bredd och höjd när du omvandlar en befintlig design. Att ändra förhållandet kräver beskärning eller utsträckning.",
-              },
-            ],
-          },
-          {
-            heading: "Formel och räkneexempel",
-            blocks: [
-              { type: "math", lines: ["Pixlar = Tum × DPI"], large: true },
-              { type: "p", text: "Där:" },
-              {
-                type: "list",
-                items: [
-                  "Pixlar är den digitala längden i pixlar, förkortat px.",
-                  "Tum är den avsedda fysiska längden.",
-                  "DPI är det valda omräkningsvärdet, tolkat som bildpixlar per tum.",
-                ],
-              },
-              { type: "p", text: "För en rektangulär bild:" },
-              {
-                type: "math",
-                lines: ["Bredd i pixlar = Bredd i tum × DPI", "Höjd i pixlar = Höjd i tum × DPI"],
-              },
-              {
-                type: "sub",
-                heading: "En bild på 8 × 10 tum vid 300 DPI",
-                blocks: [
-                  { type: "p", text: "Om ditt projekt kräver 300 PPI:" },
-                  { type: "math", lines: ["Bredd: 8 × 300 = 2 400 px", "Höjd: 10 × 300 = 3 000 px"] },
-                  { type: "p", text: "De mått som krävs är 2 400 × 3 000 pixlar. Resultaten är exakta." },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "En längd på 2,5 tum vid 96 DPI",
-                blocks: [
-                  { type: "math", lines: ["2,5 × 96 = 240 px"] },
-                  {
-                    type: "p",
-                    text: "Vid en täthet på 96 pixlar per tum motsvarar 2,5 tum exakt 240 pixlar. Samma längd vid en annan täthet ger ett annat resultat.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Ett resultat med decimaler vid 150 DPI",
-                blocks: [
-                  { type: "math", lines: ["1,23 × 150 = 184,5 px"] },
-                  {
-                    type: "p",
-                    text: "En rasterbild kräver hela pixlar. Avrundat till närmaste hela pixel, med halvor uppåt, blir det 185 px.",
-                  },
-                ],
-              },
-              {
-                type: "note",
-                text: "Avrunda bara slutresultatet. Om en produktionsspecifikation anger ett minsta antal pixlar, avrunda uppåt. Att avrunda bredd och höjd var för sig kan ändra bildförhållandet något, så kontrollera slutmåtten när exakta proportioner är viktiga.",
-              },
-            ],
-          },
-          {
-            heading: "Referenstabell för tum till pixlar",
-            blocks: [
-              {
-                type: "p",
-                text: "Alla värden nedan är exakta. DPI-kolumnen anger bildens måltäthet i PPI för den här beräkningen.",
-              },
-              {
-                type: "table",
-                caption: "Pixlar för 1, 4 och 6 tum vid 72 till 600 DPI",
-                table: dpiTable("sv", {
-                  corner: "Angiven DPI",
-                  cols: ["1 tum", "4 tum", "6 tum"],
-                  row: "{dpi} DPI",
-                  cell: "{px} px",
-                }),
-              },
-              {
-                type: "p",
-                text: "En bild på 4 × 6 tum vid 300 DPI kräver till exempel 1 200 × 1 800 pixlar. Vid 72 DPI motsvarar samma fysiska storlek 288 × 432 pixlar.",
-              },
-            ],
-          },
-          {
-            heading: "Välj rätt upplösning för jobbet",
-            blocks: [
-              {
-                type: "sub",
-                heading: "PPI och DPI beskriver olika saker",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "PPI betyder pixlar per tum: de bildpixlar som tilldelas varje tum av utskriften. DPI betyder punkter per tum: de punkter en skrivare kan producera. Det är olika mått.",
-                  },
-                  {
-                    type: "p",
-                    text: "När en tryckspecifikation skriver ”300 DPI” och menar en bild i 300 PPI, använd 300 i beräkningen. Ersätt inte den bild-PPI som krävs med skrivarens hårdvaru-DPI.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Fysisk storlek och pixelmått hör ihop",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "Tum beskriver den fysiska storleken; pixelmått beskriver bildens digitala bredd och höjd. Vid en fast fysisk storlek kräver en högre mål-PPI fler pixlar.",
-                  },
-                  {
-                    type: "p",
-                    text: "Att ändra upplösningen på en befintlig bild utan omsampling ger inga fler pixlar. Det ändrar förhållandet mellan tryckstorlek och pixeltäthet. Omsampling ändrar pixelantalet, så att räkna fram ett större mål förbättrar inte i sig originalbilden.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Skärmmått behöver sammanhang",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "Anta inte att varje skärm har 72 eller 96 fysiska pixlar per tum. CSS definierar 1 tum som 96 CSS-pixlar, men CSS-pixlar är inte nödvändigtvis enskilda enhetspixlar eller ett bokstavligt fysiskt mått på skärmen.",
-                  },
-                  {
-                    type: "p",
-                    text: "Vid uppladdning av en bild, följ mottagarens krav på pixelmått. Vid tryck, följ kraven på fysisk storlek och bildupplösning.",
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-        faq: [
-          {
-            question: "Hur använder jag den som 300 DPI-räknare?",
-            answer:
-              "Ange 300 som målupplösning och multiplicera varje mått i tum med 300. En bild på 5 × 7 tum kräver till exempel 1 500 × 2 100 pixlar vid 300 PPI.",
-          },
-          {
-            question: "Kan jag omvandla tum till pixlar utan att veta DPI?",
-            answer:
-              "Utan en målpixeltäthet finns inget entydigt svar. En längd på 2 tum motsvarar 144 pixlar vid 72 PPI, 192 pixlar vid 96 PPI eller 600 pixlar vid 300 PPI.",
-          },
-          {
-            question: "Ska jag räkna med utfallande kant i måtten?",
-            answer:
-              "Om tryckeriet kräver utfallande kant, räkna från originalets fulla storlek inklusive den kanten. En design på 4 × 6 tum med 0,125 tum utfall på varje sida blir till exempel 4,25 × 6,25 tum. Vid 300 PPI blir det 1 275 × 1 875 pixlar. Använd tryckeriets faktiska specifikation för utfall.",
-          },
-        ],
-      } as HubText,
       software: {
         nav: "Program",
         h1: "Tum till pixlar i program",
