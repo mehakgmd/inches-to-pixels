@@ -392,7 +392,7 @@ const ui = {
 
 const content = {
   meta: {
-    siteTitle: "Inches to Pixels Converter (in to px) – Calculate at Any DPI",
+    siteTitle: "Inches to Pixels Converter (in to px) - Calculate Pixels at Any DPI/PPI",
     siteDescription:
       "Free, instant inches to pixels converter and calculator at any DPI. Convert (in to px) at 72, 96, 150, 300, or custom DPI to get exact pixel sizes.",
   },

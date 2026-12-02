@@ -351,7 +351,7 @@ export const de: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Zoll in Pixel Umrechner (in in px) – Berechnung mit jeder DPI",
+      siteTitle: "Zoll in Pixel Umrechner (in in px) - Pixel mit jeder DPI/PPI berechnen",
       siteDescription:
         "Kostenloser, sofortiger Zoll-in-Pixel-Umrechner und Rechner für jede DPI. Rechnen Sie (in in px) mit 72, 96, 150, 300 oder eigener DPI um und erhalten Sie exakte Pixelmaße.",
     },

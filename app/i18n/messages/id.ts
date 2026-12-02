@@ -351,7 +351,7 @@ export const id: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Konverter Inci ke Piksel (in ke px) – Hitung di DPI Apa Pun",
+      siteTitle: "Konverter Inci ke Piksel (in ke px) - Hitung Piksel di DPI/PPI Apa Pun",
       siteDescription:
         "Konverter dan kalkulator inci ke piksel gratis dan instan untuk DPI apa pun. Konversi (in ke px) pada 72, 96, 150, 300, atau DPI kustom untuk mendapatkan ukuran piksel yang tepat.",
     },

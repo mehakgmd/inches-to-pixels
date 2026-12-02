@@ -351,7 +351,7 @@ export const es: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Conversor de pulgadas a píxeles (in a px) – Calcula con cualquier DPI",
+      siteTitle: "Conversor de pulgadas a píxeles (in a px) - Calcula píxeles con cualquier DPI/PPI",
       siteDescription:
         "Conversor y calculadora de pulgadas a píxeles gratis e instantáneo con cualquier DPI. Convierte (in a px) a 72, 96, 150, 300 o DPI personalizados para obtener tamaños exactos en píxeles.",
     },

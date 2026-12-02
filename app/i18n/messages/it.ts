@@ -351,7 +351,7 @@ export const it: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Convertitore da pollici a pixel (in a px) – Calcola con qualsiasi DPI",
+      siteTitle: "Convertitore da pollici a pixel (in a px) - Calcola i pixel con qualsiasi DPI/PPI",
       siteDescription:
         "Convertitore e calcolatore da pollici a pixel gratuito e immediato con qualsiasi DPI. Converti (in a px) a 72, 96, 150, 300 o DPI personalizzati per ottenere dimensioni esatte in pixel.",
     },

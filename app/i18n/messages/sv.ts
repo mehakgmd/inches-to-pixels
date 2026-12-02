@@ -351,7 +351,7 @@ export const sv: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Omvandlare tum till pixlar (in till px) – Räkna med valfri DPI",
+      siteTitle: "Omvandlare tum till pixlar (in till px) - Räkna pixlar med valfri DPI/PPI",
       siteDescription:
         "Gratis och snabb omvandlare och räknare för tum till pixlar med valfri DPI. Omvandla (in till px) vid 72, 96, 150, 300 eller egen DPI och få exakta pixelmått.",
     },

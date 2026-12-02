@@ -351,7 +351,7 @@ export const pt: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Conversor de polegadas para píxeis (in para px) – Calcule com qualquer DPI",
+      siteTitle: "Conversor de polegadas para píxeis (in para px) - Calcule píxeis com qualquer DPI/PPI",
       siteDescription:
         "Conversor e calculadora de polegadas para píxeis gratuito e instantâneo, com qualquer DPI. Converta (in para px) a 72, 96, 150, 300 ou DPI personalizado para obter tamanhos exatos em píxeis.",
     },

@@ -351,7 +351,7 @@ export const fr: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Convertisseur pouces en pixels (in en px) – Calcul à tout DPI",
+      siteTitle: "Convertisseur pouces en pixels (in en px) - Calculez les pixels à tout DPI/PPI",
       siteDescription:
         "Convertisseur et calculateur pouces en pixels gratuit et instantané, à n’importe quel DPI. Convertissez (in en px) à 72, 96, 150, 300 ou un DPI personnalisé pour obtenir des tailles exactes en pixels.",
     },
