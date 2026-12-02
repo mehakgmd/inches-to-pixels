@@ -51,7 +51,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       >
         {content.page.skipToConverter}
       </a>
-      {/* Order follows Content/Home Page Content.docx: tool, how-to, formula, table, explanations, FAQ */}
+      {/* Order follows Content/Home Page Content (1).docx: tool, pixels in an inch, how-to, formula, table, choosing a resolution, FAQ */}
       <Studio
         intro={home.intro}
         afterHero={

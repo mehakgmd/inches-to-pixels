@@ -1,6 +1,6 @@
 /** Italian (Italiano). Same shape as en.ts. */
 import type { HubText, InfoText } from "../../lib/hubs";
-import { chartHub, homeTable, printTable, sizesHub, softwareTable } from "../build";
+import { chartHub, homeTable, paperTable, printTable, softwareTable } from "../build";
 import type { Messages } from "./en";
 
 const sizeLabels = [
@@ -41,6 +41,16 @@ export const it: Messages = {
       more: "Altro",
       info: { about: "Chi siamo", contact: "Contatti", privacy: "Informativa sulla privacy" },
     },
+    /** 404 page. */
+    notFound: {
+      title: "Pagina non trovata",
+      eyebrow: "Errore 404",
+      heading: "Impossibile trovare questa pagina",
+      body: "La pagina che cerchi potrebbe essere stata spostata, rinominata o non essere mai esistita. Controlla l’indirizzo o scegli una delle pagine qui sotto.",
+      home: "Torna alla home",
+      converter: "Apri il convertitore",
+      popular: "Pagine più visitate",
+    },
     theme: { toDark: "Passa alla modalità scura", toLight: "Passa alla modalità chiara", dark: "Modalità scura", light: "Modalità chiara" },
     footer: { languages: "Lingue" },
     contact: {
@@ -63,7 +73,7 @@ export const it: Messages = {
     hero: {
       badge: "L’arte della scala digitale",
       badgeRule: "1 POLL = 96 PX",
-      h1Before: "Calcolatore da pollici a ",
+      h1Before: "Convertitore da pollici a ",
       h1Highlight: "pixel",
       h1After: "",
       shelfTitle: "Scegli la risoluzione di destinazione (DPI / PPI)",
@@ -341,7 +351,7 @@ export const it: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Calcolatore da pollici a pixel | Converti con i PPI",
+      siteTitle: "Convertitore da pollici a pixel | Converti con i PPI",
       siteDescription:
         "Converti pollici in pixel con i PPI che preferisci. Scopri la formula, calcola larghezza e altezza e controlla dimensioni di esempio per stampa e CSS.",
     },
@@ -362,99 +372,123 @@ export const it: Messages = {
       copyright: "©2026 InchestoPixel.com",
       backToTop: "TORNA SU",
     },
+    // Content: Content/Home Page Content (1).docx
     home: {
       intro:
-        "Usa questo calcolatore per convertire una misura in pollici in pixel alla risoluzione d’immagine scelta, espressa in pixel per pollice (PPI). Il risultato dipende da questa impostazione: a 300 PPI, 1 pollice corrisponde a 300 pixel.",
-      howTo: {
-        heading: "Come convertire pollici in pixel",
-        steps: [
-          "Inserisci la lunghezza da convertire, misurata in pollici.",
-          "Scegli la risoluzione d’immagine richiesta dal tuo progetto. Per la stampa, chiedi al tuo stampatore.",
-          "Calcola il numero di pixel. Per convertire larghezza e altezza, ripeti il calcolo per ogni dimensione con la stessa impostazione.",
+        "Converti i pollici in pixel moltiplicando la misura in pollici per la risoluzione scelta. A 300 DPI/PPI, 1 pollice corrisponde a 300 pixel; a 96 DPI/PPI, corrisponde a 96 pixel. Il risultato corretto dipende dal valore DPI/PPI che usi.",
+      pixelsPerInch: {
+        heading: "Quanti pixel ci sono in un pollice?",
+        intro:
+          "Il numero di pixel in un pollice dipende dalla risoluzione, misurata in pixel per pollice (PPI). Non esiste una risposta unica per ogni immagine o schermo.",
+        lead: "Per una lunghezza di un pollice:",
+        items: [
+          "A 72 PPI: 1 pollice = 72 pixel.",
+          "A 96 PPI: 1 pollice = 96 pixel.",
+          "A 150 PPI: 1 pollice = 150 pixel.",
+          "A 300 PPI: 1 pollice = 300 pixel.",
         ],
-        note: "Salva la risoluzione insieme al risultato, così potrai verificare in seguito la dimensione di stampa prevista.",
+        after:
+          "Se una specifica di stampa richiede 300 DPI e usa questo termine per indicare la risoluzione dell’immagine, un’immagine larga un pollice richiede 300 pixel in larghezza. Un’immagine di 1 × 1 pollice a 300 PPI richiede 300 × 300 pixel, cioè 90.000 pixel in totale.",
+      },
+      howTo: {
+        heading: "Come convertire i pollici in pixel",
+        steps: [
+          "Inserisci la misura in pollici. Per le frazioni usa il valore decimale completo: 2⅜ pollici sono 2,375 pollici.",
+          "Usa la risoluzione richiesta dal tuo progetto. Per la stampa, verifica i PPI dell’immagine richiesti.",
+          "Calcola ogni dimensione separatamente. Per un’immagine, converti sia la larghezza sia l’altezza con la stessa risoluzione.",
+        ],
+        note: "Annota la risoluzione insieme al risultato: «1200 px a 300 PPI» fornisce più contesto di «1200 px» da solo.",
       },
       formula: {
-        heading: "Formula ed esempi",
-        main: "Pixel = pollici × PPI",
-        explain: "Moltiplica la lunghezza fisica in pollici per il numero di pixel per pollice per ottenere il numero di pixel lungo quella dimensione.",
-        backwardLead: "Per il calcolo inverso:",
-        backward: "Pollici = pixel ÷ PPI",
+        heading: "Formula di conversione ed esempi",
+        main: "Pixel = Pollici × PPI",
+        dpiLead: "Nei calcolatori che chiamano DPI la risoluzione dell’immagine, di solito si scrive così:",
+        dpiMain: "Pixel = Pollici × DPI",
+        explain: "Qui i pollici sono la lunghezza fisica, PPI è il numero di pixel dell’immagine per pollice e i pixel (px) sono il conteggio risultante lungo quella dimensione.",
+        note: "PPI e DPI hanno significati tecnici diversi: i PPI descrivono i pixel dell’immagine, mentre i DPI descrivono i punti della stampante. Per le dimensioni dell’immagine, usa i PPI richiesti invece dei DPI hardware dichiarati dalla stampante.",
+        whLead: "Per larghezza e altezza:",
+        wh: ["Larghezza in px = larghezza in pollici × PPI", "Altezza in px = altezza in pollici × PPI"],
         examples: [
           {
-            heading: "Esempio di una sola lunghezza",
-            lead: "A 96 PPI, una lunghezza di 2 pollici diventa:",
-            math: ["2 × 96 = 192 pixel"],
+            heading: "Esempio 1: una lunghezza CSS di 2 pollici",
+            lead: "Il CSS definisce 1 in = 96 px, quindi:",
+            math: ["2 × 96 = 192 px CSS"],
             after: [
-              "Questo risultato è esatto per la risoluzione scelta. Non significa che ogni schermo mostri 192 pixel su due pollici fisici.",
+              "Si tratta di una relazione tra unità CSS. Non garantisce che l’elemento misuri due pollici fisici su ogni schermo.",
             ],
           },
           {
-            heading: "Esempio di larghezza e altezza per una stampa",
-            lead: "Per un’immagine di 8,5 × 11 pollici a 300 PPI:",
-            math: ["Larghezza: 8,5 × 300 = 2.550 pixel", "Altezza: 11 × 300 = 3.300 pixel"],
+            heading: "Esempio 2: una pagina di 8,5 × 11 pollici a 300 PPI",
+            lead: "Converti le dimensioni separatamente:",
+            math: ["Larghezza: 8,5 × 300 = 2550 px", "Altezza: 11 × 300 = 3300 px"],
             after: [
-              "Le dimensioni necessarie sono 2.550 × 3.300 pixel, prima di eventuali abbondanze richieste dallo stampatore.",
+              "Il risultato è 2550 × 3300 px, espresso come larghezza × altezza. L’esempio presuppone che l’immagine occupi l’intera pagina, senza abbondanza aggiuntiva.",
             ],
           },
           {
-            heading: "Esempio di un risultato decimale",
-            lead: "Per 2,33 pollici a 150 PPI:",
-            math: ["2,33 × 150 = 349,5 pixel"],
+            heading: "Esempio 3: una misura frazionaria a 150 PPI",
+            lead: "Per una lunghezza di 2⅜ pollici:",
+            math: ["2,375 × 150 = 356,25 px"],
             after: [
-              "Le immagini raster richiedono pixel interi. Arrotondando 349,5 al pixel intero più vicino, con le metà per eccesso, si ottengono 350 pixel. Alla stessa risoluzione corrispondono a circa 2,333 pollici.",
+              "Il risultato matematico è esattamente 356,25 px. Se ti serve una dimensione in pixel interi, arrotondando al pixel più vicino ottieni 356 px. Se una specifica richiede almeno il conteggio calcolato, arrotonda invece per eccesso a 357 px.",
             ],
           },
         ],
-        closing: "Arrotonda solo all’ultimo passaggio, secondo i requisiti del progetto.",
+        closing: "Mantieni la piena precisione durante il calcolo e arrotonda solo il risultato finale.",
       },
       reference: {
         heading: "Tabella di riferimento da pollici a pixel",
         intro:
-          "Le intestazioni delle colonne indicano la [risoluzione d’immagine in PPI](print); i valori sotto sono numeri di pixel. Queste impostazioni sono esempi, non requisiti universali.",
-        table: homeTable("it", { corner: "Lunghezza (pollici)", col: "{ppi}" }),
-        caption: "Pollici in pixel a 72, 96, 150 e 300 PPI",
-        footnote: "Tutti i valori della tabella sono esatti per i dati indicati.",
+          "Trova la tua misura nella colonna di sinistra, poi leggi lungo la riga fino alla risoluzione richiesta. Tutti i valori di conversione sono in pixel (px) ed esatti.",
+        dpiNote:
+          "Qui le intestazioni DPI indicano la [risoluzione dell’immagine in PPI](print), non la risoluzione hardware della stampante.",
+        table: homeTable("it", { corner: "Misura (pollici)", col: "{ppi} DPI" }),
+        caption: "Pollici in pixel a 72, 96, 150 e 300 DPI",
+        after:
+          "Ad esempio, un’immagine larga 4 pollici × alta 6 pollici a 300 PPI richiede 1200 × 1800 px. Cerca larghezza e altezza separatamente.",
       },
-      guide: { eyebrow: "Fondamenti teorici", title: "PIXEL, DIMENSIONE DI STAMPA E", highlight: "PPI" },
-      explainers: [
-        {
-          heading: "Pixel dell’immagine, dimensione di stampa e pixel CSS",
-          paragraphs: [
-            "Le dimensioni in pixel descrivono larghezza e altezza di un’immagine in pixel. Le dimensioni di stampa ne descrivono la grandezza fisica in pollici. La risoluzione d’immagine collega le due: le stesse dimensioni in pixel possono dare stampe di grandezza diversa.",
-            "Il CSS usa un rapporto fisso: 1in = 96px. Sono unità di riferimento CSS, quindi un pixel CSS non è necessariamente un pixel fisico del dispositivo e un pollice CSS sullo schermo può non misurare un pollice reale. Usa questo rapporto per le dimensioni CSS, senza presumere che descriva la densità fisica dei pixel di un display.",
-          ],
-        },
-        {
-          heading: "Risoluzione dell’immagine e risoluzione della stampante",
-          paragraphs: [
-            "I PPI indicano i pixel d’immagine per pollice; i DPI i punti per pollice prodotti da una stampante. Sono collegati nei flussi di stampa, ma non sono intercambiabili. Per questo calcolatore usa la risoluzione d’immagine richiesta, non le specifiche hardware della stampante.",
-          ],
-        },
-        {
-          heading: "Cambiare la risoluzione non aggiunge dettaglio",
-          paragraphs: [
-            "Modificare solo i metadati di risoluzione di un’immagine lascia invariato il numero di pixel e cambia la dimensione di stampa prevista. Il ricampionamento invece cambia il numero di pixel. Assegnare semplicemente una risoluzione più alta non crea nuovo dettaglio.",
-          ],
-        },
-      ],
+      guide: { eyebrow: "Guida alla risoluzione", title: "Scegliere la", highlight: "risoluzione giusta" },
+      choosing: {
+        paragraphs: [
+          "Per la stampa, usa la risoluzione dell’immagine indicata dal tuo fornitore di stampa. 300 PPI è un obiettivo comune per stampe dettagliate, ma il valore adatto dipende dal processo di stampa, dall’immagine di partenza e dalla distanza di visione. Un numero più alto, da solo, non garantisce un risultato migliore.",
+          "Per il layout CSS, usa la relazione fissa di 96 px per pollice CSS. Per una misura fisica sullo schermo servono la reale densità di pixel del display e il fattore di scala; 96 non è un valore PPI universale dei monitor.",
+        ],
+        cardsLead: "Tieni presenti questi limiti pratici:",
+        cards: [
+          {
+            heading: "Mantieni le proporzioni",
+            text:
+              "Usare gli stessi PPI per larghezza e altezza ne conserva il rapporto prima dell’arrotondamento ai pixel interi. Un’immagine di partenza con proporzioni diverse può richiedere un ritaglio o dei bordi.",
+          },
+          {
+            heading: "Verifica l’area dell’immagine prevista",
+            text:
+              "Formato della carta, dimensioni dell’immagine e un file di stampa con abbondanza possono avere dimensioni diverse.",
+          },
+          {
+            heading: "Separa il calcolo dalla modifica dell’immagine",
+            text:
+              "Calcolare un numero di pixel maggiore non aggiunge dettagli a un’immagine esistente. Cambiarne i PPI senza ricampionarla modifica le dimensioni di stampa previste lasciando invariate le dimensioni in pixel.",
+          },
+        ],
+      },
       browse: "Sfoglia per argomento",
       faqDescription: "Risposte alle domande più comuni sulla conversione da pollici a pixel.",
       faqs: [
         {
-          question: "Quale risoluzione devo usare?",
+          question: "Posso convertire pollici in pixel senza conoscere DPI o PPI?",
           answer:
-            "Usa il valore richiesto dall’output finale. Per la stampa, chiedi allo stampatore la risoluzione d’immagine necessaria alla dimensione finale. Se un caricamento digitale indica dimensioni in pixel, segui direttamente quelle dimensioni.",
+            "Senza una risoluzione non esiste un’unica conversione fisica da pollici a pixel. Ottieni i PPI richiesti o dichiara un’ipotesi esplicita. Le lunghezze CSS sono un caso definito: un pollice CSS equivale a 96 pixel CSS.",
         },
         {
-          question: "La conversione in pixel cambia le proporzioni?",
+          question: "Come riconverto i pixel in pollici?",
           answer:
-            "Usare la stessa risoluzione per larghezza e altezza ne conserva il rapporto prima dell’arrotondamento. Per esempio, un’immagine di 4 × 4 pollici a 300 PPI diventa 1.200 × 1.200 pixel. Entrambe sono quadrate: il rapporto descrive la forma, non la risoluzione.",
+            "Usa Pollici = Pixel ÷ PPI, con un valore di PPI positivo. Ad esempio, 1800 px ÷ 300 PPI = 6 pollici. Calcola larghezza e altezza separatamente per trovare le dimensioni di stampa di un’immagine.",
         },
         {
-          question: "Posso calcolare la dimensione di stampa di un’immagine esistente?",
+          question: "Raddoppiare la risoluzione raddoppia il numero totale di pixel?",
           answer:
-            "Sì. Dividi ogni dimensione in pixel per la risoluzione d’immagine prevista. A 300 PPI, un’immagine di 1.800 × 1.200 pixel corrisponde a 6 × 4 pollici. Ritagli o ridimensionamenti in fase di stampa possono cambiare la dimensione finale.",
+            "Raddoppia ogni dimensione a parità di misura fisica, quindi il numero totale di pixel diventa quattro volte maggiore. Un’immagine di 4 × 6 pollici misura 600 × 900 px a 150 PPI e 1200 × 1800 px a 300 PPI: 540.000 pixel contro 2.160.000 pixel.",
         },
       ],
     },
@@ -988,48 +1022,174 @@ export const it: Messages = {
           },
         ],
       } as HubText,
-      sizes: sizesHub(
-        "it",
-        {
-          nav: "Formati",
-          h1: "Formati comuni di stampa e carta in pixel",
-          description:
-            "Letter, A4, 4×6, 5×7, 8×10, 18×24, 24×36 e formato biglietto in pixel a 72, 150 e 300 DPI. Scegli un formato e convertilo subito.",
-          answer: "Il formato Letter (8,5 × 11 poll) misura 2.550 × 3.300 px a 300 DPI.",
-          overview: {
-            heading: "Tutti i formati comuni a colpo d’occhio",
-            body: "Dimensione in pixel di ogni formato a 72, 150 e 300 DPI.",
-            corner: "Formato",
-          },
-          sizeBody:
-            "{label} misura {w} × {h} poll. A 300 DPI sono {w300} × {h300} px, e a 72 DPI {w72} × {h72} px.",
-          faq: [
-            {
-              question: "Qual è il formato più comune per la stampa?",
-              answer: "Letter e A4 per i documenti, 4 × 6 e 5 × 7 per le foto.",
-            },
-          ],
-        },
-        sizeLabels,
-      ),
-      chart: chartHub("it", {
-        nav: "Tabella",
-        h1: "Tabella da pollici a pixel (tutti i valori comuni)",
+      // Content: Content/Size Page Content.docx
+      sizes: {
+        nav: "Formati",
+        h1: "Formati comuni in pixel",
+        seoTitle: "Formati comuni in pixel a 72, 96, 150 e 300 PPI",
         description:
-          "Tabella di conversione da pollici a pixel da 1/8 a 96 pollici a 72, 96, 150 e 300 DPI. Trova ogni valore comune a colpo d’occhio.",
-        answer: "Trova qualsiasi misura da 1/8 a 96 pollici a 72, 96, 150 e 300 DPI.",
-        chart: {
-          heading: "Tabella di conversione",
-          body: "La tabella di riferimento completa. Ogni riga è un valore a cui puoi collegarti.",
-          corner: "Pollici",
-        },
-        items: ["1/8 di pollice", "2 pollici", "2,5 pollici", "3 pollici", "4 pollici", "5 pollici", "8,5 pollici"],
-        itemBody:
-          "{label}: {px72} px a 72 DPI, {px96} px a 96 DPI, {px150} px a 150 DPI e {px300} px a 300 DPI.",
+          "Formati A4, US Letter, Tabloid e Half Letter in pixel a 72, 96, 150 e 300 PPI, con formule di conversione e consigli per preparare la stampa.",
+        answer:
+          "A 300 PPI, il formato US Letter misura 2550 x 3300 pixel e l’A4 2480 x 3508 pixel. Usa la tabella qui sotto per trovare le dimensioni in pixel dei formati di carta più comuni, oppure calcola un formato personalizzato partendo da larghezza, altezza e risoluzione.",
+        sections: [
+          {
+            heading: "Formati di carta comuni in pixel",
+            blocks: [
+              {
+                type: "p",
+                text: "Tutte le dimensioni sono larghezza x altezza in orientamento verticale. PPI significa pixel per pollice; gli strumenti di conversione spesso chiamano questa impostazione DPI.",
+              },
+              {
+                type: "table",
+                caption: "Formati di carta comuni in pixel a 72, 96, 150 e 300 PPI",
+                table: paperTable("it", {
+                  corner: "Formato carta",
+                  inches: "Pollici",
+                  names: ["US Letter", "A4", "Tabloid", "Half Letter", "Personalizzato"],
+                }),
+              },
+              {
+                type: "p",
+                text: "*L’A4 misura esattamente 210 x 297 mm. Le sue misure in pollici sono approssimative. I valori in pixel della tabella usano le misure in millimetri e sono arrotondati al pixel intero più vicino.",
+              },
+            ],
+          },
+          {
+            heading: "Come convertire pollici in pixel",
+            blocks: [
+              { type: "p", text: "Moltiplica ogni dimensione in pollici per la risoluzione d’immagine richiesta:" },
+              {
+                type: "math",
+                lines: ["Larghezza in pixel = larghezza in pollici x PPI", "Altezza in pixel = altezza in pollici x PPI"],
+              },
+              {
+                type: "p",
+                text: "Per una pagina di 8,5 x 11 pollici a 300 PPI: 8,5 x 300 = 2550 pixel di larghezza e 11 x 300 = 3300 pixel di altezza. Per misure in millimetri, usa pixel = millimetri ÷ 25,4 x PPI.",
+              },
+            ],
+          },
+          {
+            heading: "Quale risoluzione usare?",
+            blocks: [
+              {
+                type: "p",
+                text: "Per molte stampe di alta qualità, 300 PPI è un buon punto di partenza. Segui le specifiche del tuo stampatore; le stampe grandi viste da lontano possono richiedere meno risoluzione.",
+              },
+              {
+                type: "p",
+                text: "Per siti web e grafica digitale, scegli dimensioni in pixel adatte al display o alla piattaforma previsti. Il CSS definisce 1 pollice come 96 pixel CSS, ma ciò non significa che ogni schermo abbia 96 pixel fisici per pollice. Né 72 né 96 PPI sono un requisito universale per le immagini web.",
+              },
+            ],
+          },
+          {
+            heading: "Scegliere il formato di carta giusto",
+            blocks: [
+              {
+                type: "sub",
+                heading: "US Letter e 8 x 11 pollici",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Il formato US Letter misura 8,5 x 11 pollici. Una vera pagina di 8 x 11 pollici è più stretta e richiede 2400 x 3300 pixel a 300 PPI. Verifica il formato di carta previsto prima di creare il file.",
+                  },
+                ],
+              },
+              {
+                type: "sub",
+                heading: "Carta A4",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "L’A4 misura 210 x 297 mm ed è più stretto e più alto del US Letter. Calcola partendo dai millimetri per evitare errori di arrotondamento: 210 ÷ 25,4 x 300 si arrotonda a 2480 pixel. Moltiplicando invece la larghezza arrotondata di 8,27 pollici per 300 si ottengono 2481 pixel.",
+                  },
+                ],
+              },
+              {
+                type: "sub",
+                heading: "Tabloid e Half Letter",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Il Tabloid misura 11 x 17 pollici e ha il doppio della superficie del US Letter. L’Half Letter misura 5,5 x 8,5 pollici e ne ha la metà. Usa la tabella per scegliere la risoluzione del tuo layout.",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
         faq: [
           {
-            question: "Dove sono gli altri valori?",
-            answer: "Valori come 10, 12, 24 o 48 pollici sono righe della tabella sopra.",
+            question: "DPI e PPI sono la stessa cosa?",
+            answer:
+              "No. I PPI indicano i pixel d’immagine per pollice, mentre i DPI indicano i punti che una stampante può produrre per pollice. Per convertire pollici in pixel, usa i PPI d’immagine previsti anche se lo strumento chiama quel campo DPI.",
+          },
+          {
+            question: "Come calcolo le dimensioni in orizzontale?",
+            answer:
+              "Inverti larghezza e altezza. A 300 PPI, il US Letter in orizzontale misura 3300 x 2550 pixel e il Tabloid in orizzontale 5100 x 3300 pixel.",
+          },
+        ],
+      } as HubText,
+      // Content: Content/Chart Page Content.docx
+      chart: chartHub("it", {
+        nav: "Tabella",
+        h1: "Tabella di conversione da pollici a pixel",
+        seoTitle: "Tabella di conversione pollici in pixel (72, 96, 150, 300 DPI)",
+        description:
+          "Tabella da pollici a pixel da 1/8 di pollice a 96 pollici a 72, 96, 150 e 300 DPI, con le conversioni più comuni e la formula Pixel = Pollici × DPI.",
+        answer: "Formula: Pixel = Pollici × DPI",
+        chart: {
+          heading: "Pollici in pixel a 72, 96, 150 e 300 DPI",
+          caption: "Tabella di conversione da pollici a pixel a 72, 96, 150 e 300 DPI",
+          corner: "Pollici",
+          col: "{dpi} DPI (px)",
+          eighth: "1/8 ({v})",
+        },
+        common: {
+          heading: "Conversioni comuni da pollici a pixel",
+          items: ["1/8 di pollice", "1 pollice", "2 pollici", "2,5 pollici", "3 pollici", "4 pollici", "6 pollici", "8,5 pollici", "11 pollici"],
+          body: "{label}: {px72} px a 72 DPI, {px96} px a 96 DPI, {px150} px a 150 DPI e {px300} px a 300 DPI.",
+        },
+        faq: [
+          {
+            question: "Quanti pixel ci sono in un pollice?",
+            answer:
+              "Dipende dai DPI. Un pollice corrisponde a 72 px a 72 DPI, 96 px a 96 DPI, 150 px a 150 DPI e 300 px a 300 DPI.",
+          },
+          {
+            question: "Come si convertono i pollici in pixel?",
+            answer:
+              "Moltiplica il numero di pollici per i DPI. Ad esempio, {#8.5} pollici a 300 DPI sono {#8.5} × 300 = {#2550} px.",
+          },
+          {
+            question: "Come si convertono i pixel in pollici?",
+            answer:
+              "Dividi il numero di pixel per i DPI. Ad esempio, {#1200} px a 300 DPI sono {#1200} ÷ 300 = 4 pollici.",
+          },
+          {
+            question: "Quali DPI usare per schermi e web?",
+            answer:
+              "Usa 96 DPI per il web e il CSS, perché il CSS definisce 96 px per pollice. Alcuni strumenti di grafica e software meno recenti usano 72 DPI come standard.",
+          },
+          {
+            question: "Quali DPI usare per la stampa?",
+            answer:
+              "300 DPI è lo standard per stampe nitide e di alta qualità. 150 DPI spesso bastano per poster e striscioni di grandi dimensioni visti da lontano.",
+          },
+          {
+            question: "Quanti pixel misura una pagina US Letter a 300 DPI?",
+            answer:
+              "US Letter misura {#8.5} × 11 pollici, cioè {#2550} × {#3300} px a 300 DPI.",
+          },
+          {
+            question: "Perché alcuni risultati hanno decimali?",
+            answer:
+              "Alcune conversioni non danno numeri interi, come 1/8 di pollice a 150 DPI, che corrisponde a {#18.75} px. I pixel sono unità intere, quindi il risultato di solito viene arrotondato al pixel più vicino (19 px).",
+          },
+          {
+            question: "Cambiare i DPI cambia il numero di pixel di un’immagine?",
+            answer:
+              "No. I DPI indicano solo quanti pixel vengono stampati per pollice, quindi cambiano la dimensione di stampa. Le dimensioni in pixel dell’immagine restano invariate, a meno che non la ricampioni.",
           },
         ],
       }),

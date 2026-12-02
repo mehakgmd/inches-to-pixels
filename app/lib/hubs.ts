@@ -90,7 +90,8 @@ export const CALC_DPIS = [72, 96, 150, 300, 350, 400, 600];
 /** Sizes offered in the calculator dropdown and on the sizes page. Labels are in the language files (sizeLabels). */
 export const COMMON_SIZES: { id: string; w: number; h: number }[] = [
   { id: "8-5-x-11-inches-letter", w: 8.5, h: 11 },
-  { id: "a4-size", w: 8.27, h: 11.69 },
+  // A4 is 210 × 297 mm. Four decimals keep pixel results exact (2480 × 3508 at 300 PPI); 8.27 × 11.69 would give 2481 × 3507.
+  { id: "a4-size", w: 8.2677, h: 11.6929 },
   { id: "5-x-7-inches", w: 5, h: 7 },
   { id: "4-x-6-inches", w: 4, h: 6 },
   { id: "8-x-10-inches", w: 8, h: 10 },
@@ -100,20 +101,25 @@ export const COMMON_SIZES: { id: string; w: number; h: number }[] = [
   { id: "card-size-2-5-x-3-5", w: 2.5, h: 3.5 },
 ];
 
+/** Rows of the chart page table, in inches (from the chart content document). */
 export const CHART_VALUES = [
-  0.125, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.25, 2.5, 3, 4, 4.5, 5, 5.5, 6.5, 7.5, 8, 8.5, 9, 9.5, 10, 11, 12, 13, 16, 18,
-  20, 21, 22, 24, 28, 40, 48, 50, 60, 72, 96,
+  0.125, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.25, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 11, 12, 13,
+  16, 18, 20, 21, 22, 24, 28, 36, 40, 48, 50, 60, 72, 96,
 ];
 
-/** Values that get their own linkable section on the chart page, in the order of the chart's item labels. */
-export const CHART_HIGHLIGHTS: { id: string; value: number }[] = [
-  { id: "1-8-inch", value: 0.125 },
-  { id: "2-inches", value: 2 },
-  { id: "2-5-inches", value: 2.5 },
-  { id: "3-inches", value: 3 },
-  { id: "4-inches", value: 4 },
-  { id: "5-inches", value: 5 },
-  { id: "8-5-inches", value: 8.5 },
+/** Values listed under "Common Inches to Pixels Conversions" on the chart page, in the order of the item labels. */
+export const CHART_HIGHLIGHTS = [0.125, 1, 2, 2.5, 3, 4, 6, 8.5, 11];
+
+/**
+ * Rows of the sizes page table, in order: US Letter, A4, Tabloid, Half Letter, 8 × 11 (custom).
+ * A4 is computed from millimetres (210 × 297 mm), as the content document requires.
+ */
+export const PAPER_SIZES: { w: number; h: number; mm?: [number, number] }[] = [
+  { w: 8.5, h: 11 },
+  { w: 8.27, h: 11.69, mm: [210, 297] },
+  { w: 11, h: 17 },
+  { w: 5.5, h: 8.5 },
+  { w: 8, h: 11 },
 ];
 
 /** Print sizes on the print page table. */
@@ -157,8 +163,13 @@ export const SECTION_IDS: Record<HubKey, string[]> = {
     "common-print-sizes-in-pixels",
     "preparing-images-for-printing",
   ],
-  sizes: ["all-common-sizes-at-a-glance", ...COMMON_SIZES.map((s) => s.id)],
-  chart: ["conversion-chart", ...CHART_HIGHLIGHTS.map((c) => c.id)],
+  sizes: [
+    "common-paper-sizes-in-pixels",
+    "how-to-convert-inches-to-pixels",
+    "which-resolution-should-you-use",
+    "choosing-the-right-paper-dimensions",
+  ],
+  chart: ["inches-to-pixels-conversion-chart", "common-inches-to-pixels-conversions"],
 };
 
 export type PageKey = HubKey | "home";

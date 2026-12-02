@@ -1,6 +1,6 @@
 /** French (Français). Same shape as en.ts. */
 import type { HubText, InfoText } from "../../lib/hubs";
-import { chartHub, homeTable, printTable, sizesHub, softwareTable } from "../build";
+import { chartHub, homeTable, paperTable, printTable, softwareTable } from "../build";
 import type { Messages } from "./en";
 
 const sizeLabels = [
@@ -41,6 +41,16 @@ export const fr: Messages = {
       more: "Plus",
       info: { about: "À propos", contact: "Contact", privacy: "Politique de confidentialité" },
     },
+    /** 404 page. */
+    notFound: {
+      title: "Page introuvable",
+      eyebrow: "Erreur 404",
+      heading: "Cette page est introuvable",
+      body: "La page que vous cherchez a peut-être été déplacée, renommée ou n’a jamais existé. Vérifiez l’adresse ou choisissez l’une des pages ci-dessous.",
+      home: "Retour à l’accueil",
+      converter: "Ouvrir le convertisseur",
+      popular: "Pages populaires",
+    },
     theme: { toDark: "Passer en mode sombre", toLight: "Passer en mode clair", dark: "Mode sombre", light: "Mode clair" },
     footer: { languages: "Langues" },
     contact: {
@@ -63,7 +73,7 @@ export const fr: Messages = {
     hero: {
       badge: "L’art de l’échelle numérique",
       badgeRule: "1 PO = 96 PX",
-      h1Before: "Calculateur de pouces en ",
+      h1Before: "Convertisseur de pouces en ",
       h1Highlight: "pixels",
       h1After: "",
       shelfTitle: "Choisissez la résolution cible (DPI / PPI)",
@@ -341,7 +351,7 @@ export const fr: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Calculateur de pouces en pixels | Conversion avec PPI",
+      siteTitle: "Convertisseur de pouces en pixels | Conversion avec PPI",
       siteDescription:
         "Convertissez des pouces en pixels avec le PPI de votre choix. Découvrez la formule, calculez largeur et hauteur et consultez des exemples pour l’impression et le CSS.",
     },
@@ -362,99 +372,123 @@ export const fr: Messages = {
       copyright: "©2026 InchestoPixel.com",
       backToTop: "RETOUR EN HAUT",
     },
+    // Content: Content/Home Page Content (1).docx
     home: {
       intro:
-        "Ce calculateur convertit une mesure en pouces en pixels selon la résolution d’image choisie, exprimée en pixels par pouce (PPI). Le résultat dépend de ce réglage : à 300 PPI, 1 pouce vaut 300 pixels.",
+        "Convertissez des pouces en pixels en multipliant la mesure en pouces par la résolution choisie. À 300 DPI/PPI, 1 pouce équivaut à 300 pixels ; à 96 DPI/PPI, il équivaut à 96 pixels. Le bon résultat dépend de la valeur DPI/PPI utilisée.",
+      pixelsPerInch: {
+        heading: "Combien de pixels y a-t-il dans un pouce ?",
+        intro:
+          "Le nombre de pixels dans un pouce dépend de la résolution, mesurée en pixels par pouce (PPI). Il n’existe pas de réponse unique pour toutes les images ou tous les écrans.",
+        lead: "Pour une longueur d’un pouce :",
+        items: [
+          "À 72 PPI : 1 pouce = 72 pixels.",
+          "À 96 PPI : 1 pouce = 96 pixels.",
+          "À 150 PPI : 1 pouce = 150 pixels.",
+          "À 300 PPI : 1 pouce = 300 pixels.",
+        ],
+        after:
+          "Si une spécification d’impression demande 300 DPI et emploie ce terme pour désigner la résolution de l’image, une image d’un pouce de large nécessite 300 pixels en largeur. Une image de 1 × 1 pouce à 300 PPI nécessite 300 × 300 pixels, soit 90 000 pixels au total.",
+      },
       howTo: {
         heading: "Comment convertir des pouces en pixels",
         steps: [
-          "Saisissez la longueur à convertir, mesurée en pouces.",
-          "Choisissez la résolution d’image requise par votre projet. Pour l’impression, renseignez-vous auprès de votre imprimeur.",
-          "Calculez le nombre de pixels. Pour convertir la largeur et la hauteur, répétez le calcul pour chaque dimension avec le même réglage.",
+          "Saisissez la mesure en pouces. Pour les fractions, utilisez la valeur décimale complète : 2⅜ pouces font 2,375 pouces.",
+          "Utilisez la résolution requise pour votre projet. Pour l’impression, vérifiez la résolution d’image (PPI) demandée.",
+          "Calculez chaque dimension séparément. Pour une image, convertissez la largeur et la hauteur avec la même résolution.",
         ],
-        note: "Conservez la résolution avec votre résultat pour pouvoir vérifier plus tard la taille d’impression prévue.",
+        note: "Conservez la résolution avec votre résultat : « 1 200 px à 300 PPI » donne plus de contexte que « 1 200 px » seul.",
       },
       formula: {
-        heading: "Formule et exemples",
-        main: "Pixels = pouces × PPI",
-        explain: "Multipliez la longueur physique en pouces par le nombre de pixels par pouce pour obtenir le nombre de pixels sur cette dimension.",
-        backwardLead: "Pour le calcul inverse :",
-        backward: "Pouces = pixels ÷ PPI",
+        heading: "Formule de conversion et exemples",
+        main: "Pixels = Pouces × PPI",
+        dpiLead: "Dans les calculateurs qui appellent DPI la résolution de l’image, on l’écrit généralement ainsi :",
+        dpiMain: "Pixels = Pouces × DPI",
+        explain: "Ici, les pouces sont la longueur physique, PPI est le nombre de pixels d’image par pouce et les pixels (px) sont le nombre obtenu sur cette dimension.",
+        note: "PPI et DPI ont des sens techniques différents : le PPI décrit les pixels de l’image, tandis que le DPI décrit les points de l’imprimante. Pour les dimensions d’une image, utilisez le PPI d’image requis plutôt que le DPI matériel annoncé pour l’imprimante.",
+        whLead: "Pour la largeur et la hauteur :",
+        wh: ["Largeur en px = largeur en pouces × PPI", "Hauteur en px = hauteur en pouces × PPI"],
         examples: [
           {
-            heading: "Exemple d’une seule longueur",
-            lead: "À 96 PPI, une longueur de 2 pouces donne :",
-            math: ["2 × 96 = 192 pixels"],
+            heading: "Exemple 1 : une longueur CSS de 2 pouces",
+            lead: "Le CSS définit 1 in = 96 px, donc :",
+            math: ["2 × 96 = 192 px CSS"],
             after: [
-              "Ce résultat est exact pour la résolution choisie. Il ne signifie pas que chaque écran affiche 192 pixels sur deux pouces physiques.",
+              "Il s’agit d’une relation entre unités CSS. Elle ne garantit pas que l’élément mesure deux pouces physiques sur chaque écran.",
             ],
           },
           {
-            heading: "Exemple de largeur et de hauteur pour un tirage",
-            lead: "Pour une image de 8,5 × 11 pouces à 300 PPI :",
-            math: ["Largeur : 8,5 × 300 = 2 550 pixels", "Hauteur : 11 × 300 = 3 300 pixels"],
+            heading: "Exemple 2 : une page de 8,5 × 11 pouces à 300 PPI",
+            lead: "Convertissez les dimensions séparément :",
+            math: ["Largeur : 8,5 × 300 = 2 550 px", "Hauteur : 11 × 300 = 3 300 px"],
             after: [
-              "Les dimensions d’image requises sont de 2 550 × 3 300 pixels, avant tout fond perdu supplémentaire demandé par l’imprimeur.",
+              "Le résultat est 2 550 × 3 300 px, exprimé en largeur × hauteur. Cet exemple suppose que l’image occupe toute la page, sans fond perdu supplémentaire.",
             ],
           },
           {
-            heading: "Exemple d’un résultat décimal",
-            lead: "Pour 2,33 pouces à 150 PPI :",
-            math: ["2,33 × 150 = 349,5 pixels"],
+            heading: "Exemple 3 : une mesure fractionnaire à 150 PPI",
+            lead: "Pour une longueur de 2⅜ pouces :",
+            math: ["2,375 × 150 = 356,25 px"],
             after: [
-              "Les images matricielles exigent des dimensions en pixels entiers. En arrondissant 349,5 au pixel entier le plus proche, moitiés vers le haut, on obtient 350 pixels. À la même résolution, cela correspond à environ 2,333 pouces.",
+              "Le résultat mathématique est exactement 356,25 px. S’il vous faut une dimension en pixels entiers, l’arrondi au pixel le plus proche donne 356 px. Si une spécification exige au moins le nombre calculé, arrondissez plutôt à 357 px.",
             ],
           },
         ],
-        closing: "N’arrondissez qu’à la dernière étape, selon les exigences de votre projet.",
+        closing: "Gardez toute la précision pendant le calcul et n’arrondissez que le résultat final.",
       },
       reference: {
-        heading: "Tableau de référence pouces-pixels",
+        heading: "Tableau de référence des pouces en pixels",
         intro:
-          "Les en-têtes de colonne indiquent la [résolution d’image en PPI](print) ; les valeurs en dessous sont des nombres de pixels. Ces réglages sont des exemples, pas des exigences universelles.",
-        table: homeTable("fr", { corner: "Longueur (pouces)", col: "{ppi}" }),
-        caption: "Pouces en pixels à 72, 96, 150 et 300 PPI",
-        footnote: "Toutes les valeurs du tableau sont exactes pour les données indiquées.",
+          "Repérez votre mesure dans la colonne de gauche, puis lisez la ligne jusqu’à la résolution requise. Toutes les valeurs de conversion sont en pixels (px) et sont exactes.",
+        dpiNote:
+          "Ici, les en-têtes DPI désignent la [résolution de l’image en PPI](print), et non la résolution matérielle de l’imprimante.",
+        table: homeTable("fr", { corner: "Taille (pouces)", col: "{ppi} DPI" }),
+        caption: "Pouces en pixels à 72, 96, 150 et 300 DPI",
+        after:
+          "Par exemple, une image de 4 pouces de large × 6 pouces de haut à 300 PPI nécessite 1 200 × 1 800 px. Cherchez la largeur et la hauteur séparément.",
       },
-      guide: { eyebrow: "Fondements théoriques", title: "PIXELS, TAILLE D’IMPRESSION ET", highlight: "PPI" },
-      explainers: [
-        {
-          heading: "Pixels d’image, taille d’impression et pixels CSS",
-          paragraphs: [
-            "Les dimensions en pixels décrivent la largeur et la hauteur d’une image en pixels. Les dimensions d’impression décrivent sa taille physique en pouces. La résolution d’image relie les deux : les mêmes dimensions en pixels peuvent donner des tailles d’impression différentes.",
-            "Le CSS utilise une relation fixe : 1in = 96px. Ce sont des unités de référence CSS : un pixel CSS n’est donc pas forcément un pixel physique de l’appareil, et un pouce CSS à l’écran peut ne pas mesurer un vrai pouce. Utilisez cette relation pour le dimensionnement CSS, sans supposer qu’elle décrit la densité physique de pixels d’un écran.",
-          ],
-        },
-        {
-          heading: "Résolution d’image et résolution d’imprimante",
-          paragraphs: [
-            "Le PPI décrit les pixels d’image par pouce ; le DPI décrit les points par pouce produits par une imprimante. Ils sont liés dans la chaîne d’impression, mais ne sont pas interchangeables. Pour ce calculateur, utilisez la résolution d’image exigée plutôt que les caractéristiques matérielles de l’imprimante.",
-          ],
-        },
-        {
-          heading: "Changer la résolution n’ajoute pas de détail",
-          paragraphs: [
-            "Modifier seulement les métadonnées de résolution d’une image laisse son nombre de pixels inchangé et modifie sa taille d’impression prévue. Le rééchantillonnage, lui, modifie le nombre de pixels. Attribuer une résolution plus élevée ne crée aucun détail nouveau.",
-          ],
-        },
-      ],
+      guide: { eyebrow: "Guide de la résolution", title: "Choisir la", highlight: "bonne résolution" },
+      choosing: {
+        paragraphs: [
+          "Pour l’impression, utilisez la résolution d’image indiquée par votre imprimeur. 300 PPI est une cible courante pour les tirages détaillés, mais la valeur adaptée dépend du procédé d’impression, de l’image source et de la distance de lecture. Un chiffre plus élevé ne garantit pas à lui seul un meilleur résultat.",
+          "Pour la mise en page CSS, utilisez la relation fixe de 96 px par pouce CSS. Pour une mesure physique à l’écran, il faut connaître la densité de pixels réelle de l’écran et tenir compte de la mise à l’échelle ; 96 n’est pas un PPI universel des moniteurs.",
+        ],
+        cardsLead: "Gardez à l’esprit ces limites pratiques :",
+        cards: [
+          {
+            heading: "Conservez le rapport hauteur/largeur",
+            text:
+              "Utiliser le même PPI pour la largeur et la hauteur conserve leur rapport avant l’arrondi au pixel entier. Une image source aux proportions différentes peut nécessiter un recadrage ou des bordures.",
+          },
+          {
+            heading: "Vérifiez la zone d’image prévue",
+            text:
+              "Le format du papier, la taille de l’image et un fichier d’impression avec fond perdu peuvent avoir des dimensions différentes.",
+          },
+          {
+            heading: "Distinguez le calcul de la retouche",
+            text:
+              "Calculer un nombre de pixels plus élevé n’ajoute aucun détail à une image existante. Modifier son PPI sans rééchantillonnage change sa taille d’impression prévue sans changer ses dimensions en pixels.",
+          },
+        ],
+      },
       browse: "Parcourir par thème",
       faqDescription: "Réponses aux questions fréquentes sur la conversion de pouces en pixels.",
       faqs: [
         {
-          question: "Quelle résolution utiliser ?",
+          question: "Peut-on convertir des pouces en pixels sans connaître le DPI ou le PPI ?",
           answer:
-            "Utilisez la valeur exigée par le support final. Pour l’impression, demandez à l’imprimeur la résolution d’image nécessaire à la taille finale. Si un envoi numérique précise des dimensions en pixels, suivez directement ces dimensions.",
+            "Il n’existe pas de conversion physique unique des pouces en pixels sans résolution. Obtenez le PPI requis ou indiquez clairement votre hypothèse. Les longueurs CSS sont un cas défini : un pouce CSS équivaut à 96 pixels CSS.",
         },
         {
-          question: "La conversion en pixels modifie-t-elle le format de l’image ?",
+          question: "Comment reconvertir des pixels en pouces ?",
           answer:
-            "Utiliser la même résolution pour la largeur et la hauteur conserve leur rapport avant arrondi. Par exemple, une image de 4 × 4 pouces à 300 PPI devient 1 200 × 1 200 pixels. Les deux sont carrées : le rapport décrit la forme, pas la résolution.",
+            "Utilisez Pouces = Pixels ÷ PPI, avec une valeur de PPI positive. Par exemple, 1 800 px ÷ 300 PPI = 6 pouces. Calculez la largeur et la hauteur séparément pour trouver les dimensions d’impression d’une image.",
         },
         {
-          question: "Puis-je calculer la taille d’impression d’une image existante ?",
+          question: "Doubler la résolution double-t-il le nombre total de pixels ?",
           answer:
-            "Oui. Divisez chaque dimension en pixels par la résolution d’image prévue. À 300 PPI, une image de 1 800 × 1 200 pixels correspond à 6 × 4 pouces. Un recadrage ou une mise à l’échelle à l’impression peut modifier la taille finale.",
+            "Cela double chaque dimension pour une même taille physique : le nombre total de pixels est donc multiplié par quatre. Une image de 4 × 6 pouces fait 600 × 900 px à 150 PPI et 1 200 × 1 800 px à 300 PPI : 540 000 pixels contre 2 160 000 pixels.",
         },
       ],
     },
@@ -988,48 +1022,174 @@ export const fr: Messages = {
           },
         ],
       } as HubText,
-      sizes: sizesHub(
-        "fr",
-        {
-          nav: "Formats",
-          h1: "Formats d’impression et de papier courants en pixels",
-          description:
-            "Letter, A4, 4×6, 5×7, 8×10, 18×24, 24×36 et format carte en pixels à 72, 150 et 300 DPI. Choisissez un format et convertissez-le instantanément.",
-          answer: "Le papier Letter (8,5 × 11 po) fait 2 550 × 3 300 px à 300 DPI.",
-          overview: {
-            heading: "Tous les formats courants en un coup d’œil",
-            body: "Taille en pixels de chaque format à 72, 150 et 300 DPI.",
-            corner: "Format",
-          },
-          sizeBody:
-            "{label} mesure {w} × {h} po. À 300 DPI, cela donne {w300} × {h300} px, et à 72 DPI {w72} × {h72} px.",
-          faq: [
-            {
-              question: "Quel format est le plus courant pour l’impression ?",
-              answer: "Letter et A4 pour les documents, 4 × 6 et 5 × 7 pour les photos.",
-            },
-          ],
-        },
-        sizeLabels,
-      ),
-      chart: chartHub("fr", {
-        nav: "Tableau",
-        h1: "Tableau pouces en pixels (toutes les valeurs courantes)",
+      // Content: Content/Size Page Content.docx
+      sizes: {
+        nav: "Formats",
+        h1: "Formats courants en pixels",
+        seoTitle: "Formats courants en pixels à 72, 96, 150 et 300 PPI",
         description:
-          "Tableau de conversion des pouces en pixels de 1/8 à 96 pouces à 72, 96, 150 et 300 DPI. Trouvez toute valeur courante en un coup d’œil.",
-        answer: "Trouvez toute taille de 1/8 à 96 pouces à 72, 96, 150 et 300 DPI.",
-        chart: {
-          heading: "Tableau de conversion",
-          body: "Le tableau de référence complet. Chaque ligne est une valeur vers laquelle vous pouvez créer un lien.",
-          corner: "Pouces",
-        },
-        items: ["1/8 de pouce", "2 pouces", "2,5 pouces", "3 pouces", "4 pouces", "5 pouces", "8,5 pouces"],
-        itemBody:
-          "{label} correspond à {px72} px à 72 DPI, {px96} px à 96 DPI, {px150} px à 150 DPI et {px300} px à 300 DPI.",
+          "Formats A4, US Letter, Tabloid et Half Letter en pixels à 72, 96, 150 et 300 PPI, avec les formules de conversion et des conseils de préparation à l’impression.",
+        answer:
+          "À 300 PPI, le format US Letter fait 2550 x 3300 pixels et l’A4 2480 x 3508 pixels. Utilisez le tableau ci-dessous pour trouver les dimensions en pixels des formats de papier courants, ou calculez un format personnalisé à partir de sa largeur, de sa hauteur et de sa résolution.",
+        sections: [
+          {
+            heading: "Formats de papier courants en pixels",
+            blocks: [
+              {
+                type: "p",
+                text: "Toutes les dimensions sont données en largeur x hauteur, en orientation portrait. PPI signifie pixels par pouce ; les outils de conversion appellent souvent ce réglage DPI.",
+              },
+              {
+                type: "table",
+                caption: "Formats de papier courants en pixels à 72, 96, 150 et 300 PPI",
+                table: paperTable("fr", {
+                  corner: "Format de papier",
+                  inches: "Pouces",
+                  names: ["US Letter", "A4", "Tabloid", "Half Letter", "Personnalisé"],
+                }),
+              },
+              {
+                type: "p",
+                text: "*L’A4 mesure exactement 210 x 297 mm. Ses dimensions en pouces sont approximatives. Les valeurs en pixels ci-dessus sont calculées à partir des millimètres et arrondies au pixel entier le plus proche.",
+              },
+            ],
+          },
+          {
+            heading: "Comment convertir des pouces en pixels",
+            blocks: [
+              { type: "p", text: "Multipliez chaque dimension en pouces par la résolution d’image requise :" },
+              {
+                type: "math",
+                lines: ["Largeur en pixels = largeur en pouces x PPI", "Hauteur en pixels = hauteur en pouces x PPI"],
+              },
+              {
+                type: "p",
+                text: "Pour une page de 8,5 x 11 pouces à 300 PPI : 8,5 x 300 = 2550 pixels de large et 11 x 300 = 3300 pixels de haut. Pour des mesures en millimètres, utilisez pixels = millimètres ÷ 25,4 x PPI.",
+              },
+            ],
+          },
+          {
+            heading: "Quelle résolution choisir ?",
+            blocks: [
+              {
+                type: "p",
+                text: "Pour de nombreux tirages de qualité, 300 PPI est un bon point de départ. Suivez les spécifications de votre imprimeur ; les grands tirages vus de loin peuvent nécessiter moins de résolution.",
+              },
+              {
+                type: "p",
+                text: "Pour les sites web et les visuels numériques, choisissez des dimensions en pixels adaptées à l’écran ou à la plateforme visés. Le CSS définit 1 pouce comme 96 pixels CSS, mais cela ne signifie pas que chaque écran compte 96 pixels physiques par pouce. Ni 72 ni 96 PPI ne sont une exigence universelle pour les images web.",
+              },
+            ],
+          },
+          {
+            heading: "Choisir les bonnes dimensions de papier",
+            blocks: [
+              {
+                type: "sub",
+                heading: "US Letter et 8 x 11 pouces",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Le format US Letter mesure 8,5 x 11 pouces. Une vraie page de 8 x 11 pouces est plus étroite et nécessite 2400 x 3300 pixels à 300 PPI. Vérifiez le format de papier prévu avant de créer votre fichier.",
+                  },
+                ],
+              },
+              {
+                type: "sub",
+                heading: "Papier A4",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "L’A4 mesure 210 x 297 mm ; il est plus étroit et plus haut que l’US Letter. Calculez à partir des millimètres pour éviter les erreurs d’arrondi : 210 ÷ 25,4 x 300 s’arrondit à 2480 pixels. Multiplier la largeur arrondie de 8,27 pouces par 300 donne au contraire 2481 pixels.",
+                  },
+                ],
+              },
+              {
+                type: "sub",
+                heading: "Tabloid et Half Letter",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Le format Tabloid mesure 11 x 17 pouces, soit deux fois la surface de l’US Letter. Le Half Letter mesure 5,5 x 8,5 pouces, soit la moitié de sa surface. Utilisez le tableau pour choisir la résolution de votre mise en page.",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
         faq: [
           {
-            question: "Où sont les autres valeurs ?",
-            answer: "Les valeurs comme 10, 12, 24 ou 48 pouces figurent dans les lignes du tableau ci-dessus.",
+            question: "DPI et PPI, est-ce la même chose ?",
+            answer:
+              "Non. Le PPI décrit les pixels d’image par pouce, tandis que le DPI décrit les points qu’une imprimante peut produire par pouce. Pour convertir des pouces en pixels, utilisez le PPI d’image prévu, même si l’outil appelle ce champ DPI.",
+          },
+          {
+            question: "Comment calculer les dimensions en paysage ?",
+            answer:
+              "Inversez la largeur et la hauteur. À 300 PPI, l’US Letter en paysage fait 3300 x 2550 pixels, et le Tabloid en paysage 5100 x 3300 pixels.",
+          },
+        ],
+      } as HubText,
+      // Content: Content/Chart Page Content.docx
+      chart: chartHub("fr", {
+        nav: "Tableau",
+        h1: "Tableau de conversion des pouces en pixels",
+        seoTitle: "Tableau de conversion pouces en pixels (72, 96, 150, 300 DPI)",
+        description:
+          "Tableau des pouces en pixels de 1/8 de pouce à 96 pouces à 72, 96, 150 et 300 DPI, avec les conversions courantes et la formule Pixels = Pouces × DPI.",
+        answer: "Formule : Pixels = Pouces × DPI",
+        chart: {
+          heading: "Pouces en pixels à 72, 96, 150 et 300 DPI",
+          caption: "Tableau de conversion des pouces en pixels à 72, 96, 150 et 300 DPI",
+          corner: "Pouces",
+          col: "{dpi} DPI (px)",
+          eighth: "1/8 ({v})",
+        },
+        common: {
+          heading: "Conversions courantes de pouces en pixels",
+          items: ["1/8 de pouce", "1 pouce", "2 pouces", "2,5 pouces", "3 pouces", "4 pouces", "6 pouces", "8,5 pouces", "11 pouces"],
+          body: "{label} : {px72} px à 72 DPI, {px96} px à 96 DPI, {px150} px à 150 DPI et {px300} px à 300 DPI.",
+        },
+        faq: [
+          {
+            question: "Combien de pixels y a-t-il dans un pouce ?",
+            answer:
+              "Cela dépend du DPI. Un pouce correspond à 72 px à 72 DPI, 96 px à 96 DPI, 150 px à 150 DPI et 300 px à 300 DPI.",
+          },
+          {
+            question: "Comment convertir des pouces en pixels ?",
+            answer:
+              "Multipliez le nombre de pouces par le DPI. Par exemple, {#8.5} pouces à 300 DPI donnent {#8.5} × 300 = {#2550} px.",
+          },
+          {
+            question: "Comment convertir des pixels en pouces ?",
+            answer:
+              "Divisez le nombre de pixels par le DPI. Par exemple, {#1200} px à 300 DPI donnent {#1200} ÷ 300 = 4 pouces.",
+          },
+          {
+            question: "Quel DPI utiliser pour les écrans et le web ?",
+            answer:
+              "Utilisez 96 DPI pour le web et le CSS, car le CSS définit 96 px par pouce. Certains outils de conception et logiciels plus anciens utilisent 72 DPI comme norme.",
+          },
+          {
+            question: "Quel DPI utiliser pour l’impression ?",
+            answer:
+              "300 DPI est la norme pour des impressions nettes et de haute qualité. 150 DPI suffit souvent pour les grandes affiches et banderoles vues de loin.",
+          },
+          {
+            question: "Quelle est la taille en pixels d’une page US Letter à 300 DPI ?",
+            answer:
+              "Le format US Letter mesure {#8.5} × 11 pouces, soit {#2550} × {#3300} px à 300 DPI.",
+          },
+          {
+            question: "Pourquoi certains résultats ont-ils des décimales ?",
+            answer:
+              "Certaines conversions ne donnent pas un nombre entier, comme 1/8 de pouce à 150 DPI, soit {#18.75} px. Les pixels sont des unités entières : le résultat est donc généralement arrondi au pixel le plus proche (19 px).",
+          },
+          {
+            question: "Changer le DPI modifie-t-il le nombre de pixels d’une image ?",
+            answer:
+              "Non. Le DPI indique seulement combien de pixels sont imprimés par pouce : il modifie donc la taille d’impression. Les dimensions en pixels de l’image restent les mêmes, sauf si vous la rééchantillonnez.",
           },
         ],
       }),

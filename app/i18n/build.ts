@@ -7,7 +7,7 @@ import { fill, numberFormat } from "./format";
 import {
   CHART_HIGHLIGHTS,
   CHART_VALUES,
-  COMMON_SIZES,
+  PAPER_SIZES,
   PRINT_SIZES,
   type FaqEntry,
   type HubText,
@@ -15,6 +15,8 @@ import {
 } from "../lib/hubs";
 
 /* ---------- tables used inside written content ---------- */
+
+const HOME_TABLE_INCHES = [0.5, 1, 2, 3, 4, 5, 6, 7, 8, 8.5, 9, 10, 11, 12, 14, 16, 18, 20, 24];
 
 /** Software page: 1–8 inches at 96, 150 and 300 PPI. */
 export function softwareTable(locale: Locale, t: { corner: string; cols: [string, string, string] }): Table {
@@ -26,14 +28,14 @@ export function softwareTable(locale: Locale, t: { corner: string; cols: [string
   };
 }
 
-/** Homepage: 1–11 inches at 72, 96, 150 and 300 PPI. `col` uses {ppi}. */
+/** Homepage reference table (Content/Home Page Content (1).docx): 0.5–24 inches at 72, 96, 150 and 300 DPI. `col` uses {ppi}. */
 export function homeTable(locale: Locale, t: { corner: string; col: string }): Table {
   const f = numberFormat(locale);
   const ppis = [72, 96, 150, 300];
   return {
     corner: t.corner,
     cols: ppis.map((p) => fill(t.col, { ppi: p })),
-    rows: [1, 2, 4, 8.5, 11].map((i) => ({ label: f.dec(i), cells: ppis.map((p) => f.px(i, p)) })),
+    rows: HOME_TABLE_INCHES.map((i) => ({ label: f.dec(i), cells: ppis.map((p) => f.px(i, p)) })),
   };
 }
 
@@ -50,102 +52,106 @@ export function printTable(locale: Locale, t: { corner: string; cols: [string, s
   };
 }
 
-/* ---------- pages that are mostly computed ---------- */
-
-interface PageWords {
-  nav: string;
-  h1: string;
-  title?: string;
-  seoTitle?: string;
-  description: string;
-  answer: string;
-  faq: FaqEntry[];
-}
-
-export interface SizesText extends PageWords {
-  overview: { heading: string; body: string; corner: string };
-  /** {label} {w} {h} {w300} {h300} {w72} {h72} */
-  sizeBody: string;
-}
-
-export interface ChartText extends PageWords {
-  chart: { heading: string; body: string; corner: string };
-  /** One label per CHART_HIGHLIGHTS value, same order (1/8 inch, 2 inches, …). */
-  items: string[];
-  /** {label} {px72} {px96} {px150} {px300} */
-  itemBody: string;
-}
-
-const words = ({ nav, h1, title, seoTitle, description, answer, faq }: PageWords) => ({
-  nav,
-  h1,
-  ...(title ? { title } : {}),
-  ...(seoTitle ? { seoTitle } : {}),
-  description,
-  answer,
-  faq,
-});
-
-export function sizesHub(locale: Locale, t: SizesText, sizeLabels: string[]): HubText {
+/**
+ * Sizes page: paper sizes at 72, 96, 150 and 300 PPI, written "2550 x 3300" like the content document.
+ * `names` has one label per PAPER_SIZES row; A4 is computed from millimetres and marked with *.
+ */
+export function paperTable(locale: Locale, t: { corner: string; inches: string; names: string[] }): Table {
   const f = numberFormat(locale);
-  const dpis = [72, 150, 300];
+  const ppis = [72, 96, 150, 300];
   return {
-    ...words(t),
-    sections: [
-      {
-        heading: t.overview.heading,
-        body: t.overview.body,
-        table: {
-          corner: t.overview.corner,
-          cols: dpis.map((d) => `${d} DPI`),
-          rows: COMMON_SIZES.map((s, i) => ({
-            label: sizeLabels[i],
-            cells: dpis.map((d) => `${f.px(s.w, d)} × ${f.px(s.h, d)}`),
-          })),
-        },
-      },
-      ...COMMON_SIZES.map((s, i) => ({
-        heading: sizeLabels[i],
-        body: fill(t.sizeBody, {
-          label: sizeLabels[i],
-          w: f.dec(s.w, 3),
-          h: f.dec(s.h, 3),
-          w300: f.px(s.w, 300),
-          h300: f.px(s.h, 300),
-          w72: f.px(s.w, 72),
-          h72: f.px(s.h, 72),
-        }),
-      })),
-    ],
+    corner: t.corner,
+    cols: [t.inches, ...ppis.map((p) => `${p} PPI`)],
+    rows: PAPER_SIZES.map((size, i) => {
+      const [w, h] = size.mm ? [size.mm[0] / 25.4, size.mm[1] / 25.4] : [size.w, size.h];
+      return {
+        label: t.names[i],
+        cells: [
+          `${f.dec(size.w)} x ${f.dec(size.h)}${size.mm ? "*" : ""}`,
+          ...ppis.map((p) => `${Math.round(w * p)} x ${Math.round(h * p)}`),
+        ],
+      };
+    }),
   };
 }
 
+/* ---------- chart page ---------- */
+
+export interface ChartText {
+  nav: string;
+  h1: string;
+  seoTitle: string;
+  description: string;
+  answer: string;
+  chart: {
+    heading: string;
+    caption: string;
+    corner: string;
+    /** Column header; {dpi} is the resolution. */
+    col: string;
+    /** Label of the first row; {v} is 0.125. */
+    eighth: string;
+  };
+  common: {
+    heading: string;
+    /** One label per CHART_HIGHLIGHTS value, same order. */
+    items: string[];
+    /** {label} {px72} {px96} {px150} {px300}, rounded to whole pixels. */
+    body: string;
+  };
+  /** {#1234.5} in a question or answer is written as a number in the page's language. */
+  faq: FaqEntry[];
+}
+
+/** Chart page (content: Content/Chart Page Content.docx): full table with exact values, common values, FAQ. */
 export function chartHub(locale: Locale, t: ChartText): HubText {
   const f = numberFormat(locale);
   const dpis = [72, 96, 150, 300];
-  const label = (x: number) => (x === 0.125 ? "1/8" : f.dec(x));
+  const nums = (text: string) => text.replace(/\{#([\d.]+)\}/g, (_, n: string) => f.dec(Number(n), 3));
   return {
-    ...words(t),
+    nav: t.nav,
+    h1: t.h1,
+    seoTitle: t.seoTitle,
+    description: t.description,
+    answer: t.answer,
     sections: [
       {
         heading: t.chart.heading,
-        body: t.chart.body,
-        table: {
-          corner: t.chart.corner,
-          cols: dpis.map((d) => `${d} DPI`),
-          rows: CHART_VALUES.map((v) => ({ label: label(v), cells: dpis.map((d) => f.px(v, d)) })),
-        },
+        blocks: [
+          {
+            type: "table",
+            caption: t.chart.caption,
+            table: {
+              corner: t.chart.corner,
+              cols: dpis.map((d) => fill(t.chart.col, { dpi: d })),
+              rows: CHART_VALUES.map((v) => ({
+                label: v === 0.125 ? fill(t.chart.eighth, { v: f.dec(v, 3) }) : f.dec(v),
+                cells: dpis.map((d) => f.dec(v * d)),
+              })),
+            },
+          },
+        ],
       },
-      ...CHART_HIGHLIGHTS.map((c, i) => ({
-        heading: t.items[i],
-        body: fill(t.itemBody, {
-          label: t.items[i],
-          px72: f.px(c.value, 72),
-          px96: f.px(c.value, 96),
-          px150: f.px(c.value, 150),
-          px300: f.px(c.value, 300),
-        }),
-      })),
+      {
+        heading: t.common.heading,
+        blocks: CHART_HIGHLIGHTS.map((v, i) => ({
+          type: "sub" as const,
+          heading: t.common.items[i],
+          blocks: [
+            {
+              type: "p" as const,
+              text: fill(t.common.body, {
+                label: t.common.items[i],
+                px72: f.px(v, 72),
+                px96: f.px(v, 96),
+                px150: f.px(v, 150),
+                px300: f.px(v, 300),
+              }),
+            },
+          ],
+        })),
+      },
     ],
+    faq: t.faq.map((q) => ({ question: nums(q.question), answer: nums(q.answer) })),
   };
 }

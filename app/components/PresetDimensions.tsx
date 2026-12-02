@@ -27,7 +27,7 @@ const PRESETS: PresetItem[] = [
   { id: "art-30x40", category: "art", wIn: 30, hIn: 40, aspect: "3:4", recommendedDpi: 300 },
   // Editorial & Stationery
   { id: "ed-us-letter", category: "editorial", wIn: 8.5, hIn: 11, aspect: "1:1.29", recommendedDpi: 300 },
-  { id: "ed-a4", category: "editorial", wIn: 8.27, hIn: 11.69, aspect: "1:√2", recommendedDpi: 300 },
+  { id: "ed-a4", category: "editorial", wIn: 8.2677, hIn: 11.6929, aspect: "1:√2", recommendedDpi: 300 },
   { id: "ed-biz-card", category: "editorial", wIn: 3.5, hIn: 2.0, aspect: "7:4", recommendedDpi: 300 },
   { id: "ed-coffee-table", category: "editorial", wIn: 12, hIn: 12, aspect: "1:1", recommendedDpi: 300 },
   // Devices & Screen

@@ -18,11 +18,44 @@ function MathLine({ children, large }: { children: React.ReactNode; large?: bool
   );
 }
 
-/** Homepage content sections from Content/Home Page Content.docx: method, formula with examples, reference table. */
+/** A bulleted list in the section text style. */
+function Bullets({ items, className = "" }: { items: string[]; className?: string }) {
+  return (
+    <ul className={`mt-3 space-y-2 ${className}`}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Side note in a soft box. */
+function Note({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mt-4 rounded-xl border border-line bg-surface-muted px-4 py-3 text-sm leading-relaxed text-ink-soft">
+      {children}
+    </p>
+  );
+}
+
+/**
+ * Homepage content sections from Content/Home Page Content (1).docx:
+ * pixels in an inch, method, formula with examples, reference table.
+ */
 export default function HomeTopics({ locale }: { locale: Locale }) {
-  const { howTo, formula, reference } = getMessages(locale).content.home;
+  const { pixelsPerInch, howTo, formula, reference } = getMessages(locale).content.home;
   return (
     <div className="mx-auto max-w-5xl space-y-5 px-4 pb-6 sm:px-6 lg:px-8">
+      <SectionCard id="pixels-in-an-inch" title={pixelsPerInch.heading}>
+        <p className={bodyClass}>{pixelsPerInch.intro}</p>
+        <p className={bodyClass}>{pixelsPerInch.lead}</p>
+        <Bullets items={pixelsPerInch.items} />
+        <p className={`${bodyClass} mt-4`}>{pixelsPerInch.after}</p>
+      </SectionCard>
+
       <SectionCard id="how-to-convert" title={howTo.heading}>
         <ol className="mt-4 space-y-3">
           {howTo.steps.map((step, i) => (
@@ -37,16 +70,19 @@ export default function HomeTopics({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
-        <p className="mt-4 rounded-xl border border-line bg-surface-muted px-4 py-3 text-sm leading-relaxed text-ink-soft">
-          {howTo.note}
-        </p>
+        <Note>{howTo.note}</Note>
       </SectionCard>
 
       <SectionCard id="formula" title={formula.heading}>
         <MathLine large>{formula.main}</MathLine>
+        <p className={bodyClass}>{formula.dpiLead}</p>
+        <MathLine large>{formula.dpiMain}</MathLine>
         <p className={bodyClass}>{formula.explain}</p>
-        <p className={bodyClass}>{formula.backwardLead}</p>
-        <MathLine large>{formula.backward}</MathLine>
+        <Note>{formula.note}</Note>
+        <p className={`${bodyClass} mt-4`}>{formula.whLead}</p>
+        {formula.wh.map((line) => (
+          <MathLine key={line}>{line}</MathLine>
+        ))}
 
         <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {formula.examples.map((ex) => (
@@ -71,11 +107,12 @@ export default function HomeTopics({ locale }: { locale: Locale }) {
       </SectionCard>
 
       <SectionCard id="quick-table" title={reference.heading}>
+        <p className={bodyClass}>{reference.intro}</p>
         <p className={bodyClass}>
-          <LinkedText text={reference.intro} locale={locale} />
+          <LinkedText text={reference.dpiNote} locale={locale} />
         </p>
         <DataTable table={reference.table} caption={reference.caption} />
-        <p className="mt-3 text-xs text-ink-muted">{reference.footnote}</p>
+        <p className={`${bodyClass} mt-4`}>{reference.after}</p>
       </SectionCard>
     </div>
   );

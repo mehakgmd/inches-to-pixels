@@ -1,6 +1,6 @@
 /** Indonesian (Bahasa Indonesia). Same shape as en.ts. */
 import type { HubText, InfoText } from "../../lib/hubs";
-import { chartHub, homeTable, printTable, sizesHub, softwareTable } from "../build";
+import { chartHub, homeTable, paperTable, printTable, softwareTable } from "../build";
 import type { Messages } from "./en";
 
 const sizeLabels = [
@@ -41,6 +41,16 @@ export const id: Messages = {
       more: "Lainnya",
       info: { about: "Tentang Kami", contact: "Hubungi Kami", privacy: "Kebijakan Privasi" },
     },
+    /** 404 page. */
+    notFound: {
+      title: "Halaman tidak ditemukan",
+      eyebrow: "Error 404",
+      heading: "Halaman ini tidak dapat ditemukan",
+      body: "Halaman yang Anda cari mungkin telah dipindahkan, diganti namanya, atau tidak pernah ada. Periksa alamatnya, atau pilih salah satu halaman di bawah.",
+      home: "Kembali ke beranda",
+      converter: "Buka konverter",
+      popular: "Halaman populer",
+    },
     theme: { toDark: "Beralih ke mode gelap", toLight: "Beralih ke mode terang", dark: "Mode gelap", light: "Mode terang" },
     footer: { languages: "Bahasa" },
     contact: {
@@ -63,7 +73,7 @@ export const id: Messages = {
     hero: {
       badge: "Seni skala digital",
       badgeRule: "1 INCI = 96 PX",
-      h1Before: "Kalkulator inci ke ",
+      h1Before: "Konverter inci ke ",
       h1Highlight: "piksel",
       h1After: "",
       shelfTitle: "Pilih resolusi target (DPI / PPI)",
@@ -341,7 +351,7 @@ export const id: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Kalkulator Inci ke Piksel | Konversi Ukuran dengan PPI",
+      siteTitle: "Konverter Inci ke Piksel | Konversi Ukuran dengan PPI",
       siteDescription:
         "Konversi inci ke piksel dengan PPI pilihan Anda. Pelajari rumusnya, hitung lebar dan tinggi, dan lihat contoh dimensi untuk cetak dan CSS.",
     },
@@ -362,99 +372,123 @@ export const id: Messages = {
       copyright: "©2026 InchestoPixel.com",
       backToTop: "KEMBALI KE ATAS",
     },
+    // Content: Content/Home Page Content (1).docx
     home: {
       intro:
-        "Gunakan kalkulator ini untuk mengonversi ukuran dalam inci ke piksel pada resolusi gambar pilihan Anda, yang diukur dalam piksel per inci (PPI). Hasilnya bergantung pada pengaturan ini: pada 300 PPI, 1 inci sama dengan 300 piksel.",
+        "Konversikan inci ke piksel dengan mengalikan ukuran dalam inci dengan resolusi yang dipilih. Pada 300 DPI/PPI, 1 inci sama dengan 300 piksel; pada 96 DPI/PPI, sama dengan 96 piksel. Hasil yang benar bergantung pada nilai DPI/PPI yang Anda gunakan.",
+      pixelsPerInch: {
+        heading: "Berapa piksel dalam satu inci?",
+        intro:
+          "Jumlah piksel dalam satu inci bergantung pada resolusi, yang diukur dalam piksel per inci (PPI). Tidak ada satu jawaban untuk setiap gambar atau layar.",
+        lead: "Untuk panjang satu inci:",
+        items: [
+          "Pada 72 PPI: 1 inci = 72 piksel.",
+          "Pada 96 PPI: 1 inci = 96 piksel.",
+          "Pada 150 PPI: 1 inci = 150 piksel.",
+          "Pada 300 PPI: 1 inci = 300 piksel.",
+        ],
+        after:
+          "Jika spesifikasi cetak meminta 300 DPI dan memakai istilah itu untuk resolusi gambar, gambar selebar satu inci membutuhkan 300 piksel melintang. Gambar 1 × 1 inci pada 300 PPI membutuhkan 300 × 300 piksel, atau total 90.000 piksel.",
+      },
       howTo: {
         heading: "Cara mengonversi inci ke piksel",
         steps: [
-          "Masukkan panjang yang ingin dikonversi, dalam satuan inci.",
-          "Pilih resolusi gambar yang dibutuhkan proyek Anda. Untuk cetak, tanyakan kepada percetakan Anda.",
-          "Hitung jumlah pikselnya. Untuk mengonversi lebar dan tinggi, ulangi perhitungan untuk setiap dimensi dengan pengaturan yang sama.",
+          "Masukkan ukuran dalam inci. Untuk pecahan, gunakan nilai desimal lengkap: 2⅜ inci adalah 2,375 inci.",
+          "Gunakan resolusi yang dibutuhkan proyek Anda. Untuk cetak, periksa PPI gambar yang diminta.",
+          "Hitung setiap dimensi secara terpisah. Untuk gambar, konversikan lebar dan tinggi dengan resolusi yang sama.",
         ],
-        note: "Simpan resolusi bersama hasilnya agar Anda bisa memeriksa ukuran cetak yang dimaksud nanti.",
+        note: "Simpan resolusi bersama hasilnya: “1.200 px pada 300 PPI” memberi konteks lebih banyak daripada “1.200 px” saja.",
       },
       formula: {
-        heading: "Rumus dan contoh",
-        main: "Piksel = inci × PPI",
-        explain: "Kalikan panjang fisik dalam inci dengan jumlah piksel per inci untuk mendapatkan jumlah piksel di sepanjang dimensi tersebut.",
-        backwardLead: "Untuk menghitung sebaliknya:",
-        backward: "Inci = piksel ÷ PPI",
+        heading: "Rumus konversi dan contoh",
+        main: "Piksel = Inci × PPI",
+        dpiLead: "Pada kalkulator yang menamai resolusi gambar sebagai DPI, rumus ini biasanya ditulis:",
+        dpiMain: "Piksel = Inci × DPI",
+        explain: "Di sini, inci adalah panjang fisik, PPI adalah jumlah piksel gambar per inci, dan piksel (px) adalah jumlah yang dihasilkan pada dimensi tersebut.",
+        note: "PPI dan DPI memiliki arti teknis yang berbeda: PPI menggambarkan piksel gambar, sedangkan DPI menggambarkan titik printer. Untuk dimensi gambar, gunakan PPI gambar yang diminta, bukan DPI perangkat keras yang diiklankan printer.",
+        whLead: "Untuk lebar dan tinggi:",
+        wh: ["Lebar dalam px = lebar dalam inci × PPI", "Tinggi dalam px = tinggi dalam inci × PPI"],
         examples: [
           {
-            heading: "Contoh satu panjang",
-            lead: "Pada 96 PPI, panjang 2 inci menjadi:",
-            math: ["2 × 96 = 192 piksel"],
+            heading: "Contoh 1: Panjang CSS 2 inci",
+            lead: "CSS mendefinisikan 1 in = 96 px, sehingga:",
+            math: ["2 × 96 = 192 px CSS"],
             after: [
-              "Hasil ini tepat untuk resolusi yang dipilih. Bukan berarti setiap layar menampilkan 192 piksel di sepanjang dua inci fisik.",
+              "Ini adalah hubungan satuan CSS. Hal ini tidak menjamin elemen berukuran dua inci fisik di setiap layar.",
             ],
           },
           {
-            heading: "Contoh lebar dan tinggi untuk cetak",
-            lead: "Untuk gambar 8,5 × 11 inci pada 300 PPI:",
-            math: ["Lebar: 8,5 × 300 = 2.550 piksel", "Tinggi: 11 × 300 = 3.300 piksel"],
+            heading: "Contoh 2: Halaman 8,5 × 11 inci pada 300 PPI",
+            lead: "Konversikan dimensinya secara terpisah:",
+            math: ["Lebar: 8,5 × 300 = 2.550 px", "Tinggi: 11 × 300 = 3.300 px"],
             after: [
-              "Dimensi gambar yang dibutuhkan adalah 2.550 × 3.300 piksel, sebelum tambahan bleed yang mungkin diminta percetakan.",
+              "Hasilnya 2.550 × 3.300 px, ditulis sebagai lebar × tinggi. Contoh ini mengasumsikan gambar menempati seluruh ukuran halaman, tanpa bleed tambahan.",
             ],
           },
           {
-            heading: "Contoh hasil piksel desimal",
-            lead: "Untuk 2,33 inci pada 150 PPI:",
-            math: ["2,33 × 150 = 349,5 piksel"],
+            heading: "Contoh 3: Ukuran pecahan pada 150 PPI",
+            lead: "Untuk panjang 2⅜ inci:",
+            math: ["2,375 × 150 = 356,25 px"],
             after: [
-              "Gambar raster membutuhkan dimensi piksel bulat. Membulatkan 349,5 ke piksel bulat terdekat, dengan setengah dibulatkan ke atas, menghasilkan 350 piksel. Pada resolusi yang sama, itu setara dengan sekitar 2,333 inci.",
+              "Hasil matematisnya tepat 356,25 px. Jika Anda membutuhkan dimensi gambar dalam piksel bulat, pembulatan ke piksel terdekat menghasilkan 356 px. Jika spesifikasi mensyaratkan minimal jumlah hasil hitungan, bulatkan ke atas menjadi 357 px.",
             ],
           },
         ],
-        closing: "Bulatkan hanya di langkah terakhir, sesuai kebutuhan proyek Anda.",
+        closing: "Pertahankan presisi penuh selama perhitungan dan bulatkan hanya hasil akhirnya.",
       },
       reference: {
-        heading: "Tabel acuan inci ke piksel",
+        heading: "Tabel referensi inci ke piksel",
         intro:
-          "Judul kolom menunjukkan [resolusi gambar dalam PPI](print); nilai di bawahnya adalah jumlah piksel. Pengaturan ini hanyalah contoh, bukan ketentuan universal.",
-        table: homeTable("id", { corner: "Panjang (inci)", col: "{ppi}" }),
-        caption: "Inci ke piksel pada 72, 96, 150, dan 300 PPI",
-        footnote: "Semua nilai tabel tepat untuk masukan yang tercantum.",
+          "Cari ukuran Anda di kolom kiri, lalu baca ke kanan hingga resolusi yang dibutuhkan. Semua nilai konversi dalam piksel (px) dan bersifat tepat.",
+        dpiNote:
+          "Di sini, judul kolom DPI mengacu pada [resolusi gambar dalam PPI](print), bukan resolusi perangkat keras printer.",
+        table: homeTable("id", { corner: "Ukuran (inci)", col: "{ppi} DPI" }),
+        caption: "Inci ke piksel pada 72, 96, 150, dan 300 DPI",
+        after:
+          "Misalnya, gambar selebar 4 inci × setinggi 6 inci pada 300 PPI membutuhkan 1.200 × 1.800 px. Cari lebar dan tinggi secara terpisah.",
       },
-      guide: { eyebrow: "Dasar teori", title: "PIKSEL, UKURAN CETAK, DAN", highlight: "PPI" },
-      explainers: [
-        {
-          heading: "Piksel gambar, ukuran cetak, dan piksel CSS",
-          paragraphs: [
-            "Dimensi piksel menggambarkan lebar dan tinggi gambar dalam piksel. Dimensi cetak menggambarkan ukuran fisiknya dalam inci. Resolusi gambar menghubungkan keduanya: dimensi piksel yang sama bisa menghasilkan ukuran cetak yang berbeda.",
-            "CSS memakai hubungan tetap: 1in = 96px. Ini adalah satuan acuan CSS, sehingga piksel CSS belum tentu sama dengan satu piksel fisik perangkat, dan inci CSS di layar mungkin tidak benar-benar berukuran satu inci. Gunakan hubungan ini untuk ukuran CSS; jangan menganggapnya menggambarkan kerapatan piksel fisik layar.",
-          ],
-        },
-        {
-          heading: "Resolusi gambar dan resolusi printer",
-          paragraphs: [
-            "PPI menggambarkan piksel gambar per inci; DPI menggambarkan titik per inci yang dihasilkan printer. Keduanya berkaitan dalam alur kerja cetak, tetapi tidak dapat dipertukarkan. Untuk kalkulator ini, gunakan persyaratan resolusi gambar, bukan spesifikasi perangkat keras printer.",
-          ],
-        },
-        {
-          heading: "Mengubah resolusi tidak menambah detail gambar",
-          paragraphs: [
-            "Mengubah metadata resolusi gambar saja tidak mengubah jumlah pikselnya, tetapi mengubah ukuran cetak yang dimaksud. Resampling mengubah jumlah piksel. Sekadar menetapkan resolusi lebih tinggi tidak menciptakan detail baru.",
-          ],
-        },
-      ],
+      guide: { eyebrow: "Panduan resolusi", title: "Memilih", highlight: "resolusi yang tepat" },
+      choosing: {
+        paragraphs: [
+          "Untuk mencetak, gunakan resolusi gambar yang ditentukan penyedia jasa cetak Anda. 300 PPI adalah target umum untuk cetakan detail, tetapi nilai yang sesuai bergantung pada proses cetak, gambar sumber, dan jarak pandang. Angka yang lebih tinggi saja tidak menjamin hasil yang lebih baik.",
+          "Untuk tata letak CSS, gunakan hubungan tetap 96 px per inci CSS. Untuk ukuran fisik di layar, Anda memerlukan kepadatan piksel layar yang sebenarnya dan harus memperhitungkan penskalaan; 96 bukan PPI universal untuk monitor.",
+        ],
+        cardsLead: "Ingat batasan praktis berikut:",
+        cards: [
+          {
+            heading: "Pertahankan rasio aspek",
+            text:
+              "Menggunakan PPI yang sama untuk lebar dan tinggi mempertahankan rasionya sebelum pembulatan ke piksel bulat. Gambar sumber dengan proporsi berbeda mungkin perlu dipotong atau diberi bingkai agar pas.",
+          },
+          {
+            heading: "Periksa area gambar yang dimaksud",
+            text:
+              "Ukuran kertas, ukuran gambar, dan file cetak dengan bleed bisa memiliki dimensi yang berbeda.",
+          },
+          {
+            heading: "Pisahkan perhitungan dari penyuntingan gambar",
+            text:
+              "Menghitung jumlah piksel yang lebih besar tidak menambah detail pada gambar yang sudah ada. Mengubah PPI-nya tanpa resampling mengubah ukuran cetak yang dimaksud, sementara dimensi pikselnya tetap sama.",
+          },
+        ],
+      },
       browse: "Jelajahi menurut topik",
       faqDescription: "Jawaban atas pertanyaan umum tentang konversi inci ke piksel.",
       faqs: [
         {
-          question: "Resolusi berapa yang sebaiknya saya gunakan?",
+          question: "Bisakah saya mengonversi inci ke piksel tanpa mengetahui DPI atau PPI?",
           answer:
-            "Gunakan nilai yang dibutuhkan hasil akhir Anda. Untuk cetak, tanyakan kepada percetakan resolusi gambar yang diperlukan pada ukuran akhir. Jika unggahan digital menyebutkan dimensi piksel, ikuti dimensi tersebut secara langsung.",
+            "Tanpa resolusi, tidak ada satu konversi fisik dari inci ke piksel. Dapatkan PPI yang dibutuhkan atau nyatakan asumsi secara eksplisit. Panjang CSS adalah kasus yang sudah ditetapkan: satu inci CSS sama dengan 96 piksel CSS.",
         },
         {
-          question: "Apakah konversi ke piksel mengubah rasio aspek?",
+          question: "Bagaimana cara mengonversi piksel kembali ke inci?",
           answer:
-            "Menggunakan resolusi yang sama untuk lebar dan tinggi menjaga rasionya sebelum pembulatan. Misalnya, gambar 4 × 4 inci pada 300 PPI menjadi 1.200 × 1.200 piksel. Keduanya persegi: rasio menggambarkan bentuk, bukan resolusi.",
+            "Gunakan Inci = Piksel ÷ PPI, dengan nilai PPI positif. Misalnya, 1.800 px ÷ 300 PPI = 6 inci. Hitung lebar dan tinggi secara terpisah untuk menemukan dimensi cetak sebuah gambar.",
         },
         {
-          question: "Bisakah saya menghitung ukuran cetak dari gambar yang sudah ada?",
+          question: "Apakah menggandakan resolusi menggandakan jumlah total piksel?",
           answer:
-            "Bisa. Bagi setiap dimensi piksel dengan resolusi gambar yang dimaksud. Pada 300 PPI, gambar 1.800 × 1.200 piksel setara dengan 6 × 4 inci. Pemangkasan atau penskalaan saat mencetak dapat mengubah ukuran akhir.",
+            "Untuk ukuran fisik yang sama, setiap dimensi menjadi dua kali lipat, sehingga jumlah total piksel menjadi empat kali lebih besar. Gambar 4 × 6 inci berukuran 600 × 900 px pada 150 PPI dan 1.200 × 1.800 px pada 300 PPI: 540.000 piksel dibandingkan 2.160.000 piksel.",
         },
       ],
     },
@@ -988,48 +1022,174 @@ export const id: Messages = {
           },
         ],
       } as HubText,
-      sizes: sizesHub(
-        "id",
-        {
-          nav: "Ukuran",
-          h1: "Ukuran Cetak dan Kertas Umum dalam Piksel",
-          description:
-            "Letter, A4, 4×6, 5×7, 8×10, 18×24, 24×36, dan ukuran kartu dalam piksel pada 72, 150, dan 300 DPI. Pilih ukuran dan konversi seketika.",
-          answer: "Kertas Letter (8,5 × 11 inci) berukuran 2.550 × 3.300 px pada 300 DPI.",
-          overview: {
-            heading: "Semua ukuran umum dalam sekilas",
-            body: "Ukuran piksel setiap format pada 72, 150, dan 300 DPI.",
-            corner: "Ukuran",
-          },
-          sizeBody:
-            "{label} berukuran {w} × {h} inci. Pada 300 DPI menjadi {w300} × {h300} px, dan pada 72 DPI menjadi {w72} × {h72} px.",
-          faq: [
-            {
-              question: "Ukuran apa yang paling umum untuk dicetak?",
-              answer: "Letter dan A4 untuk dokumen, 4 × 6 dan 5 × 7 untuk foto.",
-            },
-          ],
-        },
-        sizeLabels,
-      ),
-      chart: chartHub("id", {
-        nav: "Tabel",
-        h1: "Tabel Inci ke Piksel (Semua Nilai Umum)",
+      // Content: Content/Size Page Content.docx
+      sizes: {
+        nav: "Ukuran",
+        h1: "Ukuran Umum dalam Piksel",
+        seoTitle: "Ukuran Umum dalam Piksel pada 72, 96, 150, dan 300 PPI",
         description:
-          "Tabel konversi inci ke piksel dari 1/8 inci sampai 96 inci pada 72, 96, 150, dan 300 DPI. Temukan nilai umum apa pun dalam sekilas.",
-        answer: "Temukan ukuran apa pun dari 1/8 inci sampai 96 inci pada 72, 96, 150, dan 300 DPI.",
-        chart: {
-          heading: "Tabel konversi",
-          body: "Tabel acuan lengkap. Setiap baris adalah nilai yang bisa Anda tautkan.",
-          corner: "Inci",
-        },
-        items: ["1/8 inci", "2 inci", "2,5 inci", "3 inci", "4 inci", "5 inci", "8,5 inci"],
-        itemBody:
-          "{label} sama dengan {px72} px pada 72 DPI, {px96} px pada 96 DPI, {px150} px pada 150 DPI, dan {px300} px pada 300 DPI.",
+          "Ukuran A4, US Letter, Tabloid, dan Half Letter dalam piksel pada 72, 96, 150, dan 300 PPI. Lengkap dengan rumus konversi dan tips persiapan cetak.",
+        answer:
+          "Pada 300 PPI, US Letter berukuran 2550 x 3300 piksel, dan A4 berukuran 2480 x 3508 piksel. Gunakan tabel di bawah untuk menemukan dimensi piksel ukuran kertas umum, atau hitung ukuran khusus dari lebar, tinggi, dan resolusinya.",
+        sections: [
+          {
+            heading: "Ukuran kertas umum dalam piksel",
+            blocks: [
+              {
+                type: "p",
+                text: "Semua dimensi ditulis lebar x tinggi dalam orientasi potret. PPI berarti piksel per inci; alat konversi sering menyebut pengaturan ini DPI.",
+              },
+              {
+                type: "table",
+                caption: "Ukuran kertas umum dalam piksel pada 72, 96, 150, dan 300 PPI",
+                table: paperTable("id", {
+                  corner: "Ukuran kertas",
+                  inches: "Inci",
+                  names: ["US Letter", "A4", "Tabloid", "Half Letter", "Khusus"],
+                }),
+              },
+              {
+                type: "p",
+                text: "*A4 tepat berukuran 210 x 297 mm. Ukurannya dalam inci adalah perkiraan. Nilai piksel di atas memakai ukuran milimeter dan dibulatkan ke piksel bulat terdekat.",
+              },
+            ],
+          },
+          {
+            heading: "Cara mengonversi inci ke piksel",
+            blocks: [
+              { type: "p", text: "Kalikan setiap dimensi dalam inci dengan resolusi gambar yang dibutuhkan:" },
+              {
+                type: "math",
+                lines: ["Lebar dalam piksel = lebar dalam inci x PPI", "Tinggi dalam piksel = tinggi dalam inci x PPI"],
+              },
+              {
+                type: "p",
+                text: "Untuk halaman 8,5 x 11 inci pada 300 PPI: 8,5 x 300 = lebar 2550 piksel, dan 11 x 300 = tinggi 3300 piksel. Untuk ukuran dalam milimeter, gunakan piksel = milimeter ÷ 25,4 x PPI.",
+              },
+            ],
+          },
+          {
+            heading: "Resolusi apa yang sebaiknya digunakan?",
+            blocks: [
+              {
+                type: "p",
+                text: "Untuk banyak cetakan berkualitas tinggi, 300 PPI adalah titik awal yang baik. Ikuti spesifikasi percetakan Anda; cetakan besar yang dilihat dari jauh mungkin membutuhkan resolusi lebih rendah.",
+              },
+              {
+                type: "p",
+                text: "Untuk situs web dan grafis digital, pilih dimensi piksel yang sesuai dengan layar atau platform tujuan. CSS mendefinisikan 1 inci sebagai 96 piksel CSS, tetapi itu tidak berarti setiap layar memiliki 96 piksel fisik per inci. Baik 72 maupun 96 PPI bukan persyaratan universal untuk gambar web.",
+              },
+            ],
+          },
+          {
+            heading: "Memilih ukuran kertas yang tepat",
+            blocks: [
+              {
+                type: "sub",
+                heading: "US Letter dan 8 x 11 inci",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "US Letter berukuran 8,5 x 11 inci. Halaman 8 x 11 inci yang sebenarnya lebih sempit dan membutuhkan 2400 x 3300 piksel pada 300 PPI. Periksa ukuran kertas yang dimaksud sebelum membuat file.",
+                  },
+                ],
+              },
+              {
+                type: "sub",
+                heading: "Kertas A4",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "A4 berukuran 210 x 297 mm, lebih sempit dan lebih tinggi daripada US Letter. Hitung dari milimeter untuk menghindari kesalahan pembulatan: 210 ÷ 25,4 x 300 dibulatkan menjadi 2480 piksel. Jika lebar yang sudah dibulatkan, 8,27 inci, dikalikan 300, hasilnya justru 2481 piksel.",
+                  },
+                ],
+              },
+              {
+                type: "sub",
+                heading: "Tabloid dan Half Letter",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Tabloid berukuran 11 x 17 inci dan luasnya dua kali US Letter. Half Letter berukuran 5,5 x 8,5 inci dan luasnya setengahnya. Gunakan tabel untuk memilih resolusi tata letak Anda.",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
         faq: [
           {
-            question: "Di mana nilai lainnya?",
-            answer: "Nilai seperti 10, 12, 24, atau 48 inci ada sebagai baris di tabel konversi di atas.",
+            question: "Apakah DPI dan PPI sama?",
+            answer:
+              "Tidak. PPI menggambarkan piksel gambar per inci, sedangkan DPI menggambarkan titik yang dapat dihasilkan printer per inci. Untuk menghitung inci ke piksel, gunakan PPI gambar yang dimaksud meskipun alat Anda menamai kolom itu DPI.",
+          },
+          {
+            question: "Bagaimana menghitung dimensi lanskap?",
+            answer:
+              "Tukar lebar dan tingginya. Pada 300 PPI, US Letter lanskap berukuran 3300 x 2550 piksel; Tabloid lanskap berukuran 5100 x 3300 piksel.",
+          },
+        ],
+      } as HubText,
+      // Content: Content/Chart Page Content.docx
+      chart: chartHub("id", {
+        nav: "Tabel",
+        h1: "Tabel Konversi Inci ke Piksel",
+        seoTitle: "Tabel Konversi Inci ke Piksel (72, 96, 150, 300 DPI)",
+        description:
+          "Tabel inci ke piksel dari 1/8 inci hingga 96 inci pada 72, 96, 150, dan 300 DPI, lengkap dengan konversi umum dan rumus Piksel = Inci × DPI.",
+        answer: "Rumus: Piksel = Inci × DPI",
+        chart: {
+          heading: "Inci ke piksel pada 72, 96, 150, dan 300 DPI",
+          caption: "Tabel konversi inci ke piksel pada 72, 96, 150, dan 300 DPI",
+          corner: "Inci",
+          col: "{dpi} DPI (px)",
+          eighth: "1/8 ({v})",
+        },
+        common: {
+          heading: "Konversi Inci ke Piksel yang Umum",
+          items: ["1/8 inci", "1 inci", "2 inci", "2,5 inci", "3 inci", "4 inci", "6 inci", "8,5 inci", "11 inci"],
+          body: "{label} sama dengan {px72} px pada 72 DPI, {px96} px pada 96 DPI, {px150} px pada 150 DPI, dan {px300} px pada 300 DPI.",
+        },
+        faq: [
+          {
+            question: "Berapa piksel dalam satu inci?",
+            answer:
+              "Tergantung DPI-nya. Satu inci sama dengan 72 px pada 72 DPI, 96 px pada 96 DPI, 150 px pada 150 DPI, dan 300 px pada 300 DPI.",
+          },
+          {
+            question: "Bagaimana cara mengonversi inci ke piksel?",
+            answer:
+              "Kalikan jumlah inci dengan DPI. Misalnya, {#8.5} inci pada 300 DPI adalah {#8.5} × 300 = {#2550} px.",
+          },
+          {
+            question: "Bagaimana cara mengonversi piksel ke inci?",
+            answer:
+              "Bagi jumlah piksel dengan DPI. Misalnya, {#1200} px pada 300 DPI adalah {#1200} ÷ 300 = 4 inci.",
+          },
+          {
+            question: "DPI berapa yang sebaiknya dipakai untuk layar dan web?",
+            answer:
+              "Gunakan 96 DPI untuk pekerjaan web dan CSS, karena CSS mendefinisikan 96 px per inci. Beberapa alat desain dan perangkat lunak lama memakai 72 DPI sebagai standar.",
+          },
+          {
+            question: "DPI berapa yang sebaiknya dipakai untuk mencetak?",
+            answer:
+              "300 DPI adalah standar untuk hasil cetak yang tajam dan berkualitas tinggi. 150 DPI sering kali cukup untuk poster dan spanduk besar yang dilihat dari jauh.",
+          },
+          {
+            question: "Berapa ukuran piksel halaman US Letter pada 300 DPI?",
+            answer:
+              "US Letter berukuran {#8.5} × 11 inci, yaitu {#2550} × {#3300} px pada 300 DPI.",
+          },
+          {
+            question: "Mengapa beberapa hasil memiliki desimal?",
+            answer:
+              "Beberapa konversi tidak menghasilkan bilangan bulat, misalnya 1/8 inci pada 150 DPI, yaitu {#18.75} px. Piksel adalah satuan bulat, jadi hasilnya biasanya dibulatkan ke piksel terdekat (19 px).",
+          },
+          {
+            question: "Apakah mengubah DPI mengubah jumlah piksel dalam gambar?",
+            answer:
+              "Tidak. DPI hanya menentukan berapa piksel yang dicetak per inci, sehingga yang berubah adalah ukuran cetaknya. Dimensi piksel gambar tetap sama kecuali Anda melakukan resampling.",
           },
         ],
       }),
