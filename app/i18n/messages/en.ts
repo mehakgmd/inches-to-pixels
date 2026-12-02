@@ -163,11 +163,11 @@ const ui = {
     surfaceArea: "Surface area",
     lengthInInches: "Length in inches",
     lengthInPixels: "Length in pixels",
-    pixelsAt: "Pixels at {dpi} DPI",
+    pixelsAt: "Size in Pixels",
     copyPixels: "Copy pixels",
     formulaTitle: "The formula",
-    formula: "Pixels = Inches × DPI",
-    reverse: "Reverse: Inches = Pixels ÷ DPI",
+    formula: "Pixels = Inches × DPI/PPI",
+    reverse: "Reverse: Inches = Pixels ÷ DPI/PPI",
     copyCss: "Copy CSS",
   },
   visual: {
@@ -392,9 +392,9 @@ const ui = {
 
 const content = {
   meta: {
-    siteTitle: "Inches to Pixels Converter | Convert Size With PPI",
+    siteTitle: "Inches to Pixels Converter (in to px) – Calculate at Any DPI",
     siteDescription:
-      "Convert inches to pixels using your chosen PPI. Learn the formula, calculate width and height, and check example dimensions for print and CSS sizing.",
+      "Free, instant inches to pixels converter and calculator at any DPI. Convert (in to px) at 72, 96, 150, 300, or custom DPI to get exact pixel sizes.",
   },
   page: {
     skipToConverter: "Skip to converter",
@@ -698,106 +698,152 @@ const content = {
     } as InfoText,
   },
   hubs: {
-    // Content: Content/Inches to Pixels in Software.docx
+    // Content: Content/Software Page Content.docx
     software: {
       nav: "Software",
       h1: "Inches to Pixels in Software",
-      seoTitle: "Inches to Pixels in Software: PPI Conversion Guide",
-      description:
-        "Convert inches to pixels using your project's PPI. See worked examples and learn how image dimensions, resampling, and export settings affect your results.",
-      answer:
-        "Convert inches to pixels by multiplying the measurement in inches by the required pixels per inch (PPI). One inch equals 300 px at 300 PPI, or 96 px at 96 PPI. When converting inches to pixels in software, use the resolution required for your output—not an assumed universal default.",
+      seoTitle: "Inches to Pixels in Software: Conversion & Size Guide",
+      description: "Convert inches to pixels using your chosen DPI/PPI. Check the formula, worked examples, and sizing guidance for design apps, documents, slides, and spreadsheets.",
+      answer: "Convert inches to pixels for your design, document, or presentation by multiplying the measurement by the required resolution: pixels = inches × PPI. For example, 1 inch equals 300 pixels at 300 PPI, or 96 pixels at 96 PPI. The right value depends on your intended output.",
       sections: [
         {
-          heading: "How to convert your dimensions",
+          heading: "How to convert inches to pixels in Software",
           blocks: [
             {
               type: "steps",
               items: [
-                "Identify the width or height you need in inches.",
-                "Choose the PPI required for that output. For print, check the printer’s image-resolution specification.",
-                "Calculate the pixel count using the inch measurement and PPI.",
-                "Repeat for the other dimension, using the same PPI.",
-              ],
+                "Identify the measurement in inches. For a rectangular image, keep width and height separate.",
+                "Choose the pixels per inch required for your output. Use your print provider’s specification or the relevant screen-design convention.",
+                "Multiply each measurement by that resolution.",
+                "Use the resulting pixel dimensions when preparing the image, then check the exported file’s dimensions."
+              ]
             },
             {
               type: "note",
-              text: "For an existing image, preserve its proportions. If your required width and height have a different aspect ratio, crop the image or add space around it rather than stretching it.",
-            },
-          ],
+              text: "If your destination already specifies a size in pixels, use that size directly."
+            }
+          ]
         },
         {
-          heading: "Formula and examples",
+          heading: "Formula and worked examples",
           blocks: [
-            { type: "math", lines: ["Pixels = Inches × PPI"], large: true },
+            {
+              type: "math",
+              lines: [
+                "Pixels = inches × PPI"
+              ],
+              large: true
+            },
             {
               type: "list",
               items: [
-                "Pixels (px): the number of image pixels along one dimension.",
-                "Inches (in): the intended physical length of that dimension.",
-                "PPI: the number of image pixels per inch at that size.",
-              ],
-            },
-            { type: "p", text: "The calculation applies separately to width and height." },
-            {
-              type: "sub",
-              heading: "A 4 × 6-inch image at 300 PPI",
-              blocks: [
-                { type: "math", lines: ["Width: 4 × 300 = 1,200 px", "Height: 6 × 300 = 1,800 px"] },
-                {
-                  type: "p",
-                  text: "The target image dimensions are 1,200 × 1,800 px, assuming no additional bleed or border.",
-                },
-              ],
+                "Pixels: the number of image pixels along one dimension.",
+                "Inches: the intended physical length of that dimension.",
+                "PPI: pixels per inch."
+              ]
             },
             {
-              type: "sub",
-              heading: "An 8 × 10-inch image at 150 PPI",
-              blocks: [
-                { type: "math", lines: ["Width: 8 × 150 = 1,200 px", "Height: 10 × 150 = 1,500 px"] },
-                {
-                  type: "p",
-                  text: "The result is 1,200 × 1,500 px. This example uses 150 PPI as a specified requirement, not as a recommendation for every print job.",
-                },
-              ],
+              type: "p",
+              text: "For the reverse conversion:"
             },
             {
-              type: "sub",
-              heading: "A fractional measurement",
-              blocks: [
-                { type: "p", text: "For a width of 2.125 inches at 300 PPI:" },
-                { type: "math", lines: ["2.125 × 300 = 637.5 px"] },
-                {
-                  type: "p",
-                  text: "The mathematical result is exact, but a raster image needs a whole-number width. Rounded to the nearest pixel, use 638 px. At 300 PPI, that corresponds to approximately 2.127 inches.",
-                },
+              type: "math",
+              lines: [
+                "Inches = pixels ÷ PPI"
               ],
+              large: true
             },
             {
               type: "note",
-              text: "Round at the end of the calculation. If a production specification sets a minimum pixel count, round up when necessary to meet it.",
+              text: "You may also see the formula written as pixels = inches × DPI. For image sizing, that assumes “DPI” is being used to mean image pixels per inch. A printer’s physical dots-per-inch specification is a different measurement."
             },
-          ],
+            {
+              type: "sub",
+              heading: "Example: A 4 × 6-inch image at 300 PPI",
+              blocks: [
+                {
+                  type: "p",
+                  text: "For an image 4 inches wide and 6 inches high:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "Width: 4 × 300 = 1,200 pixels",
+                    "Height: 6 × 300 = 1,800 pixels"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "The required image size is 1,200 × 1,800 pixels, expressed as width × height. Here, 300 PPI is an explicit project requirement, not a universal default."
+                }
+              ]
+            },
+            {
+              type: "sub",
+              heading: "Example: A 2-inch width in CSS",
+              blocks: [
+                {
+                  type: "p",
+                  text: "CSS defines 1 inch as 96 CSS pixels, so:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "2 × 96 = 192 CSS pixels"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "This is an exact CSS unit relationship. It does not guarantee that the element will measure 2 physical inches on a screen, and CSS pixels do not necessarily match device pixels one for one."
+                }
+              ]
+            },
+            {
+              type: "sub",
+              heading: "Example: A fractional measurement",
+              blocks: [
+                {
+                  type: "p",
+                  text: "For a 2⅜-inch width at 150 PPI, preserve the full decimal value:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "2.375 × 150 = 356.25 pixels"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "The mathematical result is exact, but a raster image needs a whole-number pixel width. Rounded to the nearest pixel, the width is 356 pixels. If the specification requires meeting or exceeding the calculated width, round up to 357 pixels instead."
+                }
+              ]
+            },
+            {
+              type: "note",
+              text: "Round only the final result."
+            }
+          ]
         },
         {
-          heading: "Quick conversion table",
+          heading: "Inches-to-pixels reference table",
           blocks: [
             {
               type: "p",
-              text: "These values are exact for the stated PPI. The columns are calculation examples, not software defaults.",
+              text: "Each cell shows pixels for one dimension at the stated PPI. Apply the calculation separately to width and height."
             },
             {
               type: "table",
-              caption: "Inches to pixels at 96, 150 and 300 PPI",
-              table: softwareTable("en", {
-                corner: "Length (inches)",
-                cols: ["At 96 PPI (px)", "At 150 PPI (px)", "At 300 PPI (px)"],
-              }),
+              caption: "Inches to pixels at 72, 96, 150, 300 and 600 PPI",
+              table: softwareTable("en", { corner: "Inches", col: "{ppi} PPI" })
             },
-          ],
+            {
+              type: "p",
+              text: "These are exact arithmetic values, not recommended settings for every project. For CSS, the 96 column describes CSS pixels rather than necessarily describing an image’s pixel density."
+            }
+          ]
         },
         {
-          heading: "Apply the result in your software",
+          heading: "Applying the result in your software",
           blocks: [
             {
               type: "sub",
@@ -805,50 +851,243 @@ const content = {
               blocks: [
                 {
                   type: "p",
-                  text: "Compare your target pixel dimensions with the existing image dimensions before making a change.",
-                },
-                {
-                  type: "p",
-                  text: "With resampling disabled, changing PPI keeps the pixel count unchanged and changes the intended print size. With resampling enabled, changing size or resolution can add or remove pixels. Keep width and height proportional when resizing. Adobe explains these relationships in its resizing and resampling guide.",
-                },
-                {
-                  type: "p",
-                  text: "Increasing PPI alone does not create additional image detail. Enlarging through resampling adds calculated pixels; it does not recover detail missing from the original.",
-                },
-              ],
+                  text: "In Photoshop, physical size, resolution, and pixel dimensions are linked. Changing the resolution without resampling changes the intended print size while preserving the pixel count. Resampling changes the pixel count. Check which operation your project requires before applying a conversion. [Adobe’s explanation of image size and resampling](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html)."
+                }
+              ]
             },
             {
               type: "sub",
-              heading: "Illustrator: check the raster export resolution",
+              heading: "Illustrator and InDesign: separate page size from image output",
               blocks: [
                 {
                   type: "p",
-                  text: "Vector artwork does not have a single fixed image pixel count. When you export it to a raster format such as PNG or JPEG, the artwork’s physical size and export resolution determine the output dimensions.",
+                  text: "For Illustrator or Adobe InDesign work, first identify whether the requirement concerns a physical page or a raster image. Use the conversion to calculate the pixels needed for an image at its intended printed size."
                 },
                 {
                   type: "p",
-                  text: "For example, a 4-inch-wide export area at 300 PPI needs a width of 1,200 px. Check the exported file’s dimensions, especially if the export includes extra bounds or padding. Illustrator’s available settings depend on the export format.",
-                },
-              ],
+                  text: "When exporting Illustrator artwork, check the chosen format’s resolution options; an inch-based document size alone does not specify the final raster dimensions. [Adobe’s Illustrator export guidance](https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/export-artwork-from-illustrator.html)."
+                }
+              ]
             },
             {
               type: "sub",
-              heading: "Figma: account for export scale",
+              heading: "Figma, Canva, and Paint: check the finished image",
               blocks: [
                 {
                   type: "p",
-                  text: "For a raster asset, calculate the required output pixels first, then account for the export scale. A 600-pixel-wide frame exported at 2× produces an image 1,200 pixels wide. Avoid applying a multiplier again if your frame already uses the target output dimensions. See Figma’s export formats and settings.",
+                  text: "For an image prepared in Figma, Canva, or Microsoft Paint, treat the calculated dimensions as the target for the finished raster file. Confirm its width and height after saving or exporting."
                 },
                 {
                   type: "p",
-                  text: "For a 4-inch-wide image intended for 300 PPI printing, the target is 1,200 px wide, regardless of the frame-and-scale combination used to produce it.",
-                },
-              ],
+                  text: "In Figma, inspect the export scale and dimensions as well as the design’s dimensions. These are part of the export workflow described in [Figma’s export documentation](https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma)."
+                }
+              ]
             },
-          ],
+            {
+              type: "sub",
+              heading: "PowerPoint, Word, and Google Slides: use the intended placement size",
+              blocks: [
+                {
+                  type: "p",
+                  text: "When preparing an image for PowerPoint, Word, or Google Slides, calculate from the size at which the image will appear. A picture intended to occupy 4 inches of a printed page needs 1,200 pixels across at a specified 300 PPI."
+                },
+                {
+                  type: "p",
+                  text: "Keep slide or page dimensions separate from image export requirements. Google Slides supports custom page sizes in inches, centimetres, points, or pixels, but that setting should not be treated as a universal export-resolution rule. [Google Slides page-size guidance](https://support.google.com/docs/answer/3447672?co=GENIE.Platform%3DDesktop&hl=en-uk)."
+                }
+              ]
+            },
+            {
+              type: "sub",
+              heading: "Excel and Google Sheets: calculate with a formula",
+              blocks: [
+                {
+                  type: "p",
+                  text: "If cell A2 contains inches and B2 contains PPI, use this formula in Excel or Google Sheets:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "=A2*B2"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "To round the result to the nearest whole pixel:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "=ROUND(A2*B2,0)"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "This calculates image dimensions; it does not set a cell’s physical size. For Excel layout work, check the measurement units and view separately. [Microsoft’s guidance on column widths and row heights](https://support.microsoft.com/en-gb/excel/change-the-column-width-and-row-height?appver=zxl900&helpid=20926&ns=excel&syslcid=2057&uilcid=2057&version=90)."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      faq: [
+        {
+          question: "How do I change inches to pixels in Photoshop?",
+          answer: "In Photoshop, open Image > Image Size and change the width and height units to Pixels. Photoshop calculates the pixel dimensions using the image’s size and resolution:\n\nPixels = inches × PPI\n\nFor example, an image 5 inches wide at 300 PPI is 1,500 pixels wide. Changing the measurement unit alone does not resize the image. The Resample setting determines whether resizing can add or remove pixels."
         },
         {
-          heading: "Avoid common conversion mistakes",
+          question: "Why do my exported pixel dimensions differ from my Illustrator artboard size?",
+          answer: "An artboard’s size in inches does not determine its exported pixel dimensions without an export resolution. For a raster export:\n\nExported pixels = artboard inches × export PPI\n\nFor example, a 4-inch-wide artboard exported at 300 PPI produces a width of 1,200 pixels, assuming the export uses the artboard bounds. Check the export resolution and exported area when the result differs from your calculation."
+        },
+        {
+          question: "How do I convert inches to pixels for a Figma frame?",
+          answer: "First, decide the required output resolution. Multiply the intended width and height in inches by that PPI to calculate the target raster image dimensions.\n\nFor example, an image intended to print 8.5 inches wide × 11 inches high at 300 PPI needs:\n\nWidth: 8.5 × 300 = 2,550 pixels\nHeight: 11 × 300 = 3,300 pixels\n\nCheck Figma’s export scale and output dimensions so the finished image matches that target. This calculation specifies raster-image requirements; it does not automatically establish a PDF’s physical page size."
+        },
+        {
+          question: "What pixel size do I need for an 8.5 × 11-inch Canva design at 300 PPI?",
+          answer: "You need 2,550 × 3,300 pixels, expressed as width × height:\n\n8.5 × 300 = 2,550 pixels wide\n11 × 300 = 3,300 pixels high\n\nThese dimensions cover the finished 8.5 × 11-inch area. If your printer requires bleed, account for that additional area separately and follow its specifications. Canva also advises checking your print provider’s bleed requirements."
+        },
+        {
+          question: "What formula converts inches to pixels in Excel?",
+          answer: "If A2 contains inches and B2 contains PPI, enter:\n\n=A2*B2\n\nFor example, 2.5 inches at 300 PPI equals 750 pixels. To round a fractional result to the nearest whole pixel, use:\n\n=ROUND(A2*B2,0)\n\nBoth formulas also work in Google Sheets. Use separate calculations for width and height, and round only the final result."
+        }
+      ]
+    } as HubText,
+    // Content: Content/Images Content.docx
+    print: {
+      nav: "Print & photo",
+      h1: "Inches to Pixels for Printing and Photos",
+      seoTitle: "Inches to Pixels for Printing and Photos Calculator",
+      description: "Convert inches to pixels for photo prints and posters. Calculate image dimensions at your chosen PPI, with common print sizes, examples, and cropping tips.",
+      answer: "Convert inches to pixels for printing and photos by multiplying each dimension by your chosen resolution in pixels per inch (PPI). A 4 × 6-inch photo at 300 PPI needs 1,200 × 1,800 pixels. Inches alone cannot determine pixel dimensions: the PPI matters.",
+      sections: [
+        {
+          heading: "How to convert your print size",
+          blocks: [
+            {
+              type: "steps",
+              items: [
+                "Identify your intended image width and height in inches.",
+                "Choose a target PPI using your print provider’s requirements.",
+                "Calculate each dimension using the same PPI.",
+                "Compare the result with your image’s pixel dimensions after any cropping."
+              ]
+            },
+            {
+              type: "note",
+              text: "Use the size of the printed image area. If your layout includes a border, that area may be smaller than the paper."
+            }
+          ]
+        },
+        {
+          heading: "Inches-to-pixels formula",
+          blocks: [
+            {
+              type: "math",
+              lines: [
+                "Pixel width = Width in inches × PPI",
+                "Pixel height = Height in inches × PPI"
+              ],
+              large: true
+            },
+            {
+              type: "p",
+              text: "Width and height describe the physical print size. PPI means pixels per inch; the results are measured in pixels, abbreviated px. Calculate each side separately, rather than multiplying the width and height together. This relationship also lets you calculate print size by dividing pixels by PPI."
+            },
+            {
+              type: "sub",
+              heading: "Example: 4 × 6-inch photo at 300 PPI",
+              blocks: [
+                {
+                  type: "math",
+                  lines: [
+                    "Width: 4 × 300 = 1,200 px",
+                    "Height: 6 × 300 = 1,800 px"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "The required dimensions are 1,200 × 1,800 px. For a landscape 6 × 4-inch print, reverse them."
+                }
+              ]
+            },
+            {
+              type: "sub",
+              heading: "Example: 8 × 10-inch photo at 240 PPI",
+              blocks: [
+                {
+                  type: "p",
+                  text: "If your print provider accepts 240 PPI:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "Width: 8 × 240 = 1,920 px",
+                    "Height: 10 × 240 = 2,400 px"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "The result is 1,920 × 2,400 px. At 300 PPI, the same print size requires 2,400 × 3,000 px."
+                }
+              ]
+            },
+            {
+              type: "sub",
+              heading: "Example: 24 × 36-inch poster at 150 PPI",
+              blocks: [
+                {
+                  type: "p",
+                  text: "If 150 PPI is appropriate for the printer and viewing distance:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "Width: 24 × 150 = 3,600 px",
+                    "Height: 36 × 150 = 5,400 px"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "The result is 3,600 × 5,400 px. Lower resolutions can work for large prints viewed from farther away, but the print provider’s specification should guide your choice."
+                }
+              ]
+            },
+            {
+              type: "note",
+              text: "Rounding: Keep the full inch measurements during calculation and round only the final pixel dimensions. For example, 2.333 inches × 300 PPI = 699.9 pixels, or approximately 700 px. If you must meet a minimum PPI, round fractional results upward. Whole-pixel rounding can slightly change the exact physical size or proportions."
+            }
+          ]
+        },
+        {
+          heading: "Photo print sizes in pixels",
+          blocks: [
+            {
+              type: "p",
+              text: "These are exact calculations for the stated dimensions, excluding bleed and borders. The 150 PPI column is a comparison, not a recommendation for every print."
+            },
+            {
+              type: "table",
+              caption: "Photo print sizes in pixels at 150 and 300 PPI",
+              table: printTable("en", { corner: "Print size (inches)", cols: ["At 150 PPI (px)", "At 300 PPI (px)"], row: "{w} × {h}" })
+            }
+          ]
+        },
+        {
+          heading: "Choosing PPI for your print",
+          blocks: [
+            {
+              type: "p",
+              text: "300 PPI is a useful starting point for detailed photo prints viewed up close. Use a different value when your print provider requests it. A lower target, such as 240 PPI, may be suitable for a particular workflow; it is not a universal definition of “standard photo quality.”"
+            },
+            {
+              type: "p",
+              text: "Large posters and banners may tolerate lower PPI because viewers stand farther away. Size alone does not establish the right resolution: a poster with small text viewed nearby has different needs from a distant display."
+            }
+          ]
+        },
+        {
+          heading: "Check these details before printing",
           blocks: [
             {
               type: "sub",
@@ -856,213 +1095,95 @@ const content = {
               blocks: [
                 {
                   type: "p",
-                  text: "PPI measures image pixels per inch; DPI generally measures printer dots per inch. If a print specification uses “DPI” for an image, confirm whether it means the required image PPI. Do not automatically use a printer’s hardware dot resolution as the converter input.",
-                },
-              ],
+                  text: "PPI describes the density of image pixels at a given print size. DPI describes a printer’s output dots. A printer’s advertised DPI is not the value to automatically enter into an image-size calculation. Use the requested image PPI."
+                }
+              ]
             },
             {
               type: "sub",
-              heading: "CSS pixels are logical units",
+              heading: "Match the photo’s proportions",
               blocks: [
                 {
                   type: "p",
-                  text: "CSS defines 1 inch as 96 CSS pixels. That does not mean every image should use 96 PPI, or that an element measuring one CSS inch will measure one physical inch on every screen. High-density displays can use multiple device pixels for one CSS pixel. See the W3C explanation of CSS units.",
+                  text: "A 4 × 6 print has a 2:3 aspect ratio; an 8 × 10 print has a 4:5 ratio. The same photo cannot fill both shapes unchanged."
                 },
-              ],
+                {
+                  type: "p",
+                  text: "To preserve proportions, crop the image to fit or leave borders. Stretching it changes the shapes of people and objects. Check the remaining pixel dimensions after cropping."
+                }
+              ]
             },
             {
               type: "sub",
-              heading: "Check the final output, not just the document size",
+              heading: "Add bleed only when required",
               blocks: [
                 {
                   type: "p",
-                  text: "When preparing an image for Canva, Procreate, Paint, InDesign, Word, PowerPoint, or Google Slides, distinguish the image’s pixel dimensions from its placed size. Verify the final image dimensions and intended print size rather than assuming an application name determines the conversion.",
+                  text: "Bleed extends artwork beyond the finished trim edge so small cutting shifts do not leave white slivers. Follow your printer’s required amount."
                 },
-              ],
+                {
+                  type: "p",
+                  text: "For example, if a printer requests 0.125 inches of bleed on every side of a 4 × 6-inch design:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "Full width: 4 + 0.125 + 0.125 = 4.25 inches",
+                    "Full height: 6 + 0.125 + 0.125 = 6.25 inches",
+                    "At 300 PPI: 1,275 × 1,875 px"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "The finished trimmed size remains 4 × 6 inches."
+                }
+              ]
             },
-          ],
-        },
+            {
+              type: "sub",
+              heading: "Check the pixels you actually have",
+              blocks: [
+                {
+                  type: "p",
+                  text: "Increasing pixel dimensions through resampling does not automatically recover missing photographic detail. Changing only the PPI setting without resampling leaves the pixel count unchanged."
+                },
+                {
+                  type: "p",
+                  text: "Check effective resolution at the final printed size:"
+                },
+                {
+                  type: "math",
+                  lines: [
+                    "Effective PPI = Pixel dimension ÷ Printed dimension in inches"
+                  ]
+                },
+                {
+                  type: "p",
+                  text: "A 2,400 × 3,000 px image printed at 8 × 10 inches has 300 PPI on both sides. Check both dimensions after cropping and confirm that the print layout uses the intended size."
+                }
+              ]
+            }
+          ]
+        }
       ],
       faq: [
         {
-          question: "Which PPI should I use?",
-          answer:
-            "Use the resolution required by your output workflow. For print, ask the print provider. For a screen asset specified in pixels, use those pixel dimensions directly; an inch conversion may be unnecessary.",
+          question: "Can I print an image labeled 72 PPI?",
+          answer: "Yes. The label alone does not establish whether the image has enough pixels. For example, a 1,200 × 1,800 px image provides 300 PPI when printed at 4 × 6 inches, regardless of an earlier 72 PPI setting. The actual pixel dimensions and final print size determine effective PPI."
         },
         {
-          question: "Why does the same image appear at different sizes in different apps?",
-          answer:
-            "An app may fit the image to a page, display it at a particular zoom level, or use resolution metadata to determine its placed size. Its apparent size alone does not tell you whether its pixel dimensions changed.",
+          question: "Does meeting the pixel target guarantee a sharp photo?",
+          answer: "No. The calculation establishes pixel density at the chosen size. A photo that is already blurred, heavily compressed, or poorly focused can still look poor even when its pixel dimensions meet the target. Inspect the source image as well as its dimensions."
         },
         {
-          question: "Can I calculate inches to pixels in Excel or Google Sheets?",
-          answer:
-            "Yes. If cell A2 contains inches and B2 contains PPI, use:\n=A2*B2\nTo round a positive measurement to the nearest whole pixel, use:\n=ROUND(A2*B2,0)\nThis calculates a pixel dimension; it does not resize an image or set a spreadsheet column’s width.",
-        },
-      ],
-    } as HubText,
-    // Content: Content/Inches to Pixels for Images.docx
-    print: {
-      nav: "Print & photo",
-      h1: "Inches to Pixels Converter for Printing and Photos",
-      description:
-        "Convert inches to pixels for prints and photos at your required PPI. See the formula, worked examples and 4×6, 5×7, 8×10 and 8.5×11 print sizes in pixels.",
-      answer:
-        "Convert inches to pixels for images and photos using your required resolution in pixels per inch (PPI). Pixels = inches × PPI, so 1 inch equals 300 pixels at 300 PPI or 150 pixels at 150 PPI. There is no fixed pixel value for an inch without a specified resolution.",
-      sections: [
-        {
-          heading: "How to convert inches to pixels",
-          blocks: [
-            {
-              type: "steps",
-              items: [
-                "Determine the intended print width and height in inches.",
-                "Choose the image resolution required by your print provider or project.",
-                "Calculate each dimension using the same PPI value.",
-                "Use the resulting pixel width and height when preparing your image.",
-              ],
-            },
-            {
-              type: "note",
-              text: "Keep width and height in the correct order: a landscape photo is wider than it is tall, while a portrait photo is taller than it is wide.",
-            },
-          ],
+          question: "Does changing the DPI change the number of pixels in an image?",
+          answer: "No. DPI only sets how many pixels are printed per inch, so it changes the printed size. The pixel dimensions of the image stay the same unless you resample it."
         },
         {
-          heading: "Formula and worked examples",
-          blocks: [
-            { type: "math", lines: ["Pixels = inches × PPI"], large: true },
-            { type: "p", text: "For a complete image:" },
-            {
-              type: "math",
-              lines: ["Width in pixels = width in inches × PPI", "Height in pixels = height in inches × PPI"],
-            },
-            {
-              type: "p",
-              text: "“Inches” describes the intended physical measurement. “PPI” means pixels per inch. The result is a pixel count along each edge, assuming the same pixel density horizontally and vertically.",
-            },
-            {
-              type: "sub",
-              heading: "A 6 × 4-inch photo at 300 PPI",
-              blocks: [
-                { type: "math", lines: ["Width: 6 × 300 = 1,800 pixels", "Height: 4 × 300 = 1,200 pixels"] },
-                { type: "p", text: "The required image dimensions are 1,800 × 1,200 pixels." },
-              ],
-            },
-            {
-              type: "sub",
-              heading: "An 8 × 10-inch image at 150 PPI",
-              blocks: [
-                { type: "math", lines: ["Width: 8 × 150 = 1,200 pixels", "Height: 10 × 150 = 1,500 pixels"] },
-                {
-                  type: "p",
-                  text: "The result is 1,200 × 1,500 pixels. At 300 PPI, the same print size requires 2,400 × 3,000 pixels—twice as many pixels along each edge.",
-                },
-              ],
-            },
-            {
-              type: "sub",
-              heading: "A fractional-inch measurement",
-              blocks: [
-                { type: "p", text: "For an edge measuring 2.125 inches at 300 PPI:" },
-                { type: "math", lines: ["2.125 × 300 = 637.5 pixels"] },
-                {
-                  type: "p",
-                  text: "An image must use whole pixels, so rounding to the nearest whole pixel gives 638 pixels. At 300 PPI, that represents approximately 2.1267 inches.",
-                },
-              ],
-            },
-            {
-              type: "note",
-              text: "Round only after multiplying. If a print specification defines a minimum pixel count, round upward when necessary to meet it. Follow any exact pixel dimensions supplied by your print provider.",
-            },
-          ],
-        },
-        {
-          heading: "Common print sizes in pixels",
-          blocks: [
-            {
-              type: "p",
-              text: "All values below are exact for the stated dimensions and PPI. Measurements are width × height and exclude borders or bleed.",
-            },
-            {
-              type: "table",
-              caption: "Common print sizes in pixels at 150, 300 and 600 PPI",
-              table: printTable("en", {
-                corner: "Print size (inches)",
-                cols: ["At 150 PPI (pixels)", "At 300 PPI (pixels)", "At 600 PPI (pixels)"],
-                row: "{w} × {h}",
-              }),
-            },
-            { type: "p", text: "For landscape orientation, swap the width and height." },
-          ],
-        },
-        {
-          heading: "Preparing images for printing",
-          blocks: [
-            {
-              type: "sub",
-              heading: "Use image PPI, not the printer’s DPI rating",
-              blocks: [
-                {
-                  type: "p",
-                  text: "PPI describes the number of image pixels assigned to each printed inch. DPI describes the printer’s output dots per inch. A printer may use multiple dots to reproduce one image pixel, so its hardware DPI rating is not the number to enter automatically when calculating image dimensions.",
-                },
-                {
-                  type: "p",
-                  text: "Use the image-resolution requirement supplied for your job. Values such as 72, 96, 150, 300, or 600 PPI produce different results; none is a universal conversion factor.",
-                },
-              ],
-            },
-            {
-              type: "sub",
-              heading: "Preserve the photo’s proportions",
-              blocks: [
-                {
-                  type: "p",
-                  text: "Keep the original width-to-height ratio when resizing a photo. Changing width and height independently can stretch faces and other subjects.",
-                },
-                {
-                  type: "p",
-                  text: "If the photo’s proportions differ from the print size, crop it to fit or retain the full photo with borders. A 6 × 4 photo, for example, has a 3:2 ratio; a 10 × 8 landscape print has a 5:4 ratio. Filling that print requires cropping if you want to preserve the image’s proportions.",
-                },
-              ],
-            },
-            {
-              type: "sub",
-              heading: "Check the original image before enlarging it",
-              blocks: [
-                {
-                  type: "p",
-                  text: "The calculated dimensions describe a target. They do not establish whether an existing photo contains enough detail.",
-                },
-                {
-                  type: "p",
-                  text: "Changing PPI metadata without resampling leaves the actual pixel dimensions unchanged. Resampling adds or removes pixels, but increasing the pixel count does not automatically recover missing detail.",
-                },
-                { type: "p", text: "Print sharpness also depends on focus, compression, and the quality of the source image." },
-              ],
-            },
-          ],
-        },
-      ],
-      faq: [
-        {
-          question: "How large can I print an existing photo?",
-          answer:
-            "Divide each pixel dimension by the intended PPI:\nPrint dimension in inches = pixels ÷ PPI\nA 3,000 × 2,400-pixel image corresponds to 10 × 8 inches at 300 PPI, or 20 × 16 inches at 150 PPI, before cropping or print scaling. The lower PPI spreads the same pixels over a larger area.",
-        },
-        {
-          question: "Will my image print at the size it appears on screen?",
-          answer:
-            "Not necessarily. Screen size depends on the display and viewing scale. Print size depends on pixel dimensions, the chosen print resolution, and any scaling applied during printing. Check the intended physical dimensions in your print settings.",
-        },
-        {
-          question: "Do pixel dimensions tell me the file size?",
-          answer:
-            "No. Pixel dimensions describe image width and height, while file size measures storage in bytes, KB, or MB. File size also depends on format, compression, image content, and bit depth.\nJPEG, PNG, TIFF, and WebP images all have pixel dimensions. Those dimensions alone do not specify a fixed physical print size.",
-        },
-      ],
+          question: "Which DPI should I use for printing?",
+          answer: "300 DPI is the standard for sharp, high-quality prints. 150 DPI is often enough for large posters and banners viewed from a distance."
+        }
+      ]
     } as HubText,
     // Content: Content/Size Page Content.docx
     sizes: {
@@ -1170,6 +1291,16 @@ const content = {
           answer:
             "Swap the width and height. At 300 PPI, US Letter landscape is 3300 x 2550 pixels; Tabloid landscape is 5100 x 3300 pixels.",
         },
+        {
+          question: "Which DPI should I use for screens and the web?",
+          answer:
+            "Use 96 DPI for web and CSS work, since CSS defines 96 px per inch. Some design and older software tools use 72 DPI as their standard.",
+        },
+        {
+          question: "What is the pixel size of a US Letter page at 300 PPI?",
+          answer:
+            "US Letter is 8.5 × 11 inches, which is 2,550 × 3,300 px at 300 PPI.",
+        },
       ],
     } as HubText,
     // Content: Content/Chart Page Content.docx
@@ -1209,29 +1340,9 @@ const content = {
             "Divide the number of pixels by the DPI. For example, {#1200} px at 300 DPI is {#1200} ÷ 300 = 4 inches.",
         },
         {
-          question: "Which DPI should I use for screens and the web?",
-          answer:
-            "Use 96 DPI for web and CSS work, since CSS defines 96 px per inch. Some design and older software tools use 72 DPI as their standard.",
-        },
-        {
-          question: "Which DPI should I use for printing?",
-          answer:
-            "300 DPI is the standard for sharp, high-quality prints. 150 DPI is often enough for large posters and banners viewed from a distance.",
-        },
-        {
-          question: "What is the pixel size of a US Letter page at 300 DPI?",
-          answer:
-            "US Letter is {#8.5} × 11 inches, which is {#2550} × {#3300} px at 300 DPI.",
-        },
-        {
           question: "Why do some results have decimals?",
           answer:
             "Some conversions do not come out as whole numbers, such as 1/8 inch at 150 DPI, which is {#18.75} px. Pixels are whole units, so the result is usually rounded to the nearest pixel (19 px).",
-        },
-        {
-          question: "Does changing the DPI change the number of pixels in an image?",
-          answer:
-            "No. DPI only sets how many pixels are printed per inch, so it changes the printed size. The pixel dimensions of the image stay the same unless you resample it.",
         },
       ],
     }),

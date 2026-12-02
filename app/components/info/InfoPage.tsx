@@ -87,7 +87,7 @@ function InfoPage({ locale, page }: { locale: Locale; page: InfoPageData }) {
           {page.sections.map((s) => (
             <SectionCard key={s.id} id={s.id} title={s.heading}>
               {s.body && <p className="mt-2 text-sm leading-relaxed text-ink-soft sm:text-base">{s.body}</p>}
-              {s.blocks && <Blocks blocks={s.blocks} />}
+              {s.blocks && <Blocks blocks={s.blocks} locale={locale} />}
             </SectionCard>
           ))}
         </div>

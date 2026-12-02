@@ -124,11 +124,11 @@ export const es: Messages = {
       surfaceArea: "Superficie",
       lengthInInches: "Longitud en pulgadas",
       lengthInPixels: "Longitud en píxeles",
-      pixelsAt: "Píxeles a {dpi} DPI",
+      pixelsAt: "Tamaño en píxeles",
       copyPixels: "Copiar píxeles",
       formulaTitle: "La fórmula",
-      formula: "Píxeles = Pulgadas × DPI",
-      reverse: "Inversa: Pulgadas = Píxeles ÷ DPI",
+      formula: "Píxeles = Pulgadas × DPI/PPI",
+      reverse: "Inversa: Pulgadas = Píxeles ÷ DPI/PPI",
       copyCss: "Copiar CSS",
     },
     visual: {
@@ -351,9 +351,9 @@ export const es: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Conversor de pulgadas a píxeles | Convierte con PPI",
+      siteTitle: "Conversor de pulgadas a píxeles (in a px) – Calcula con cualquier DPI",
       siteDescription:
-        "Convierte pulgadas a píxeles con el PPI que elijas. Aprende la fórmula, calcula ancho y alto y consulta dimensiones de ejemplo para impresión y CSS.",
+        "Conversor y calculadora de pulgadas a píxeles gratis e instantáneo con cualquier DPI. Convierte (in a px) a 72, 96, 150, 300 o DPI personalizados para obtener tamaños exactos en píxeles.",
     },
     page: {
       skipToConverter: "Saltar al conversor",
@@ -657,156 +657,396 @@ export const es: Messages = {
       } as InfoText,
     },
     hubs: {
+      // Content: Content/Software Page Content.docx
       software: {
         nav: "Software",
         h1: "Pulgadas a píxeles en software",
-        seoTitle: "Pulgadas a píxeles en software: guía de conversión PPI",
-        description:
-          "Convierte pulgadas a píxeles con el PPI de tu proyecto. Consulta ejemplos resueltos y descubre cómo las dimensiones, el remuestreo y los ajustes de exportación afectan al resultado.",
-        answer:
-          "Convierte pulgadas a píxeles multiplicando la medida en pulgadas por los píxeles por pulgada (PPI) requeridos. Una pulgada equivale a 300 px a 300 PPI o a 96 px a 96 PPI. Al convertir en un programa, usa la resolución que exige tu salida, no un valor predeterminado supuestamente universal.",
+        seoTitle: "Pulgadas a píxeles en software: guía de conversión y tamaños",
+        description: "Convierte pulgadas a píxeles con los DPI/PPI que elijas. Consulta la fórmula, ejemplos resueltos y consejos de tamaño para apps de diseño, documentos, presentaciones y hojas de cálculo.",
+        answer: "Convierte pulgadas a píxeles para tu diseño, documento o presentación multiplicando la medida por la resolución requerida: píxeles = pulgadas × PPI. Por ejemplo, 1 pulgada equivale a 300 píxeles a 300 PPI, o a 96 píxeles a 96 PPI. El valor correcto depende del resultado final que buscas.",
         sections: [
           {
-            heading: "Cómo convertir tus dimensiones",
+            heading: "Cómo convertir pulgadas a píxeles en software",
             blocks: [
               {
                 type: "steps",
                 items: [
-                  "Identifica el ancho o el alto que necesitas en pulgadas.",
-                  "Elige el PPI que requiere esa salida. Para imprimir, consulta la resolución de imagen que especifica la imprenta.",
-                  "Calcula el número de píxeles con la medida en pulgadas y el PPI.",
-                  "Repite el cálculo para la otra dimensión con el mismo PPI.",
-                ],
+                  "Identifica la medida en pulgadas. En una imagen rectangular, trata el ancho y el alto por separado.",
+                  "Elige los píxeles por pulgada que requiere tu resultado final. Usa la especificación de tu proveedor de impresión o la convención de diseño para pantalla que corresponda.",
+                  "Multiplica cada medida por esa resolución.",
+                  "Usa las dimensiones en píxeles resultantes al preparar la imagen y luego comprueba las dimensiones del archivo exportado."
+                ]
               },
               {
                 type: "note",
-                text: "Si partes de una imagen existente, conserva sus proporciones. Si el ancho y el alto requeridos tienen otra relación de aspecto, recorta la imagen o añade espacio alrededor en lugar de estirarla.",
-              },
-            ],
+                text: "Si tu destino ya indica un tamaño en píxeles, usa ese tamaño directamente."
+              }
+            ]
           },
           {
-            heading: "Fórmula y ejemplos",
+            heading: "Fórmula y ejemplos resueltos",
             blocks: [
-              { type: "math", lines: ["Píxeles = Pulgadas × PPI"], large: true },
+              {
+                type: "math",
+                lines: [
+                  "Píxeles = pulgadas × PPI"
+                ],
+                large: true
+              },
               {
                 type: "list",
                 items: [
-                  "Píxeles (px): el número de píxeles de imagen a lo largo de una dimensión.",
-                  "Pulgadas (in): la longitud física prevista de esa dimensión.",
-                  "PPI: el número de píxeles de imagen por pulgada a ese tamaño.",
-                ],
-              },
-              { type: "p", text: "El cálculo se aplica por separado al ancho y al alto." },
-              {
-                type: "sub",
-                heading: "Una imagen de 4 × 6 pulgadas a 300 PPI",
-                blocks: [
-                  { type: "math", lines: ["Ancho: 4 × 300 = 1200 px", "Alto: 6 × 300 = 1800 px"] },
-                  {
-                    type: "p",
-                    text: "Las dimensiones de destino son 1200 × 1800 px, sin sangrado ni borde adicionales.",
-                  },
-                ],
+                  "Píxeles: el número de píxeles de imagen a lo largo de una dimensión.",
+                  "Pulgadas: la longitud física prevista de esa dimensión.",
+                  "PPI: píxeles por pulgada."
+                ]
               },
               {
-                type: "sub",
-                heading: "Una imagen de 8 × 10 pulgadas a 150 PPI",
-                blocks: [
-                  { type: "math", lines: ["Ancho: 8 × 150 = 1200 px", "Alto: 10 × 150 = 1500 px"] },
-                  {
-                    type: "p",
-                    text: "El resultado es 1200 × 1500 px. Este ejemplo usa 150 PPI como requisito indicado, no como recomendación para cualquier trabajo de impresión.",
-                  },
-                ],
+                type: "p",
+                text: "Para la conversión inversa:"
               },
               {
-                type: "sub",
-                heading: "Una medida con decimales",
-                blocks: [
-                  { type: "p", text: "Para un ancho de 2,125 pulgadas a 300 PPI:" },
-                  { type: "math", lines: ["2,125 × 300 = 637,5 px"] },
-                  {
-                    type: "p",
-                    text: "El resultado matemático es exacto, pero una imagen rasterizada necesita un ancho entero. Redondeando al píxel más cercano, usa 638 px. A 300 PPI, eso equivale aproximadamente a 2,127 pulgadas.",
-                  },
+                type: "math",
+                lines: [
+                  "Pulgadas = píxeles ÷ PPI"
                 ],
+                large: true
               },
               {
                 type: "note",
-                text: "Redondea al final del cálculo. Si una especificación de producción fija un mínimo de píxeles, redondea hacia arriba cuando sea necesario para cumplirlo.",
+                text: "También puedes ver la fórmula escrita como píxeles = pulgadas × DPI. Para dimensionar imágenes, eso supone que «DPI» se usa con el sentido de píxeles de imagen por pulgada. La especificación física de puntos por pulgada de una impresora es una medida distinta."
               },
-            ],
+              {
+                type: "sub",
+                heading: "Ejemplo: una imagen de 4 × 6 pulgadas a 300 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Para una imagen de 4 pulgadas de ancho y 6 de alto:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Ancho: 4 × 300 = 1200 píxeles",
+                      "Alto: 6 × 300 = 1800 píxeles"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "El tamaño de imagen necesario es 1200 × 1800 píxeles, expresado como ancho × alto. Aquí, 300 PPI es un requisito explícito del proyecto, no un valor predeterminado universal."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Ejemplo: un ancho de 2 pulgadas en CSS",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "CSS define 1 pulgada como 96 píxeles CSS, así que:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "2 × 96 = 192 píxeles CSS"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Es una relación exacta entre unidades CSS. No garantiza que el elemento mida 2 pulgadas físicas en pantalla, y los píxeles CSS no tienen por qué coincidir uno a uno con los píxeles del dispositivo."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Ejemplo: una medida fraccionaria",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Para un ancho de 2⅜ pulgadas a 150 PPI, conserva el valor decimal completo:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "2,375 × 150 = 356,25 píxeles"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "El resultado matemático es exacto, pero una imagen rasterizada necesita un ancho en píxeles enteros. Redondeado al píxel más cercano, el ancho es de 356 píxeles. Si la especificación exige alcanzar o superar el ancho calculado, redondea hacia arriba a 357 píxeles."
+                  }
+                ]
+              },
+              {
+                type: "note",
+                text: "Redondea solo el resultado final."
+              }
+            ]
           },
           {
-            heading: "Tabla de conversión rápida",
+            heading: "Tabla de referencia de pulgadas a píxeles",
             blocks: [
               {
                 type: "p",
-                text: "Estos valores son exactos para el PPI indicado. Las columnas son ejemplos de cálculo, no valores predeterminados de ningún programa.",
+                text: "Cada celda muestra los píxeles de una dimensión a los PPI indicados. Aplica el cálculo por separado al ancho y al alto."
               },
               {
                 type: "table",
-                caption: "Pulgadas a píxeles a 96, 150 y 300 PPI",
-                table: softwareTable("es", {
-                  corner: "Longitud (pulgadas)",
-                  cols: ["A 96 PPI (px)", "A 150 PPI (px)", "A 300 PPI (px)"],
-                }),
+                caption: "Pulgadas a píxeles a 72, 96, 150, 300 y 600 PPI",
+                table: softwareTable("es", { corner: "Pulgadas", col: "{ppi} PPI" })
               },
-            ],
+              {
+                type: "p",
+                text: "Son valores aritméticos exactos, no ajustes recomendados para todos los proyectos. En CSS, la columna de 96 describe píxeles CSS y no necesariamente la densidad de píxeles de una imagen."
+              }
+            ]
           },
           {
-            heading: "Aplica el resultado en tu software",
+            heading: "Cómo aplicar el resultado en tu software",
             blocks: [
               {
                 type: "sub",
-                heading: "Photoshop: distingue entre redimensionar y remuestrear",
+                heading: "Photoshop: distingue entre cambiar el tamaño y remuestrear",
                 blocks: [
                   {
                     type: "p",
-                    text: "Compara las dimensiones en píxeles de destino con las de la imagen actual antes de hacer cambios.",
-                  },
-                  {
-                    type: "p",
-                    text: "Con el remuestreo desactivado, cambiar el PPI mantiene el número de píxeles y cambia el tamaño de impresión previsto. Con el remuestreo activado, cambiar el tamaño o la resolución puede añadir o eliminar píxeles. Mantén el ancho y el alto proporcionales al redimensionar. Adobe explica estas relaciones en su guía sobre cambio de tamaño y remuestreo.",
-                  },
-                  {
-                    type: "p",
-                    text: "Aumentar solo el PPI no crea más detalle. Ampliar mediante remuestreo añade píxeles calculados; no recupera el detalle que falta en el original.",
-                  },
-                ],
+                    text: "En Photoshop, el tamaño físico, la resolución y las dimensiones en píxeles están relacionados. Cambiar la resolución sin remuestrear cambia el tamaño de impresión previsto y conserva el número de píxeles. Remuestrear cambia el número de píxeles. Comprueba qué operación requiere tu proyecto antes de aplicar una conversión. [Explicación de Adobe sobre tamaño de imagen y remuestreo](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html) (en inglés)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Illustrator: revisa la resolución de exportación raster",
+                heading: "Illustrator e InDesign: separa el tamaño de página de la imagen exportada",
                 blocks: [
                   {
                     type: "p",
-                    text: "Una ilustración vectorial no tiene un número fijo de píxeles. Al exportarla a un formato raster como PNG o JPEG, el tamaño físico de la ilustración y la resolución de exportación determinan las dimensiones de salida.",
+                    text: "En trabajos con Illustrator o Adobe InDesign, identifica primero si el requisito se refiere a una página física o a una imagen rasterizada. Usa la conversión para calcular los píxeles que necesita una imagen a su tamaño impreso previsto."
                   },
                   {
                     type: "p",
-                    text: "Por ejemplo, un área de exportación de 4 pulgadas de ancho a 300 PPI necesita 1200 px de ancho. Comprueba las dimensiones del archivo exportado, sobre todo si la exportación incluye márgenes o límites adicionales. Los ajustes disponibles en Illustrator dependen del formato de exportación.",
-                  },
-                ],
+                    text: "Al exportar ilustraciones de Illustrator, revisa las opciones de resolución del formato elegido; un tamaño de documento en pulgadas no define por sí solo las dimensiones rasterizadas finales. [Guía de exportación de Illustrator de Adobe](https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/export-artwork-from-illustrator.html) (en inglés)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Figma: ten en cuenta la escala de exportación",
+                heading: "Figma, Canva y Paint: comprueba la imagen final",
                 blocks: [
                   {
                     type: "p",
-                    text: "Para un recurso raster, calcula primero los píxeles de salida necesarios y después ten en cuenta la escala de exportación. Un marco de 600 píxeles de ancho exportado a 2× produce una imagen de 1200 píxeles de ancho. No apliques otro multiplicador si tu marco ya tiene las dimensiones de salida. Consulta los formatos y ajustes de exportación de Figma.",
+                    text: "Para una imagen preparada en Figma, Canva o Microsoft Paint, toma las dimensiones calculadas como objetivo del archivo rasterizado final. Confirma su ancho y alto después de guardarla o exportarla."
                   },
                   {
                     type: "p",
-                    text: "Para una imagen de 4 pulgadas de ancho destinada a imprimirse a 300 PPI, el objetivo es 1200 px de ancho, sea cual sea la combinación de marco y escala que uses para obtenerla.",
-                  },
-                ],
+                    text: "En Figma, revisa la escala y las dimensiones de exportación además de las dimensiones del diseño. Forman parte del flujo de exportación descrito en la [documentación de exportación de Figma](https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma) (en inglés)."
+                  }
+                ]
               },
-            ],
+              {
+                type: "sub",
+                heading: "PowerPoint, Word y Google Slides: usa el tamaño de colocación previsto",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Al preparar una imagen para PowerPoint, Word o Google Slides, calcula a partir del tamaño con el que aparecerá. Una imagen que ocupará 4 pulgadas de una página impresa necesita 1200 píxeles de ancho a unos 300 PPI especificados."
+                  },
+                  {
+                    type: "p",
+                    text: "Mantén las dimensiones de la diapositiva o la página separadas de los requisitos de exportación de la imagen. Google Slides admite tamaños de página personalizados en pulgadas, centímetros, puntos o píxeles, pero ese ajuste no debe tratarse como una regla universal de resolución de exportación. [Guía de tamaño de página de Google Slides](https://support.google.com/docs/answer/3447672?co=GENIE.Platform%3DDesktop&hl=en-uk) (en inglés)."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Excel y Google Sheets: calcula con una fórmula",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Si la celda A2 contiene pulgadas y B2 contiene PPI, usa esta fórmula en Excel o Google Sheets:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "=A2*B2"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Para redondear el resultado al píxel entero más cercano:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "=REDONDEAR(A2*B2;0)"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Esto calcula dimensiones de imagen; no fija el tamaño físico de una celda. Para trabajos de diseño en Excel, revisa por separado las unidades de medida y la vista. [Guía de Microsoft sobre el ancho de columna y el alto de fila](https://support.microsoft.com/en-gb/excel/change-the-column-width-and-row-height?appver=zxl900&helpid=20926&ns=excel&syslcid=2057&uilcid=2057&version=90) (en inglés)."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        faq: [
+          {
+            question: "¿Cómo cambio pulgadas a píxeles en Photoshop?",
+            answer: "En Photoshop, abre Imagen > Tamaño de imagen y cambia las unidades de anchura y altura a Píxeles. Photoshop calcula las dimensiones en píxeles con el tamaño y la resolución de la imagen:\n\nPíxeles = pulgadas × PPI\n\nPor ejemplo, una imagen de 5 pulgadas de ancho a 300 PPI tiene 1500 píxeles de ancho. Cambiar solo la unidad de medida no cambia el tamaño de la imagen. La opción Remuestrear determina si el cambio de tamaño puede añadir o quitar píxeles."
           },
           {
-            heading: "Evita errores comunes de conversión",
+            question: "¿Por qué las dimensiones en píxeles exportadas no coinciden con el tamaño de mi mesa de trabajo de Illustrator?",
+            answer: "El tamaño de una mesa de trabajo en pulgadas no determina sus dimensiones exportadas en píxeles sin una resolución de exportación. Para una exportación rasterizada:\n\nPíxeles exportados = pulgadas de la mesa de trabajo × PPI de exportación\n\nPor ejemplo, una mesa de trabajo de 4 pulgadas de ancho exportada a 300 PPI produce un ancho de 1200 píxeles, siempre que la exportación use los límites de la mesa de trabajo. Revisa la resolución y el área exportadas cuando el resultado no coincida con tu cálculo."
+          },
+          {
+            question: "¿Cómo convierto pulgadas a píxeles para un marco de Figma?",
+            answer: "Primero, decide la resolución de salida necesaria. Multiplica el ancho y el alto previstos en pulgadas por esos PPI para calcular las dimensiones de la imagen rasterizada objetivo.\n\nPor ejemplo, una imagen que se imprimirá con 8,5 pulgadas de ancho × 11 de alto a 300 PPI necesita:\n\nAncho: 8,5 × 300 = 2550 píxeles\nAlto: 11 × 300 = 3300 píxeles\n\nRevisa la escala de exportación y las dimensiones de salida de Figma para que la imagen final coincida con ese objetivo. Este cálculo define los requisitos de la imagen rasterizada; no establece automáticamente el tamaño físico de página de un PDF."
+          },
+          {
+            question: "¿Qué tamaño en píxeles necesito para un diseño de Canva de 8,5 × 11 pulgadas a 300 PPI?",
+            answer: "Necesitas 2550 × 3300 píxeles, expresado como ancho × alto:\n\n8,5 × 300 = 2550 píxeles de ancho\n11 × 300 = 3300 píxeles de alto\n\nEstas dimensiones cubren el área final de 8,5 × 11 pulgadas. Si tu imprenta requiere sangrado, ten en cuenta esa área adicional por separado y sigue sus especificaciones. Canva también recomienda comprobar los requisitos de sangrado de tu proveedor de impresión."
+          },
+          {
+            question: "¿Qué fórmula convierte pulgadas a píxeles en Excel?",
+            answer: "Si A2 contiene pulgadas y B2 contiene PPI, escribe:\n\n=A2*B2\n\nPor ejemplo, 2,5 pulgadas a 300 PPI equivalen a 750 píxeles. Para redondear un resultado fraccionario al píxel entero más cercano, usa:\n\n=REDONDEAR(A2*B2;0)\n\nAmbas fórmulas también funcionan en Google Sheets. Haz cálculos separados para el ancho y el alto, y redondea solo el resultado final."
+          }
+        ]
+      } as HubText,
+      // Content: Content/Images Content.docx
+      print: {
+        nav: "Impresión y foto",
+        h1: "Pulgadas a píxeles para impresión y fotos",
+        seoTitle: "Calculadora de pulgadas a píxeles para impresión y fotos",
+        description: "Convierte pulgadas a píxeles para copias fotográficas y pósteres. Calcula las dimensiones de la imagen con los PPI que elijas, con tamaños de impresión comunes, ejemplos y consejos de recorte.",
+        answer: "Convierte pulgadas a píxeles para impresión y fotos multiplicando cada dimensión por la resolución elegida en píxeles por pulgada (PPI). Una foto de 4 × 6 pulgadas a 300 PPI necesita 1200 × 1800 píxeles. Las pulgadas por sí solas no determinan las dimensiones en píxeles: los PPI importan.",
+        sections: [
+          {
+            heading: "Cómo convertir tu tamaño de impresión",
+            blocks: [
+              {
+                type: "steps",
+                items: [
+                  "Identifica el ancho y el alto previstos de la imagen en pulgadas.",
+                  "Elige unos PPI objetivo según los requisitos de tu proveedor de impresión.",
+                  "Calcula cada dimensión con los mismos PPI.",
+                  "Compara el resultado con las dimensiones en píxeles de tu imagen después de cualquier recorte."
+                ]
+              },
+              {
+                type: "note",
+                text: "Usa el tamaño del área de imagen impresa. Si tu diseño incluye un borde, esa área puede ser más pequeña que el papel."
+              }
+            ]
+          },
+          {
+            heading: "Fórmula de pulgadas a píxeles",
+            blocks: [
+              {
+                type: "math",
+                lines: [
+                  "Ancho en píxeles = ancho en pulgadas × PPI",
+                  "Alto en píxeles = alto en pulgadas × PPI"
+                ],
+                large: true
+              },
+              {
+                type: "p",
+                text: "El ancho y el alto describen el tamaño físico de la impresión. PPI significa píxeles por pulgada; los resultados se miden en píxeles, abreviados px. Calcula cada lado por separado, en lugar de multiplicar el ancho por el alto. Esta relación también te permite calcular el tamaño de impresión dividiendo los píxeles entre los PPI."
+              },
+              {
+                type: "sub",
+                heading: "Ejemplo: foto de 4 × 6 pulgadas a 300 PPI",
+                blocks: [
+                  {
+                    type: "math",
+                    lines: [
+                      "Ancho: 4 × 300 = 1200 px",
+                      "Alto: 6 × 300 = 1800 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Las dimensiones necesarias son 1200 × 1800 px. Para una copia horizontal de 6 × 4 pulgadas, inviértelas."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Ejemplo: foto de 8 × 10 pulgadas a 240 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Si tu proveedor de impresión acepta 240 PPI:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Ancho: 8 × 240 = 1920 px",
+                      "Alto: 10 × 240 = 2400 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "El resultado es 1920 × 2400 px. A 300 PPI, el mismo tamaño de impresión requiere 2400 × 3000 px."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Ejemplo: póster de 24 × 36 pulgadas a 150 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Si 150 PPI es adecuado para la impresora y la distancia de visualización:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Ancho: 24 × 150 = 3600 px",
+                      "Alto: 36 × 150 = 5400 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "El resultado es 3600 × 5400 px. Las resoluciones más bajas pueden funcionar en impresiones grandes que se ven desde más lejos, pero la especificación del proveedor de impresión debe guiar tu elección."
+                  }
+                ]
+              },
+              {
+                type: "note",
+                text: "Redondeo: conserva las medidas completas en pulgadas durante el cálculo y redondea solo las dimensiones finales en píxeles. Por ejemplo, 2,333 pulgadas × 300 PPI = 699,9 píxeles, o aproximadamente 700 px. Si debes alcanzar unos PPI mínimos, redondea hacia arriba los resultados fraccionarios. Redondear a píxeles enteros puede cambiar ligeramente el tamaño físico exacto o las proporciones."
+              }
+            ]
+          },
+          {
+            heading: "Tamaños de copias fotográficas en píxeles",
+            blocks: [
+              {
+                type: "p",
+                text: "Son cálculos exactos para las dimensiones indicadas, sin sangrado ni bordes. La columna de 150 PPI es una comparación, no una recomendación para todas las impresiones."
+              },
+              {
+                type: "table",
+                caption: "Tamaños de copias fotográficas en píxeles a 150 y 300 PPI",
+                table: printTable("es", { corner: "Tamaño de impresión (pulgadas)", cols: ["A 150 PPI (px)", "A 300 PPI (px)"], row: "{w} × {h}" })
+              }
+            ]
+          },
+          {
+            heading: "Cómo elegir los PPI para tu impresión",
+            blocks: [
+              {
+                type: "p",
+                text: "300 PPI es un buen punto de partida para copias fotográficas detalladas que se ven de cerca. Usa otro valor cuando tu proveedor de impresión lo pida. Un objetivo más bajo, como 240 PPI, puede ser adecuado para un flujo de trabajo concreto; no es una definición universal de «calidad fotográfica estándar»."
+              },
+              {
+                type: "p",
+                text: "Los pósteres y pancartas grandes pueden tolerar menos PPI porque se ven desde más lejos. El tamaño por sí solo no determina la resolución adecuada: un póster con texto pequeño que se ve de cerca tiene necesidades distintas de las de un cartel que se ve a distancia."
+              }
+            ]
+          },
+          {
+            heading: "Revisa estos detalles antes de imprimir",
             blocks: [
               {
                 type: "sub",
@@ -814,213 +1054,95 @@ export const es: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "El PPI mide los píxeles de imagen por pulgada; el DPI suele medir los puntos por pulgada de una impresora. Si una especificación de impresión usa «DPI» para una imagen, confirma si se refiere al PPI de imagen requerido. No uses automáticamente la resolución de puntos del hardware de la impresora como dato del conversor.",
-                  },
-                ],
+                    text: "PPI describe la densidad de píxeles de la imagen a un tamaño de impresión determinado. DPI describe los puntos que imprime una impresora. Los DPI anunciados de una impresora no son el valor que debes introducir automáticamente en un cálculo de tamaño de imagen. Usa los PPI de imagen solicitados."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Los píxeles CSS son unidades lógicas",
+                heading: "Respeta las proporciones de la foto",
                 blocks: [
                   {
                     type: "p",
-                    text: "CSS define 1 pulgada como 96 píxeles CSS. Eso no significa que toda imagen deba usar 96 PPI, ni que un elemento de una pulgada CSS mida una pulgada física en todas las pantallas. Las pantallas de alta densidad pueden usar varios píxeles del dispositivo por cada píxel CSS. Consulta la explicación del W3C sobre las unidades CSS.",
+                    text: "Una copia de 4 × 6 tiene una relación de aspecto de 2:3; una de 8 × 10 tiene una relación de 4:5. La misma foto no puede llenar ambas formas sin cambios."
                   },
-                ],
+                  {
+                    type: "p",
+                    text: "Para conservar las proporciones, recorta la imagen para que encaje o deja bordes. Estirarla cambia la forma de las personas y los objetos. Revisa las dimensiones en píxeles que quedan después de recortar."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Comprueba el resultado final, no solo el tamaño del documento",
+                heading: "Añade sangrado solo cuando se requiera",
                 blocks: [
                   {
                     type: "p",
-                    text: "Al preparar una imagen para Canva, Procreate, Paint, InDesign, Word, PowerPoint o Google Slides, distingue entre las dimensiones en píxeles de la imagen y su tamaño colocado. Verifica las dimensiones finales y el tamaño de impresión previsto en lugar de suponer que el nombre del programa determina la conversión.",
+                    text: "El sangrado extiende el diseño más allá del borde de corte final para que pequeños desplazamientos al cortar no dejen franjas blancas. Sigue la cantidad que exige tu imprenta."
                   },
-                ],
+                  {
+                    type: "p",
+                    text: "Por ejemplo, si una imprenta pide 0,125 pulgadas de sangrado en cada lado de un diseño de 4 × 6 pulgadas:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Ancho total: 4 + 0,125 + 0,125 = 4,25 pulgadas",
+                      "Alto total: 6 + 0,125 + 0,125 = 6,25 pulgadas",
+                      "A 300 PPI: 1275 × 1875 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "El tamaño final recortado sigue siendo de 4 × 6 pulgadas."
+                  }
+                ]
               },
-            ],
-          },
+              {
+                type: "sub",
+                heading: "Comprueba los píxeles que realmente tienes",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Aumentar las dimensiones en píxeles mediante remuestreo no recupera automáticamente el detalle fotográfico que falta. Cambiar solo el ajuste de PPI sin remuestrear deja igual el número de píxeles."
+                  },
+                  {
+                    type: "p",
+                    text: "Comprueba la resolución efectiva al tamaño impreso final:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "PPI efectivos = dimensión en píxeles ÷ dimensión impresa en pulgadas"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Una imagen de 2400 × 3000 px impresa a 8 × 10 pulgadas tiene 300 PPI en ambos lados. Revisa las dos dimensiones después de recortar y confirma que el diseño de impresión usa el tamaño previsto."
+                  }
+                ]
+              }
+            ]
+          }
         ],
         faq: [
           {
-            question: "¿Qué PPI debo usar?",
-            answer:
-              "Usa la resolución que exija tu flujo de salida. Para imprimir, pregunta a la imprenta. Para un recurso de pantalla indicado en píxeles, usa directamente esas dimensiones; puede que no necesites convertir pulgadas.",
+            question: "¿Puedo imprimir una imagen marcada como 72 PPI?",
+            answer: "Sí. La etiqueta por sí sola no indica si la imagen tiene suficientes píxeles. Por ejemplo, una imagen de 1200 × 1800 px ofrece 300 PPI al imprimirse a 4 × 6 pulgadas, aunque antes tuviera un ajuste de 72 PPI. Las dimensiones reales en píxeles y el tamaño final de impresión determinan los PPI efectivos."
           },
           {
-            question: "¿Por qué la misma imagen se ve de distinto tamaño en cada programa?",
-            answer:
-              "Un programa puede ajustar la imagen a la página, mostrarla con un nivel de zoom concreto o usar los metadatos de resolución para decidir su tamaño colocado. Su tamaño aparente no indica por sí solo si cambiaron sus dimensiones en píxeles.",
+            question: "¿Alcanzar los píxeles objetivo garantiza una foto nítida?",
+            answer: "No. El cálculo establece la densidad de píxeles al tamaño elegido. Una foto que ya está borrosa, muy comprimida o mal enfocada puede seguir viéndose mal aunque sus dimensiones en píxeles alcancen el objetivo. Revisa la imagen original además de sus dimensiones."
           },
           {
-            question: "¿Puedo calcular pulgadas a píxeles en Excel o Google Sheets?",
-            answer:
-              "Sí. Si la celda A2 contiene pulgadas y B2 contiene el PPI, usa:\n=A2*B2\nPara redondear una medida positiva al píxel entero más cercano, usa (en Excel en español):\n=REDONDEAR(A2*B2;0)\nEsto calcula una dimensión en píxeles; no cambia el tamaño de una imagen ni el ancho de una columna de la hoja.",
-          },
-        ],
-      } as HubText,
-      // Content: Content/Inches to Pixels for Images.docx
-      print: {
-        nav: "Impresión y foto",
-        h1: "Conversor de pulgadas a píxeles para impresión y fotos",
-        description:
-          "Convierte pulgadas a píxeles para impresiones y fotos con el PPI que necesites. Consulta la fórmula, ejemplos resueltos y los tamaños 4×6, 5×7, 8×10 y 8,5×11 en píxeles.",
-        answer:
-          "Convierte pulgadas a píxeles para imágenes y fotos con la resolución que necesites en píxeles por pulgada (PPI). Píxeles = pulgadas × PPI, así que 1 pulgada equivale a 300 píxeles a 300 PPI o a 150 píxeles a 150 PPI. Sin una resolución indicada, una pulgada no tiene un valor fijo en píxeles.",
-        sections: [
-          {
-            heading: "Cómo convertir pulgadas a píxeles",
-            blocks: [
-              {
-                type: "steps",
-                items: [
-                  "Determina el ancho y el alto de impresión previstos en pulgadas.",
-                  "Elige la resolución de imagen que exige tu proveedor de impresión o tu proyecto.",
-                  "Calcula cada dimensión con el mismo valor de PPI.",
-                  "Usa el ancho y el alto en píxeles resultantes al preparar la imagen.",
-                ],
-              },
-              {
-                type: "note",
-                text: "Mantén el ancho y el alto en el orden correcto: una foto horizontal es más ancha que alta, mientras que una foto vertical es más alta que ancha.",
-              },
-            ],
+            question: "¿Cambiar los DPI cambia el número de píxeles de una imagen?",
+            answer: "No. Los DPI solo indican cuántos píxeles se imprimen por pulgada, así que cambian el tamaño impreso. Las dimensiones en píxeles de la imagen siguen siendo las mismas a menos que la remuestrees."
           },
           {
-            heading: "Fórmula y ejemplos resueltos",
-            blocks: [
-              { type: "math", lines: ["Píxeles = pulgadas × PPI"], large: true },
-              { type: "p", text: "Para una imagen completa:" },
-              {
-                type: "math",
-                lines: ["Ancho en píxeles = ancho en pulgadas × PPI", "Alto en píxeles = alto en pulgadas × PPI"],
-              },
-              {
-                type: "p",
-                text: "«Pulgadas» describe la medida física prevista. «PPI» significa píxeles por pulgada. El resultado es el número de píxeles a lo largo de cada borde, suponiendo la misma densidad de píxeles en horizontal y en vertical.",
-              },
-              {
-                type: "sub",
-                heading: "Una foto de 6 × 4 pulgadas a 300 PPI",
-                blocks: [
-                  { type: "math", lines: ["Ancho: 6 × 300 = 1800 píxeles", "Alto: 4 × 300 = 1200 píxeles"] },
-                  { type: "p", text: "Las dimensiones de imagen necesarias son 1800 × 1200 píxeles." },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Una imagen de 8 × 10 pulgadas a 150 PPI",
-                blocks: [
-                  { type: "math", lines: ["Ancho: 8 × 150 = 1200 píxeles", "Alto: 10 × 150 = 1500 píxeles"] },
-                  {
-                    type: "p",
-                    text: "El resultado es 1200 × 1500 píxeles. A 300 PPI, el mismo tamaño de impresión necesita 2400 × 3000 píxeles: el doble de píxeles en cada borde.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Una medida con fracciones de pulgada",
-                blocks: [
-                  { type: "p", text: "Para un borde de 2,125 pulgadas a 300 PPI:" },
-                  { type: "math", lines: ["2,125 × 300 = 637,5 píxeles"] },
-                  {
-                    type: "p",
-                    text: "Una imagen debe usar píxeles enteros, así que al redondear al píxel entero más cercano se obtienen 638 píxeles. A 300 PPI, eso representa aproximadamente 2,1267 pulgadas.",
-                  },
-                ],
-              },
-              {
-                type: "note",
-                text: "Redondea solo después de multiplicar. Si una especificación de impresión fija un mínimo de píxeles, redondea hacia arriba cuando sea necesario para cumplirlo. Sigue las dimensiones exactas en píxeles que indique tu proveedor de impresión.",
-              },
-            ],
-          },
-          {
-            heading: "Tamaños de impresión habituales en píxeles",
-            blocks: [
-              {
-                type: "p",
-                text: "Todos los valores son exactos para las dimensiones y el PPI indicados. Las medidas son ancho × alto y no incluyen bordes ni sangrado.",
-              },
-              {
-                type: "table",
-                caption: "Tamaños de impresión habituales en píxeles a 150, 300 y 600 PPI",
-                table: printTable("es", {
-                  corner: "Tamaño de impresión (pulgadas)",
-                  cols: ["A 150 PPI (píxeles)", "A 300 PPI (píxeles)", "A 600 PPI (píxeles)"],
-                  row: "{w} × {h}",
-                }),
-              },
-              { type: "p", text: "Para la orientación horizontal, intercambia el ancho y el alto." },
-            ],
-          },
-          {
-            heading: "Cómo preparar imágenes para imprimir",
-            blocks: [
-              {
-                type: "sub",
-                heading: "Usa el PPI de la imagen, no el DPI de la impresora",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "El PPI describe el número de píxeles de imagen asignados a cada pulgada impresa. El DPI describe los puntos por pulgada que produce la impresora. Una impresora puede usar varios puntos para reproducir un solo píxel, así que su resolución DPI de hardware no es el valor que debes introducir automáticamente al calcular las dimensiones de la imagen.",
-                  },
-                  {
-                    type: "p",
-                    text: "Usa la resolución de imagen que se indique para tu trabajo. Valores como 72, 96, 150, 300 o 600 PPI dan resultados distintos; ninguno es un factor de conversión universal.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Conserva las proporciones de la foto",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "Mantén la proporción original entre ancho y alto al cambiar el tamaño de una foto. Cambiar el ancho y el alto por separado puede deformar rostros y otros elementos.",
-                  },
-                  {
-                    type: "p",
-                    text: "Si las proporciones de la foto no coinciden con el tamaño de impresión, recórtala para que encaje o conserva la foto completa con bordes. Por ejemplo, una foto de 6 × 4 tiene una proporción 3:2, y una impresión horizontal de 10 × 8 tiene una proporción 5:4. Para llenar esa impresión manteniendo las proporciones de la imagen, hay que recortar.",
-                  },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Revisa la imagen original antes de ampliarla",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "Las dimensiones calculadas describen un objetivo. No indican si una foto existente tiene suficiente detalle.",
-                  },
-                  {
-                    type: "p",
-                    text: "Cambiar los metadatos de PPI sin remuestrear deja intactas las dimensiones reales en píxeles. El remuestreo añade o elimina píxeles, pero aumentar el número de píxeles no recupera automáticamente el detalle que falta.",
-                  },
-                  { type: "p", text: "La nitidez de la impresión también depende del enfoque, la compresión y la calidad de la imagen original." },
-                ],
-              },
-            ],
-          },
-        ],
-        faq: [
-          {
-            question: "¿A qué tamaño puedo imprimir una foto existente?",
-            answer:
-              "Divide cada dimensión en píxeles entre el PPI previsto:\nTamaño de impresión en pulgadas = píxeles ÷ PPI\nUna imagen de 3000 × 2400 píxeles corresponde a 10 × 8 pulgadas a 300 PPI, o a 20 × 16 pulgadas a 150 PPI, antes de recortar o escalar al imprimir. Un PPI más bajo reparte los mismos píxeles en una superficie mayor.",
-          },
-          {
-            question: "¿Se imprimirá mi imagen al tamaño que se ve en pantalla?",
-            answer:
-              "No necesariamente. El tamaño en pantalla depende del monitor y del nivel de zoom. El tamaño impreso depende de las dimensiones en píxeles, la resolución de impresión elegida y cualquier escalado aplicado al imprimir. Comprueba las dimensiones físicas previstas en los ajustes de impresión.",
-          },
-          {
-            question: "¿Las dimensiones en píxeles indican el tamaño del archivo?",
-            answer:
-              "No. Las dimensiones en píxeles describen el ancho y el alto de la imagen, mientras que el tamaño del archivo mide el almacenamiento en bytes, KB o MB. El tamaño del archivo también depende del formato, la compresión, el contenido de la imagen y la profundidad de bits.\nLas imágenes JPEG, PNG, TIFF y WebP tienen dimensiones en píxeles. Esas dimensiones por sí solas no fijan un tamaño de impresión físico.",
-          },
-        ],
+            question: "¿Qué DPI debo usar para imprimir?",
+            answer: "300 DPI es el estándar para impresiones nítidas y de alta calidad. 150 DPI suele ser suficiente para pósteres y pancartas grandes que se ven a distancia."
+          }
+        ]
       } as HubText,
       // Content: Content/Size Page Content.docx
       sizes: {
@@ -1128,6 +1250,16 @@ export const es: Messages = {
             answer:
               "Intercambia el ancho y el alto. A 300 PPI, el Carta en horizontal mide 3300 x 2550 píxeles y el Tabloide en horizontal, 5100 x 3300 píxeles.",
           },
+          {
+            question: "¿Qué DPI debo usar para pantallas y la web?",
+            answer:
+              "Usa 96 DPI para el trabajo web y CSS, ya que CSS define 96 px por pulgada. Algunas herramientas de diseño y programas más antiguos usan 72 DPI como estándar.",
+          },
+          {
+            question: "¿Qué tamaño en píxeles tiene una página US Letter a 300 PPI?",
+            answer:
+              "US Letter mide 8,5 × 11 pulgadas, lo que equivale a 2550 × 3300 px a 300 PPI.",
+          },
         ],
       } as HubText,
       // Content: Content/Chart Page Content.docx
@@ -1167,29 +1299,9 @@ export const es: Messages = {
               "Divide el número de píxeles entre los DPI. Por ejemplo, {#1200} px a 300 DPI son {#1200} ÷ 300 = 4 pulgadas.",
           },
           {
-            question: "¿Qué DPI debo usar para pantallas y la web?",
-            answer:
-              "Usa 96 DPI para el trabajo web y CSS, ya que CSS define 96 px por pulgada. Algunas herramientas de diseño y programas más antiguos usan 72 DPI como estándar.",
-          },
-          {
-            question: "¿Qué DPI debo usar para imprimir?",
-            answer:
-              "300 DPI es el estándar para impresiones nítidas y de alta calidad. 150 DPI suele bastar para pósteres y pancartas grandes que se ven a distancia.",
-          },
-          {
-            question: "¿Qué tamaño en píxeles tiene una página US Letter a 300 DPI?",
-            answer:
-              "US Letter mide {#8.5} × 11 pulgadas, lo que equivale a {#2550} × {#3300} px a 300 DPI.",
-          },
-          {
             question: "¿Por qué algunos resultados tienen decimales?",
             answer:
               "Algunas conversiones no dan números enteros, como 1/8 de pulgada a 150 DPI, que son {#18.75} px. Los píxeles son unidades enteras, así que el resultado suele redondearse al píxel más cercano (19 px).",
-          },
-          {
-            question: "¿Cambiar los DPI cambia el número de píxeles de una imagen?",
-            answer:
-              "No. Los DPI solo indican cuántos píxeles se imprimen por pulgada, así que cambian el tamaño impreso. Las dimensiones en píxeles de la imagen no cambian a menos que la remuestrees.",
           },
         ],
       }),

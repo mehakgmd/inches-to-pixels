@@ -342,7 +342,7 @@ export default function InchesConverter({
               className="w-16 bg-transparent text-end tabular-nums text-sm font-bold text-brand-700 focus:outline-none"
             />
             <span aria-hidden="true" className="ms-1.5 text-xs font-medium text-ink-muted">
-              DPI
+              DPI/PPI
             </span>
           </div>
           <span
@@ -595,7 +595,7 @@ export default function InchesConverter({
               <NumberField
                 id={`${uid}-single-px`}
                 {...fieldText}
-                label={fill(t.pixelsAt, { dpi: currentDpi })}
+                label={t.pixelsAt}
                 unit="px"
                 large
                 accent

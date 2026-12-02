@@ -54,6 +54,8 @@ export interface CalcConfig {
   dpi: number;
   /** Show the common-size dropdown. */
   presets?: boolean;
+  /** Label the resolution "PPI" instead of "DPI". */
+  ppi?: boolean;
 }
 
 /** Words of a topic page. */
@@ -122,12 +124,21 @@ export const PAPER_SIZES: { w: number; h: number; mm?: [number, number] }[] = [
   { w: 8, h: 11 },
 ];
 
-/** Print sizes on the print page table. */
+/** Print sizes on the print page table (Content/Images Content.docx), width × height in inches. */
 export const PRINT_SIZES: [number, number][] = [
+  [2, 2],
+  [2, 3],
+  [2.5, 3.5],
+  [3, 4],
+  [3, 5],
+  [3.5, 2],
+  [4, 5],
   [4, 6],
   [5, 7],
   [8, 10],
-  [8.5, 11],
+  [11, 14],
+  [18, 24],
+  [24, 36],
 ];
 
 /* ---------- homepage converter defaults ---------- */
@@ -142,26 +153,26 @@ export const HOME = {
 export const HUB_KEYS: HubKey[] = ["software", "print", "sizes", "chart"];
 
 export const HUB_CONFIG: Record<HubKey, Pick<Hub, "path" | "calc" | "showRelated">> = {
-  software: { path: "/inches-to-pixels-software/", calc: { mode: "in", w: 4, h: 6, dpi: 300 } },
-  print: { path: "/inches-to-pixels-for-print-and-photos/", calc: { mode: "in", w: 6, h: 4, dpi: 300 } },
-  sizes: { path: "/common-sizes-in-pixels/", calc: { mode: "in", w: 8.5, h: 11, dpi: 300, presets: true } },
+  software: { path: "/inches-to-pixels-software/", calc: { mode: "in", w: 4, h: 6, dpi: 300, ppi: true } },
+  print: { path: "/inches-to-pixels-for-print-and-photos/", calc: { mode: "in", w: 4, h: 6, dpi: 300, ppi: true } },
+  sizes: { path: "/common-sizes-in-pixels/", calc: { mode: "in", w: 8.5, h: 11, dpi: 300, presets: true, ppi: true } },
   chart: { path: "/inches-to-pixels-chart/", calc: { mode: "in", w: 2, h: 2, dpi: 300 } },
 };
 
 /** Section ids per page, in section order. Kept in English so links and anchors work in every language. */
 export const SECTION_IDS: Record<HubKey, string[]> = {
   software: [
-    "how-to-convert-your-dimensions",
-    "formula-and-examples",
-    "quick-conversion-table",
-    "apply-the-result-in-your-software",
-    "avoid-common-conversion-mistakes",
+    "how-to-convert-inches-to-pixels-in-software",
+    "formula-and-worked-examples",
+    "inches-to-pixels-reference-table",
+    "applying-the-result-in-your-software",
   ],
   print: [
-    "how-to-convert-inches-to-pixels",
-    "formula-and-worked-examples",
-    "common-print-sizes-in-pixels",
-    "preparing-images-for-printing",
+    "how-to-convert-your-print-size",
+    "inches-to-pixels-formula",
+    "photo-print-sizes-in-pixels",
+    "choosing-ppi-for-your-print",
+    "check-these-details-before-printing",
   ],
   sizes: [
     "common-paper-sizes-in-pixels",

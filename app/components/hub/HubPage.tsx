@@ -79,7 +79,7 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
                   <code>{s.formula}</code>
                 </pre>
               )}
-              {s.blocks && <Blocks blocks={s.blocks} />}
+              {s.blocks && <Blocks blocks={s.blocks} locale={locale} />}
             </SectionCard>
           ))}
         </div>

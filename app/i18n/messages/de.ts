@@ -124,11 +124,11 @@ export const de: Messages = {
       surfaceArea: "Fläche",
       lengthInInches: "Länge in Zoll",
       lengthInPixels: "Länge in Pixeln",
-      pixelsAt: "Pixel bei {dpi} DPI",
+      pixelsAt: "Größe in Pixeln",
       copyPixels: "Pixel kopieren",
       formulaTitle: "Die Formel",
-      formula: "Pixel = Zoll × DPI",
-      reverse: "Umgekehrt: Zoll = Pixel ÷ DPI",
+      formula: "Pixel = Zoll × DPI/PPI",
+      reverse: "Umgekehrt: Zoll = Pixel ÷ DPI/PPI",
       copyCss: "CSS kopieren",
     },
     visual: {
@@ -351,9 +351,9 @@ export const de: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Zoll in Pixel umrechnen | Umrechner mit PPI",
+      siteTitle: "Zoll in Pixel Umrechner (in in px) – Berechnung mit jeder DPI",
       siteDescription:
-        "Rechnen Sie Zoll mit dem gewünschten PPI in Pixel um. Lernen Sie die Formel, berechnen Sie Breite und Höhe und prüfen Sie Beispielmaße für Druck und CSS.",
+        "Kostenloser, sofortiger Zoll-in-Pixel-Umrechner und Rechner für jede DPI. Rechnen Sie (in in px) mit 72, 96, 150, 300 oder eigener DPI um und erhalten Sie exakte Pixelmaße.",
     },
     page: {
       skipToConverter: "Zum Rechner springen",
@@ -657,370 +657,492 @@ export const de: Messages = {
       } as InfoText,
     },
     hubs: {
+      // Content: Content/Software Page Content.docx
       software: {
         nav: "Software",
-        h1: "Zoll in Pixel in Software",
-        seoTitle: "Zoll in Pixel in Software: PPI-Umrechnungsleitfaden",
-        description:
-          "Rechnen Sie Zoll mit dem PPI Ihres Projekts in Pixel um. Mit Rechenbeispielen und Erklärungen, wie Bildmaße, Resampling und Exporteinstellungen das Ergebnis beeinflussen.",
-        answer:
-          "Zoll rechnen Sie in Pixel um, indem Sie das Maß in Zoll mit den geforderten Pixeln pro Zoll (PPI) multiplizieren. Ein Zoll entspricht 300 px bei 300 PPI oder 96 px bei 96 PPI. Verwenden Sie in Software die Auflösung, die Ihre Ausgabe verlangt – nicht einen vermeintlich allgemeingültigen Standardwert.",
+        h1: "Zoll in Pixel in Programmen",
+        seoTitle: "Zoll in Pixel in Programmen: Umrechnung und Größen",
+        description: "Rechnen Sie Zoll mit der gewählten DPI/PPI in Pixel um. Mit Formel, Rechenbeispielen und Größentipps für Design-Apps, Dokumente, Präsentationen und Tabellen.",
+        answer: "Rechnen Sie Zoll für Ihr Design, Dokument oder Ihre Präsentation in Pixel um, indem Sie das Maß mit der geforderten Auflösung multiplizieren: Pixel = Zoll × PPI. So entspricht 1 Zoll bei 300 PPI 300 Pixeln und bei 96 PPI 96 Pixeln. Der richtige Wert hängt von der vorgesehenen Ausgabe ab.",
         sections: [
           {
-            heading: "So rechnen Sie Ihre Maße um",
+            heading: "So rechnen Sie Zoll in Programmen in Pixel um",
             blocks: [
               {
                 type: "steps",
                 items: [
-                  "Bestimmen Sie die benötigte Breite oder Höhe in Zoll.",
-                  "Wählen Sie den PPI-Wert für diese Ausgabe. Für den Druck prüfen Sie die Bildauflösungsvorgabe der Druckerei.",
-                  "Berechnen Sie die Pixelanzahl aus Zollmaß und PPI.",
-                  "Wiederholen Sie das für die andere Abmessung mit demselben PPI.",
-                ],
+                  "Ermitteln Sie das Maß in Zoll. Behandeln Sie bei einem rechteckigen Bild Breite und Höhe getrennt.",
+                  "Wählen Sie die für Ihre Ausgabe geforderten Pixel pro Zoll. Nutzen Sie die Vorgabe Ihres Druckdienstleisters oder die passende Konvention für Bildschirmdesign.",
+                  "Multiplizieren Sie jedes Maß mit dieser Auflösung.",
+                  "Verwenden Sie die ermittelten Pixelmaße beim Vorbereiten des Bildes und prüfen Sie anschließend die Maße der exportierten Datei."
+                ]
               },
               {
                 type: "note",
-                text: "Behalten Sie bei einem vorhandenen Bild die Proportionen bei. Haben die geforderte Breite und Höhe ein anderes Seitenverhältnis, beschneiden Sie das Bild oder fügen Rand hinzu, statt es zu verzerren.",
-              },
-            ],
+                text: "Gibt Ihr Ziel bereits eine Größe in Pixeln vor, verwenden Sie diese direkt."
+              }
+            ]
           },
           {
-            heading: "Formel und Beispiele",
+            heading: "Formel und Rechenbeispiele",
             blocks: [
-              { type: "math", lines: ["Pixel = Zoll × PPI"], large: true },
+              {
+                type: "math",
+                lines: [
+                  "Pixel = Zoll × PPI"
+                ],
+                large: true
+              },
               {
                 type: "list",
                 items: [
-                  "Pixel (px): die Anzahl der Bildpixel entlang einer Abmessung.",
-                  "Zoll (in): die vorgesehene physische Länge dieser Abmessung.",
-                  "PPI: die Anzahl der Bildpixel pro Zoll bei dieser Größe.",
-                ],
-              },
-              { type: "p", text: "Die Berechnung gilt getrennt für Breite und Höhe." },
-              {
-                type: "sub",
-                heading: "Ein Bild mit 4 × 6 Zoll bei 300 PPI",
-                blocks: [
-                  { type: "math", lines: ["Breite: 4 × 300 = 1.200 px", "Höhe: 6 × 300 = 1.800 px"] },
-                  {
-                    type: "p",
-                    text: "Die Ziel-Bildmaße sind 1.200 × 1.800 px, ohne zusätzlichen Beschnitt oder Rand.",
-                  },
-                ],
+                  "Pixel: die Anzahl der Bildpixel entlang einer Abmessung.",
+                  "Zoll: die vorgesehene physische Länge dieser Abmessung.",
+                  "PPI: Pixel pro Zoll."
+                ]
               },
               {
-                type: "sub",
-                heading: "Ein Bild mit 8 × 10 Zoll bei 150 PPI",
-                blocks: [
-                  { type: "math", lines: ["Breite: 8 × 150 = 1.200 px", "Höhe: 10 × 150 = 1.500 px"] },
-                  {
-                    type: "p",
-                    text: "Das Ergebnis ist 1.200 × 1.500 px. Dieses Beispiel nutzt 150 PPI als vorgegebene Anforderung, nicht als Empfehlung für jeden Druckauftrag.",
-                  },
-                ],
+                type: "p",
+                text: "Für die umgekehrte Umrechnung:"
               },
               {
-                type: "sub",
-                heading: "Ein Maß mit Nachkommastellen",
-                blocks: [
-                  { type: "p", text: "Für eine Breite von 2,125 Zoll bei 300 PPI:" },
-                  { type: "math", lines: ["2,125 × 300 = 637,5 px"] },
-                  {
-                    type: "p",
-                    text: "Das mathematische Ergebnis ist exakt, aber ein Rasterbild braucht eine ganzzahlige Breite. Auf den nächsten Pixel gerundet verwenden Sie 638 px. Bei 300 PPI entspricht das etwa 2,127 Zoll.",
-                  },
+                type: "math",
+                lines: [
+                  "Zoll = Pixel ÷ PPI"
                 ],
+                large: true
               },
               {
                 type: "note",
-                text: "Runden Sie am Ende der Berechnung. Schreibt eine Produktionsvorgabe eine Mindestpixelzahl vor, runden Sie bei Bedarf auf.",
+                text: "Die Formel wird auch als Pixel = Zoll × DPI geschrieben. Für die Bildgröße setzt das voraus, dass „DPI“ hier Bildpixel pro Zoll bedeutet. Die physische Punktdichte eines Druckers ist eine andere Messgröße."
               },
-            ],
+              {
+                type: "sub",
+                heading: "Beispiel: Ein Bild von 4 × 6 Zoll bei 300 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Für ein Bild mit 4 Zoll Breite und 6 Zoll Höhe:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Breite: 4 × 300 = 1.200 Pixel",
+                      "Höhe: 6 × 300 = 1.800 Pixel"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Die erforderliche Bildgröße beträgt 1.200 × 1.800 Pixel, angegeben als Breite × Höhe. 300 PPI ist hier eine ausdrückliche Projektvorgabe, kein universeller Standardwert."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Beispiel: Eine Breite von 2 Zoll in CSS",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "CSS legt 1 Zoll als 96 CSS-Pixel fest, also:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "2 × 96 = 192 CSS-Pixel"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Das ist eine exakte Beziehung zwischen CSS-Einheiten. Sie garantiert nicht, dass das Element auf dem Bildschirm 2 physische Zoll misst, und CSS-Pixel entsprechen nicht unbedingt eins zu eins den Gerätepixeln."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Beispiel: Ein Bruchmaß",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Behalten Sie bei einer Breite von 2⅜ Zoll und 150 PPI den vollständigen Dezimalwert bei:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "2,375 × 150 = 356,25 Pixel"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Das mathematische Ergebnis ist exakt, doch ein Rasterbild braucht eine ganzzahlige Pixelbreite. Auf den nächsten Pixel gerundet beträgt die Breite 356 Pixel. Verlangt die Vorgabe, die berechnete Breite zu erreichen oder zu überschreiten, runden Sie stattdessen auf 357 Pixel auf."
+                  }
+                ]
+              },
+              {
+                type: "note",
+                text: "Runden Sie nur das Endergebnis."
+              }
+            ]
           },
           {
-            heading: "Schnelle Umrechnungstabelle",
+            heading: "Referenztabelle Zoll in Pixel",
             blocks: [
               {
                 type: "p",
-                text: "Diese Werte sind für den angegebenen PPI exakt. Die Spalten sind Rechenbeispiele, keine Standardeinstellungen von Programmen.",
+                text: "Jede Zelle zeigt die Pixel für eine Abmessung bei der angegebenen PPI. Wenden Sie die Berechnung getrennt auf Breite und Höhe an."
               },
               {
                 type: "table",
-                caption: "Zoll in Pixel bei 96, 150 und 300 PPI",
-                table: softwareTable("de", {
-                  corner: "Länge (Zoll)",
-                  cols: ["Bei 96 PPI (px)", "Bei 150 PPI (px)", "Bei 300 PPI (px)"],
-                }),
+                caption: "Zoll in Pixel bei 72, 96, 150, 300 und 600 PPI",
+                table: softwareTable("de", { corner: "Zoll", col: "{ppi} PPI" })
               },
-            ],
+              {
+                type: "p",
+                text: "Das sind exakte Rechenwerte, keine empfohlenen Einstellungen für jedes Projekt. Für CSS beschreibt die Spalte 96 CSS-Pixel und nicht unbedingt die Pixeldichte eines Bildes."
+              }
+            ]
           },
           {
             heading: "Das Ergebnis in Ihrer Software anwenden",
             blocks: [
               {
                 type: "sub",
-                heading: "Photoshop: Größe ändern und Neuberechnen unterscheiden",
+                heading: "Photoshop: Größe ändern und Neuberechnung unterscheiden",
                 blocks: [
                   {
                     type: "p",
-                    text: "Vergleichen Sie vor jeder Änderung die Ziel-Pixelmaße mit den aktuellen Bildmaßen.",
-                  },
-                  {
-                    type: "p",
-                    text: "Ist „Neu berechnen“ deaktiviert, bleibt die Pixelzahl bei einer PPI-Änderung gleich und die vorgesehene Druckgröße ändert sich. Ist es aktiviert, kann eine Größen- oder Auflösungsänderung Pixel hinzufügen oder entfernen. Halten Sie Breite und Höhe beim Skalieren proportional. Adobe erklärt diese Zusammenhänge in seinem Leitfaden zu Bildgröße und Neuberechnung.",
-                  },
-                  {
-                    type: "p",
-                    text: "Ein höherer PPI-Wert allein erzeugt keine zusätzlichen Details. Vergrößern per Resampling fügt berechnete Pixel hinzu, stellt aber keine im Original fehlenden Details wieder her.",
-                  },
-                ],
+                    text: "In Photoshop hängen physische Größe, Auflösung und Pixelmaße zusammen. Ändern Sie die Auflösung ohne Neuberechnung, ändert sich die vorgesehene Druckgröße, die Pixelzahl bleibt aber erhalten. Eine Neuberechnung (Resampling) ändert die Pixelzahl. Prüfen Sie vor einer Umrechnung, welchen Vorgang Ihr Projekt braucht. [Adobes Erklärung zu Bildgröße und Neuberechnung](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html) (auf Englisch)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Illustrator: die Raster-Exportauflösung prüfen",
+                heading: "Illustrator und InDesign: Seitenformat und Bildausgabe trennen",
                 blocks: [
                   {
                     type: "p",
-                    text: "Vektorgrafiken haben keine feste Pixelzahl. Beim Export in ein Rasterformat wie PNG oder JPEG bestimmen die physische Größe der Grafik und die Exportauflösung die Ausgabemaße.",
+                    text: "Klären Sie bei Arbeiten in Illustrator oder Adobe InDesign zuerst, ob sich die Vorgabe auf eine physische Seite oder auf ein Rasterbild bezieht. Berechnen Sie mit der Umrechnung, wie viele Pixel ein Bild bei seiner vorgesehenen Druckgröße braucht."
                   },
                   {
                     type: "p",
-                    text: "Ein 4 Zoll breiter Exportbereich bei 300 PPI braucht zum Beispiel 1.200 px Breite. Prüfen Sie die Maße der exportierten Datei, besonders wenn der Export zusätzliche Begrenzungen oder Ränder enthält. Die verfügbaren Einstellungen in Illustrator hängen vom Exportformat ab.",
-                  },
-                ],
+                    text: "Prüfen Sie beim Export von Illustrator-Grafiken die Auflösungsoptionen des gewählten Formats; ein Dokumentformat in Zoll legt die endgültigen Rastermaße allein nicht fest. [Adobes Anleitung zum Export aus Illustrator](https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/export-artwork-from-illustrator.html) (auf Englisch)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Figma: den Exportmaßstab berücksichtigen",
+                heading: "Figma, Canva und Paint: das fertige Bild prüfen",
                 blocks: [
                   {
                     type: "p",
-                    text: "Berechnen Sie für ein Raster-Asset zuerst die benötigten Ausgabepixel und berücksichtigen Sie dann den Exportmaßstab. Ein 600 Pixel breiter Frame, mit 2× exportiert, ergibt ein 1.200 Pixel breites Bild. Wenden Sie keinen weiteren Multiplikator an, wenn Ihr Frame bereits die Zielmaße hat. Siehe die Exportformate und -einstellungen von Figma.",
+                    text: "Betrachten Sie bei einem Bild aus Figma, Canva oder Microsoft Paint die berechneten Maße als Ziel für die fertige Rasterdatei. Prüfen Sie Breite und Höhe nach dem Speichern oder Exportieren."
                   },
                   {
                     type: "p",
-                    text: "Für ein 4 Zoll breites Bild, das mit 300 PPI gedruckt werden soll, beträgt das Ziel 1.200 px Breite – unabhängig davon, mit welcher Kombination aus Frame und Maßstab Sie es erzeugen.",
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            heading: "Häufige Umrechnungsfehler vermeiden",
-            blocks: [
-              {
-                type: "sub",
-                heading: "PPI und DPI beschreiben Unterschiedliches",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "PPI misst Bildpixel pro Zoll; DPI misst in der Regel Druckerpunkte pro Zoll. Verwendet eine Druckvorgabe „DPI“ für ein Bild, klären Sie, ob damit der geforderte Bild-PPI gemeint ist. Verwenden Sie nicht automatisch die Hardware-Punktauflösung des Druckers als Eingabe für den Rechner.",
-                  },
-                ],
+                    text: "Prüfen Sie in Figma neben den Designmaßen auch Exportskalierung und Exportmaße. Sie gehören zum Exportablauf, der in der [Export-Dokumentation von Figma](https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma) (auf Englisch) beschrieben ist."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "CSS-Pixel sind logische Einheiten",
+                heading: "PowerPoint, Word und Google Slides: von der vorgesehenen Platzierung ausgehen",
                 blocks: [
                   {
                     type: "p",
-                    text: "CSS definiert 1 Zoll als 96 CSS-Pixel. Das heißt weder, dass jedes Bild 96 PPI haben sollte, noch dass ein Element mit einem CSS-Zoll auf jedem Bildschirm einen physischen Zoll misst. Displays mit hoher Dichte können mehrere Gerätepixel pro CSS-Pixel verwenden. Siehe die W3C-Erklärung zu CSS-Einheiten.",
+                    text: "Berechnen Sie ein Bild für PowerPoint, Word oder Google Slides anhand der Größe, in der es erscheinen soll. Ein Bild, das 4 Zoll einer gedruckten Seite einnehmen soll, braucht bei vorgegebenen 300 PPI 1.200 Pixel in der Breite."
                   },
-                ],
+                  {
+                    type: "p",
+                    text: "Halten Sie Folien- oder Seitenmaße getrennt von den Exportanforderungen an das Bild. Google Slides unterstützt benutzerdefinierte Seitengrößen in Zoll, Zentimetern, Punkten oder Pixeln, doch diese Einstellung ist keine universelle Regel für die Exportauflösung. [Hilfe zur Seitengröße in Google Slides](https://support.google.com/docs/answer/3447672?co=GENIE.Platform%3DDesktop&hl=en-uk) (auf Englisch)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Die fertige Ausgabe prüfen, nicht nur die Dokumentgröße",
+                heading: "Excel und Google Sheets: mit einer Formel rechnen",
                 blocks: [
                   {
                     type: "p",
-                    text: "Wenn Sie ein Bild für Canva, Procreate, Paint, InDesign, Word, PowerPoint oder Google Präsentationen vorbereiten, unterscheiden Sie zwischen den Pixelmaßen des Bildes und seiner platzierten Größe. Prüfen Sie die endgültigen Bildmaße und die vorgesehene Druckgröße, statt anzunehmen, dass der Programmname die Umrechnung bestimmt.",
+                    text: "Enthält Zelle A2 Zoll und B2 die PPI, verwenden Sie in Excel oder Google Sheets diese Formel:"
                   },
-                ],
-              },
-            ],
-          },
+                  {
+                    type: "math",
+                    lines: [
+                      "=A2*B2"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Um das Ergebnis auf den nächsten ganzen Pixel zu runden:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "=RUNDEN(A2*B2;0)"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Damit berechnen Sie Bildmaße; die physische Größe einer Zelle wird dadurch nicht festgelegt. Prüfen Sie für Layouts in Excel Maßeinheiten und Ansicht separat. [Microsoft-Hilfe zu Spaltenbreite und Zeilenhöhe](https://support.microsoft.com/en-gb/excel/change-the-column-width-and-row-height?appver=zxl900&helpid=20926&ns=excel&syslcid=2057&uilcid=2057&version=90) (auf Englisch)."
+                  }
+                ]
+              }
+            ]
+          }
         ],
         faq: [
           {
-            question: "Welchen PPI-Wert soll ich verwenden?",
-            answer:
-              "Verwenden Sie die Auflösung, die Ihr Ausgabeprozess verlangt. Für den Druck fragen Sie die Druckerei. Für ein in Pixeln angegebenes Bildschirm-Asset verwenden Sie diese Pixelmaße direkt; eine Umrechnung aus Zoll ist dann oft unnötig.",
+            question: "Wie stelle ich in Photoshop von Zoll auf Pixel um?",
+            answer: "Öffnen Sie in Photoshop Bild > Bildgröße und stellen Sie die Einheiten für Breite und Höhe auf Pixel. Photoshop berechnet die Pixelmaße aus Größe und Auflösung des Bildes:\n\nPixel = Zoll × PPI\n\nEin Bild mit 5 Zoll Breite bei 300 PPI ist zum Beispiel 1.500 Pixel breit. Nur die Maßeinheit zu ändern, verändert die Bildgröße nicht. Die Option „Neu berechnen“ legt fest, ob beim Ändern der Größe Pixel hinzugefügt oder entfernt werden können."
           },
           {
-            question: "Warum erscheint dasselbe Bild in verschiedenen Programmen unterschiedlich groß?",
-            answer:
-              "Ein Programm kann das Bild an die Seite anpassen, mit einer bestimmten Zoomstufe anzeigen oder die Auflösungs-Metadaten für die platzierte Größe nutzen. Die sichtbare Größe allein verrät nicht, ob sich die Pixelmaße geändert haben.",
+            question: "Warum weichen meine exportierten Pixelmaße von der Größe meiner Illustrator-Zeichenfläche ab?",
+            answer: "Die Größe einer Zeichenfläche in Zoll bestimmt ohne Exportauflösung nicht ihre exportierten Pixelmaße. Für einen Rasterexport gilt:\n\nExportierte Pixel = Zoll der Zeichenfläche × Export-PPI\n\nEine 4 Zoll breite Zeichenfläche, die mit 300 PPI exportiert wird, ergibt zum Beispiel eine Breite von 1.200 Pixeln, sofern der Export die Grenzen der Zeichenfläche verwendet. Prüfen Sie Exportauflösung und Exportbereich, wenn das Ergebnis von Ihrer Berechnung abweicht."
           },
           {
-            question: "Kann ich Zoll in Pixel in Excel oder Google Tabellen berechnen?",
-            answer:
-              "Ja. Steht in Zelle A2 der Zollwert und in B2 der PPI-Wert, verwenden Sie:\n=A2*B2\nUm einen positiven Wert auf den nächsten ganzen Pixel zu runden, verwenden Sie (im deutschen Excel):\n=RUNDEN(A2*B2;0)\nDas berechnet ein Pixelmaß; es ändert weder die Bildgröße noch die Spaltenbreite der Tabelle.",
+            question: "Wie rechne ich Zoll für einen Figma-Frame in Pixel um?",
+            answer: "Legen Sie zuerst die geforderte Ausgabeauflösung fest. Multiplizieren Sie die vorgesehene Breite und Höhe in Zoll mit dieser PPI, um die Zielmaße des Rasterbildes zu berechnen.\n\nEin Bild, das 8,5 Zoll breit × 11 Zoll hoch mit 300 PPI gedruckt werden soll, braucht zum Beispiel:\n\nBreite: 8,5 × 300 = 2.550 Pixel\nHöhe: 11 × 300 = 3.300 Pixel\n\nPrüfen Sie in Figma Exportskalierung und Ausgabemaße, damit das fertige Bild diesem Ziel entspricht. Die Berechnung legt die Anforderungen an das Rasterbild fest, nicht automatisch das physische Seitenformat eines PDFs."
           },
-        ],
+          {
+            question: "Welche Pixelgröße brauche ich für ein Canva-Design mit 8,5 × 11 Zoll bei 300 PPI?",
+            answer: "Sie brauchen 2.550 × 3.300 Pixel, angegeben als Breite × Höhe:\n\n8,5 × 300 = 2.550 Pixel Breite\n11 × 300 = 3.300 Pixel Höhe\n\nDiese Maße decken die fertige Fläche von 8,5 × 11 Zoll ab. Verlangt Ihre Druckerei Beschnitt, berücksichtigen Sie diese zusätzliche Fläche separat und folgen Sie ihren Vorgaben. Auch Canva empfiehlt, die Beschnittvorgaben Ihres Druckdienstleisters zu prüfen."
+          },
+          {
+            question: "Mit welcher Formel rechne ich in Excel Zoll in Pixel um?",
+            answer: "Wenn A2 Zoll und B2 die PPI enthält, geben Sie ein:\n\n=A2*B2\n\nZum Beispiel ergeben 2,5 Zoll bei 300 PPI 750 Pixel. Um ein Ergebnis mit Nachkommastellen auf den nächsten ganzen Pixel zu runden, verwenden Sie:\n\n=RUNDEN(A2*B2;0)\n\nBeide Formeln funktionieren auch in Google Sheets. Berechnen Sie Breite und Höhe getrennt und runden Sie nur das Endergebnis."
+          }
+        ]
       } as HubText,
-      // Content: Content/Inches to Pixels for Images.docx
+      // Content: Content/Images Content.docx
       print: {
         nav: "Druck & Foto",
-        h1: "Zoll-in-Pixel-Rechner für Druck und Fotos",
-        description:
-          "Rechnen Sie Zoll für Drucke und Fotos mit der benötigten PPI in Pixel um. Mit Formel, Rechenbeispielen und den Formaten 4×6, 5×7, 8×10 und 8,5×11 in Pixeln.",
-        answer:
-          "Rechnen Sie Zoll für Bilder und Fotos mit der benötigten Auflösung in Pixeln pro Zoll (PPI) in Pixel um. Pixel = Zoll × PPI, also entspricht 1 Zoll 300 Pixeln bei 300 PPI oder 150 Pixeln bei 150 PPI. Ohne festgelegte Auflösung hat ein Zoll keinen festen Pixelwert.",
+        h1: "Zoll in Pixel für Druck und Fotos",
+        seoTitle: "Zoll-in-Pixel-Rechner für Druck und Fotos",
+        description: "Rechnen Sie Zoll für Fotoabzüge und Poster in Pixel um. Berechnen Sie die Bildmaße mit der gewählten PPI – mit gängigen Druckformaten, Beispielen und Tipps zum Zuschneiden.",
+        answer: "Für Druck und Fotos rechnen Sie Zoll in Pixel um, indem Sie jede Seite mit der gewählten Auflösung in Pixel pro Zoll (PPI) multiplizieren. Ein Foto mit 4 × 6 Zoll braucht bei 300 PPI 1.200 × 1.800 Pixel. Zoll allein bestimmen keine Pixelmaße: Die PPI sind entscheidend.",
         sections: [
           {
-            heading: "So rechnen Sie Zoll in Pixel um",
+            heading: "So rechnen Sie Ihr Druckformat um",
             blocks: [
               {
                 type: "steps",
                 items: [
-                  "Legen Sie die geplante Druckbreite und -höhe in Zoll fest.",
-                  "Wählen Sie die Bildauflösung, die Ihre Druckerei oder Ihr Projekt verlangt.",
-                  "Berechnen Sie jede Abmessung mit demselben PPI-Wert.",
-                  "Verwenden Sie die ermittelte Breite und Höhe in Pixeln, wenn Sie Ihr Bild vorbereiten.",
-                ],
+                  "Bestimmen Sie die gewünschte Bildbreite und -höhe in Zoll.",
+                  "Wählen Sie eine Ziel-PPI nach den Vorgaben Ihres Druckdienstleisters.",
+                  "Berechnen Sie jede Seite mit derselben PPI.",
+                  "Vergleichen Sie das Ergebnis nach einem eventuellen Zuschnitt mit den Pixelmaßen Ihres Bildes."
+                ]
               },
               {
                 type: "note",
-                text: "Achten Sie auf die richtige Reihenfolge von Breite und Höhe: Ein Querformatfoto ist breiter als hoch, ein Hochformatfoto höher als breit.",
-              },
-            ],
+                text: "Verwenden Sie die Größe der bedruckten Bildfläche. Hat Ihr Layout einen Rand, kann diese Fläche kleiner als das Papier sein."
+              }
+            ]
           },
           {
-            heading: "Formel und Rechenbeispiele",
+            heading: "Formel für Zoll in Pixel",
             blocks: [
-              { type: "math", lines: ["Pixel = Zoll × PPI"], large: true },
-              { type: "p", text: "Für ein vollständiges Bild:" },
               {
                 type: "math",
-                lines: ["Breite in Pixeln = Breite in Zoll × PPI", "Höhe in Pixeln = Höhe in Zoll × PPI"],
+                lines: [
+                  "Pixelbreite = Breite in Zoll × PPI",
+                  "Pixelhöhe = Höhe in Zoll × PPI"
+                ],
+                large: true
               },
               {
                 type: "p",
-                text: "„Zoll“ beschreibt das geplante physische Maß. „PPI“ bedeutet Pixel pro Zoll. Das Ergebnis ist die Pixelanzahl entlang jeder Kante, bei gleicher Pixeldichte horizontal und vertikal.",
+                text: "Breite und Höhe beschreiben das physische Druckformat. PPI bedeutet Pixel pro Zoll; die Ergebnisse werden in Pixeln gemessen, abgekürzt px. Berechnen Sie jede Seite einzeln, statt Breite und Höhe miteinander zu multiplizieren. Mit derselben Beziehung berechnen Sie auch die Druckgröße, indem Sie Pixel durch PPI teilen."
               },
               {
                 type: "sub",
-                heading: "Ein Foto mit 6 × 4 Zoll bei 300 PPI",
+                heading: "Beispiel: Foto mit 4 × 6 Zoll bei 300 PPI",
                 blocks: [
-                  { type: "math", lines: ["Breite: 6 × 300 = 1.800 Pixel", "Höhe: 4 × 300 = 1.200 Pixel"] },
-                  { type: "p", text: "Die benötigten Bildmaße sind 1.800 × 1.200 Pixel." },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Ein Bild mit 8 × 10 Zoll bei 150 PPI",
-                blocks: [
-                  { type: "math", lines: ["Breite: 8 × 150 = 1.200 Pixel", "Höhe: 10 × 150 = 1.500 Pixel"] },
+                  {
+                    type: "math",
+                    lines: [
+                      "Breite: 4 × 300 = 1.200 px",
+                      "Höhe: 6 × 300 = 1.800 px"
+                    ]
+                  },
                   {
                     type: "p",
-                    text: "Das Ergebnis ist 1.200 × 1.500 Pixel. Bei 300 PPI braucht dieselbe Druckgröße 2.400 × 3.000 Pixel – doppelt so viele Pixel an jeder Kante.",
-                  },
-                ],
+                    text: "Die benötigten Maße sind 1.200 × 1.800 px. Für einen Querformat-Abzug mit 6 × 4 Zoll vertauschen Sie die Werte."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Ein Maß mit Bruchteilen eines Zolls",
+                heading: "Beispiel: Foto mit 8 × 10 Zoll bei 240 PPI",
                 blocks: [
-                  { type: "p", text: "Für eine Kante mit 2,125 Zoll bei 300 PPI:" },
-                  { type: "math", lines: ["2,125 × 300 = 637,5 Pixel"] },
                   {
                     type: "p",
-                    text: "Ein Bild besteht aus ganzen Pixeln, daher ergibt das Runden auf den nächsten ganzen Pixel 638 Pixel. Bei 300 PPI entspricht das etwa 2,1267 Zoll.",
+                    text: "Wenn Ihr Druckdienstleister 240 PPI akzeptiert:"
                   },
-                ],
+                  {
+                    type: "math",
+                    lines: [
+                      "Breite: 8 × 240 = 1.920 px",
+                      "Höhe: 10 × 240 = 2.400 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Das Ergebnis ist 1.920 × 2.400 px. Bei 300 PPI braucht dasselbe Druckformat 2.400 × 3.000 px."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Beispiel: Poster mit 24 × 36 Zoll bei 150 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Wenn 150 PPI für den Drucker und den Betrachtungsabstand passen:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Breite: 24 × 150 = 3.600 px",
+                      "Höhe: 36 × 150 = 5.400 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Das Ergebnis ist 3.600 × 5.400 px. Niedrigere Auflösungen können bei großen Drucken funktionieren, die aus größerer Entfernung betrachtet werden, doch die Vorgabe des Druckdienstleisters sollte Ihre Wahl bestimmen."
+                  }
+                ]
               },
               {
                 type: "note",
-                text: "Runden Sie erst nach dem Multiplizieren. Schreibt eine Druckvorgabe eine Mindestpixelzahl vor, runden Sie bei Bedarf auf. Halten Sie sich an exakte Pixelmaße, die Ihre Druckerei vorgibt.",
-              },
-            ],
+                text: "Runden: Rechnen Sie mit den vollständigen Zollmaßen und runden Sie nur die endgültigen Pixelmaße. Zum Beispiel ergeben 2,333 Zoll × 300 PPI = 699,9 Pixel, also etwa 700 px. Müssen Sie eine Mindest-PPI erreichen, runden Sie Bruchergebnisse auf. Das Runden auf ganze Pixel kann die exakte physische Größe oder die Proportionen leicht verändern."
+              }
+            ]
           },
           {
-            heading: "Gängige Druckformate in Pixeln",
+            heading: "Fotoformate in Pixel",
             blocks: [
               {
                 type: "p",
-                text: "Alle Werte sind für die angegebenen Maße und PPI exakt. Die Maße sind Breite × Höhe, ohne Rand oder Beschnitt.",
+                text: "Das sind exakte Berechnungen für die angegebenen Maße, ohne Beschnittzugabe und Ränder. Die Spalte mit 150 PPI dient dem Vergleich und ist keine Empfehlung für jeden Druck."
               },
               {
                 type: "table",
-                caption: "Gängige Druckformate in Pixeln bei 150, 300 und 600 PPI",
-                table: printTable("de", {
-                  corner: "Druckformat (Zoll)",
-                  cols: ["Bei 150 PPI (Pixel)", "Bei 300 PPI (Pixel)", "Bei 600 PPI (Pixel)"],
-                  row: "{w} × {h}",
-                }),
-              },
-              { type: "p", text: "Für das Querformat tauschen Sie Breite und Höhe." },
-            ],
+                caption: "Fotoformate in Pixel bei 150 und 300 PPI",
+                table: printTable("de", { corner: "Druckformat (Zoll)", cols: ["Bei 150 PPI (px)", "Bei 300 PPI (px)"], row: "{w} × {h}" })
+              }
+            ]
           },
           {
-            heading: "Bilder für den Druck vorbereiten",
+            heading: "Die richtige PPI für Ihren Druck wählen",
+            blocks: [
+              {
+                type: "p",
+                text: "300 PPI sind ein guter Ausgangspunkt für detailreiche Fotoabzüge, die aus der Nähe betrachtet werden. Verwenden Sie einen anderen Wert, wenn Ihr Druckdienstleister ihn verlangt. Ein niedrigeres Ziel wie 240 PPI kann für einen bestimmten Arbeitsablauf geeignet sein; es ist keine allgemeingültige Definition von „Standard-Fotoqualität“."
+              },
+              {
+                type: "p",
+                text: "Große Poster und Banner vertragen oft weniger PPI, weil man sie aus größerer Entfernung betrachtet. Die Größe allein legt die richtige Auflösung nicht fest: Ein Poster mit kleiner Schrift, das aus der Nähe gelesen wird, hat andere Anforderungen als eine Anzeige, die man aus der Ferne sieht."
+              }
+            ]
+          },
+          {
+            heading: "Prüfen Sie diese Punkte vor dem Drucken",
             blocks: [
               {
                 type: "sub",
-                heading: "Bild-PPI verwenden, nicht die DPI des Druckers",
+                heading: "PPI und DPI beschreiben verschiedene Dinge",
                 blocks: [
                   {
                     type: "p",
-                    text: "PPI beschreibt, wie viele Bildpixel auf jeden gedruckten Zoll kommen. DPI beschreibt die Ausgabepunkte pro Zoll des Druckers. Ein Drucker kann mehrere Punkte für einen Bildpixel verwenden, daher ist seine Hardware-DPI nicht der Wert, den Sie bei der Berechnung der Bildmaße automatisch eintragen sollten.",
-                  },
-                  {
-                    type: "p",
-                    text: "Verwenden Sie die für Ihren Auftrag geforderte Bildauflösung. Werte wie 72, 96, 150, 300 oder 600 PPI führen zu unterschiedlichen Ergebnissen; keiner ist ein allgemeingültiger Umrechnungsfaktor.",
-                  },
-                ],
+                    text: "PPI beschreibt die Dichte der Bildpixel bei einer bestimmten Druckgröße. DPI beschreibt die Ausgabepunkte eines Druckers. Die beworbene DPI eines Druckers ist nicht der Wert, den Sie automatisch in eine Bildgrößenberechnung eintragen. Verwenden Sie die geforderte Bild-PPI."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Die Proportionen des Fotos erhalten",
+                heading: "Passen Sie die Proportionen des Fotos an",
                 blocks: [
                   {
                     type: "p",
-                    text: "Behalten Sie beim Skalieren eines Fotos das ursprüngliche Verhältnis von Breite zu Höhe bei. Werden Breite und Höhe unabhängig geändert, können Gesichter und andere Motive verzerrt werden.",
+                    text: "Ein Abzug mit 4 × 6 hat ein Seitenverhältnis von 2:3, ein Abzug mit 8 × 10 eines von 4:5. Dasselbe Foto kann nicht beide Formate unverändert füllen."
                   },
                   {
                     type: "p",
-                    text: "Weichen die Proportionen des Fotos von der Druckgröße ab, beschneiden Sie es passend oder behalten Sie das ganze Foto mit Rand. Ein Foto mit 6 × 4 hat zum Beispiel ein Verhältnis von 3:2, ein Querformatdruck mit 10 × 8 eines von 5:4. Um diesen Druck bei gleichen Bildproportionen zu füllen, muss beschnitten werden.",
-                  },
-                ],
+                    text: "Um die Proportionen zu erhalten, schneiden Sie das Bild passend zu oder lassen Ränder. Durch Strecken verändern sich die Formen von Personen und Objekten. Prüfen Sie nach dem Zuschnitt die verbleibenden Pixelmaße."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Das Originalbild vor dem Vergrößern prüfen",
+                heading: "Beschnittzugabe nur bei Bedarf hinzufügen",
                 blocks: [
                   {
                     type: "p",
-                    text: "Die berechneten Maße beschreiben ein Ziel. Sie sagen nichts darüber, ob ein vorhandenes Foto genug Details enthält.",
+                    text: "Die Beschnittzugabe führt das Motiv über die endgültige Schnittkante hinaus, damit kleine Schnittabweichungen keine weißen Streifen hinterlassen. Halten Sie sich an den Wert, den Ihre Druckerei verlangt."
                   },
                   {
                     type: "p",
-                    text: "Werden PPI-Metadaten ohne Neuberechnung geändert, bleiben die tatsächlichen Pixelmaße gleich. Resampling fügt Pixel hinzu oder entfernt sie, doch mehr Pixel stellen fehlende Details nicht automatisch wieder her.",
+                    text: "Verlangt eine Druckerei zum Beispiel 0,125 Zoll Beschnitt auf jeder Seite eines Designs mit 4 × 6 Zoll:"
                   },
-                  { type: "p", text: "Die Druckschärfe hängt auch von Fokus, Komprimierung und der Qualität des Ausgangsbildes ab." },
-                ],
+                  {
+                    type: "math",
+                    lines: [
+                      "Gesamtbreite: 4 + 0,125 + 0,125 = 4,25 Zoll",
+                      "Gesamthöhe: 6 + 0,125 + 0,125 = 6,25 Zoll",
+                      "Bei 300 PPI: 1.275 × 1.875 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Das fertig beschnittene Format bleibt 4 × 6 Zoll."
+                  }
+                ]
               },
-            ],
-          },
+              {
+                type: "sub",
+                heading: "Prüfen Sie die Pixel, die Sie tatsächlich haben",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Wenn Sie die Pixelmaße durch Neuberechnung (Resampling) erhöhen, kehren fehlende Fotodetails nicht automatisch zurück. Ändern Sie nur die PPI-Einstellung ohne Neuberechnung, bleibt die Pixelanzahl gleich."
+                  },
+                  {
+                    type: "p",
+                    text: "Prüfen Sie die effektive Auflösung bei der endgültigen Druckgröße:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Effektive PPI = Pixelmaß ÷ gedrucktes Maß in Zoll"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Ein Bild mit 2.400 × 3.000 px, gedruckt in 8 × 10 Zoll, hat auf beiden Seiten 300 PPI. Prüfen Sie nach dem Zuschnitt beide Maße und stellen Sie sicher, dass das Drucklayout die vorgesehene Größe verwendet."
+                  }
+                ]
+              }
+            ]
+          }
         ],
         faq: [
           {
-            question: "Wie groß kann ich ein vorhandenes Foto drucken?",
-            answer:
-              "Teilen Sie jede Pixelabmessung durch den vorgesehenen PPI-Wert:\nDruckmaß in Zoll = Pixel ÷ PPI\nEin Bild mit 3.000 × 2.400 Pixeln entspricht 10 × 8 Zoll bei 300 PPI oder 20 × 16 Zoll bei 150 PPI, vor Beschnitt oder Skalierung beim Druck. Ein niedrigerer PPI-Wert verteilt dieselben Pixel auf eine größere Fläche.",
+            question: "Kann ich ein Bild drucken, das mit 72 PPI gekennzeichnet ist?",
+            answer: "Ja. Die Angabe allein sagt nicht, ob das Bild genug Pixel hat. Ein Bild mit 1.200 × 1.800 px liefert zum Beispiel 300 PPI, wenn es in 4 × 6 Zoll gedruckt wird – unabhängig von einer früheren Einstellung von 72 PPI. Die tatsächlichen Pixelmaße und die endgültige Druckgröße bestimmen die effektive PPI."
           },
           {
-            question: "Wird mein Bild so groß gedruckt, wie es auf dem Bildschirm erscheint?",
-            answer:
-              "Nicht unbedingt. Die Größe auf dem Bildschirm hängt vom Display und der Ansichtsskalierung ab. Die Druckgröße hängt von den Pixelmaßen, der gewählten Druckauflösung und einer eventuellen Skalierung beim Drucken ab. Prüfen Sie die geplanten physischen Maße in den Druckeinstellungen.",
+            question: "Garantiert das Erreichen der Pixel-Vorgabe ein scharfes Foto?",
+            answer: "Nein. Die Berechnung legt die Pixeldichte bei der gewählten Größe fest. Ein Foto, das bereits unscharf, stark komprimiert oder schlecht fokussiert ist, kann trotzdem schlecht aussehen, auch wenn seine Pixelmaße die Vorgabe erfüllen. Prüfen Sie das Ausgangsbild ebenso wie seine Maße."
           },
           {
-            question: "Verraten Pixelmaße die Dateigröße?",
-            answer:
-              "Nein. Pixelmaße beschreiben Breite und Höhe eines Bildes, die Dateigröße dagegen den Speicherplatz in Bytes, KB oder MB. Die Dateigröße hängt außerdem von Format, Komprimierung, Bildinhalt und Farbtiefe ab.\nJPEG-, PNG-, TIFF- und WebP-Bilder haben alle Pixelmaße. Diese Maße allein legen keine feste physische Druckgröße fest.",
+            question: "Ändert eine andere DPI die Anzahl der Pixel in einem Bild?",
+            answer: "Nein. Die DPI legt nur fest, wie viele Pixel pro Zoll gedruckt werden, und ändert damit die Druckgröße. Die Pixelmaße des Bildes bleiben gleich, solange Sie es nicht neu berechnen."
           },
-        ],
+          {
+            question: "Welche DPI sollte ich zum Drucken verwenden?",
+            answer: "300 DPI sind der Standard für scharfe, hochwertige Drucke. 150 DPI reichen oft für große Poster und Banner, die aus der Entfernung betrachtet werden."
+          }
+        ]
       } as HubText,
       // Content: Content/Size Page Content.docx
       sizes: {
@@ -1128,6 +1250,16 @@ export const de: Messages = {
             answer:
               "Tauschen Sie Breite und Höhe. Bei 300 PPI hat US Letter im Querformat 3300 x 2550 Pixel, Tabloid im Querformat 5100 x 3300 Pixel.",
           },
+          {
+            question: "Welche DPI sollte ich für Bildschirme und das Web verwenden?",
+            answer:
+              "Verwenden Sie 96 DPI für Web- und CSS-Arbeiten, da CSS 96 px pro Zoll festlegt. Manche Design- und ältere Programme verwenden 72 DPI als Standard.",
+          },
+          {
+            question: "Wie groß ist eine US-Letter-Seite bei 300 PPI in Pixeln?",
+            answer:
+              "US Letter misst 8,5 × 11 Zoll, das sind 2.550 × 3.300 px bei 300 PPI.",
+          },
         ],
       } as HubText,
       // Content: Content/Chart Page Content.docx
@@ -1167,29 +1299,9 @@ export const de: Messages = {
               "Teilen Sie die Pixelzahl durch die DPI. Beispiel: {#1200} px bei 300 DPI ergeben {#1200} ÷ 300 = 4 Zoll.",
           },
           {
-            question: "Welche DPI sollte ich für Bildschirme und das Web verwenden?",
-            answer:
-              "Verwenden Sie 96 DPI für Web- und CSS-Arbeiten, da CSS 96 px pro Zoll festlegt. Manche Design- und ältere Programme verwenden 72 DPI als Standard.",
-          },
-          {
-            question: "Welche DPI sollte ich für den Druck verwenden?",
-            answer:
-              "300 DPI ist der Standard für scharfe, hochwertige Drucke. Für große Poster und Banner, die aus der Entfernung betrachtet werden, reichen oft 150 DPI.",
-          },
-          {
-            question: "Wie groß ist eine US-Letter-Seite bei 300 DPI in Pixeln?",
-            answer:
-              "US Letter misst {#8.5} × 11 Zoll, das sind {#2550} × {#3300} px bei 300 DPI.",
-          },
-          {
             question: "Warum haben manche Ergebnisse Nachkommastellen?",
             answer:
               "Manche Umrechnungen ergeben keine ganzen Zahlen, etwa 1/8 Zoll bei 150 DPI mit {#18.75} px. Pixel sind ganze Einheiten, daher wird das Ergebnis meist auf den nächsten Pixel gerundet (19 px).",
-          },
-          {
-            question: "Ändert eine andere DPI die Pixelzahl eines Bildes?",
-            answer:
-              "Nein. Die DPI legt nur fest, wie viele Pixel pro Zoll gedruckt werden, und ändert damit die Druckgröße. Die Pixelmaße des Bildes bleiben gleich, solange Sie es nicht neu berechnen (Resampling).",
           },
         ],
       }),

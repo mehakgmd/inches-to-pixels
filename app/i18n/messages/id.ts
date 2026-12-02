@@ -124,11 +124,11 @@ export const id: Messages = {
       surfaceArea: "Luas permukaan",
       lengthInInches: "Panjang dalam inci",
       lengthInPixels: "Panjang dalam piksel",
-      pixelsAt: "Piksel pada {dpi} DPI",
+      pixelsAt: "Ukuran dalam piksel",
       copyPixels: "Salin piksel",
       formulaTitle: "Rumusnya",
-      formula: "Piksel = Inci × DPI",
-      reverse: "Kebalikannya: Inci = Piksel ÷ DPI",
+      formula: "Piksel = Inci × DPI/PPI",
+      reverse: "Kebalikannya: Inci = Piksel ÷ DPI/PPI",
       copyCss: "Salin CSS",
     },
     visual: {
@@ -351,9 +351,9 @@ export const id: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Konverter Inci ke Piksel | Konversi Ukuran dengan PPI",
+      siteTitle: "Konverter Inci ke Piksel (in ke px) – Hitung di DPI Apa Pun",
       siteDescription:
-        "Konversi inci ke piksel dengan PPI pilihan Anda. Pelajari rumusnya, hitung lebar dan tinggi, dan lihat contoh dimensi untuk cetak dan CSS.",
+        "Konverter dan kalkulator inci ke piksel gratis dan instan untuk DPI apa pun. Konversi (in ke px) pada 72, 96, 150, 300, atau DPI kustom untuk mendapatkan ukuran piksel yang tepat.",
     },
     page: {
       skipToConverter: "Lompat ke konverter",
@@ -657,105 +657,152 @@ export const id: Messages = {
       } as InfoText,
     },
     hubs: {
+      // Content: Content/Software Page Content.docx
       software: {
         nav: "Perangkat lunak",
-        h1: "Inci ke Piksel di Perangkat Lunak",
-        seoTitle: "Inci ke Piksel di Perangkat Lunak: Panduan Konversi PPI",
-        description:
-          "Konversi inci ke piksel dengan PPI proyek Anda. Lihat contoh perhitungan dan pelajari bagaimana dimensi gambar, resampling, dan pengaturan ekspor memengaruhi hasil.",
-        answer:
-          "Konversi inci ke piksel dengan mengalikan ukuran dalam inci dengan piksel per inci (PPI) yang dibutuhkan. Satu inci sama dengan 300 px pada 300 PPI, atau 96 px pada 96 PPI. Saat mengonversi di perangkat lunak, gunakan resolusi yang dibutuhkan keluaran Anda—bukan nilai bawaan yang dianggap universal.",
+        h1: "Inci ke Piksel di Software",
+        seoTitle: "Inci ke Piksel di Software: Panduan Konversi & Ukuran",
+        description: "Konversikan inci ke piksel dengan DPI/PPI pilihan Anda. Lihat rumus, contoh perhitungan, dan panduan ukuran untuk aplikasi desain, dokumen, slide, dan spreadsheet.",
+        answer: "Konversikan inci ke piksel untuk desain, dokumen, atau presentasi Anda dengan mengalikan ukuran dengan resolusi yang dibutuhkan: piksel = inci × PPI. Misalnya, 1 inci sama dengan 300 piksel pada 300 PPI, atau 96 piksel pada 96 PPI. Nilai yang tepat bergantung pada hasil akhir yang Anda tuju.",
         sections: [
           {
-            heading: "Cara mengonversi dimensi Anda",
+            heading: "Cara mengonversi inci ke piksel di software",
             blocks: [
               {
                 type: "steps",
                 items: [
-                  "Tentukan lebar atau tinggi yang Anda butuhkan dalam inci.",
-                  "Pilih PPI yang dibutuhkan untuk keluaran itu. Untuk cetak, periksa spesifikasi resolusi gambar dari percetakan.",
-                  "Hitung jumlah piksel dengan ukuran inci dan PPI.",
-                  "Ulangi untuk dimensi lainnya dengan PPI yang sama.",
-                ],
+                  "Tentukan ukuran dalam inci. Untuk gambar persegi panjang, pisahkan lebar dan tinggi.",
+                  "Pilih piksel per inci yang dibutuhkan untuk hasil akhir. Gunakan spesifikasi penyedia jasa cetak Anda atau konvensi desain layar yang relevan.",
+                  "Kalikan setiap ukuran dengan resolusi tersebut.",
+                  "Gunakan dimensi piksel yang dihasilkan saat menyiapkan gambar, lalu periksa dimensi file yang diekspor."
+                ]
               },
               {
                 type: "note",
-                text: "Untuk gambar yang sudah ada, pertahankan proporsinya. Jika lebar dan tinggi yang dibutuhkan memiliki rasio aspek berbeda, pangkas gambar atau tambahkan ruang di sekitarnya alih-alih meregangkannya.",
-              },
-            ],
+                text: "Jika tujuan Anda sudah menentukan ukuran dalam piksel, gunakan ukuran itu secara langsung."
+              }
+            ]
           },
           {
-            heading: "Rumus dan contoh",
+            heading: "Rumus dan contoh perhitungan",
             blocks: [
-              { type: "math", lines: ["Piksel = Inci × PPI"], large: true },
+              {
+                type: "math",
+                lines: [
+                  "Piksel = inci × PPI"
+                ],
+                large: true
+              },
               {
                 type: "list",
                 items: [
-                  "Piksel (px): jumlah piksel gambar di sepanjang satu dimensi.",
-                  "Inci (in): panjang fisik yang dimaksud untuk dimensi itu.",
-                  "PPI: jumlah piksel gambar per inci pada ukuran tersebut.",
-                ],
-              },
-              { type: "p", text: "Perhitungan dilakukan terpisah untuk lebar dan tinggi." },
-              {
-                type: "sub",
-                heading: "Gambar 4 × 6 inci pada 300 PPI",
-                blocks: [
-                  { type: "math", lines: ["Lebar: 4 × 300 = 1.200 px", "Tinggi: 6 × 300 = 1.800 px"] },
-                  {
-                    type: "p",
-                    text: "Dimensi gambar target adalah 1.200 × 1.800 px, tanpa bleed atau bingkai tambahan.",
-                  },
-                ],
+                  "Piksel: jumlah piksel gambar sepanjang satu dimensi.",
+                  "Inci: panjang fisik yang dimaksud untuk dimensi tersebut.",
+                  "PPI: piksel per inci."
+                ]
               },
               {
-                type: "sub",
-                heading: "Gambar 8 × 10 inci pada 150 PPI",
-                blocks: [
-                  { type: "math", lines: ["Lebar: 8 × 150 = 1.200 px", "Tinggi: 10 × 150 = 1.500 px"] },
-                  {
-                    type: "p",
-                    text: "Hasilnya 1.200 × 1.500 px. Contoh ini memakai 150 PPI sebagai persyaratan yang ditentukan, bukan rekomendasi untuk setiap pekerjaan cetak.",
-                  },
-                ],
+                type: "p",
+                text: "Untuk konversi kebalikannya:"
               },
               {
-                type: "sub",
-                heading: "Ukuran desimal",
-                blocks: [
-                  { type: "p", text: "Untuk lebar 2,125 inci pada 300 PPI:" },
-                  { type: "math", lines: ["2,125 × 300 = 637,5 px"] },
-                  {
-                    type: "p",
-                    text: "Hasil matematisnya tepat, tetapi gambar raster membutuhkan lebar bilangan bulat. Dibulatkan ke piksel terdekat, gunakan 638 px. Pada 300 PPI, itu setara dengan sekitar 2,127 inci.",
-                  },
+                type: "math",
+                lines: [
+                  "Inci = piksel ÷ PPI"
                 ],
+                large: true
               },
               {
                 type: "note",
-                text: "Bulatkan di akhir perhitungan. Jika spesifikasi produksi menetapkan jumlah piksel minimum, bulatkan ke atas bila perlu untuk memenuhinya.",
+                text: "Rumus ini juga bisa ditulis piksel = inci × DPI. Untuk ukuran gambar, ini berarti “DPI” dipakai dengan arti piksel gambar per inci. Spesifikasi fisik titik per inci pada printer adalah ukuran yang berbeda."
               },
-            ],
+              {
+                type: "sub",
+                heading: "Contoh: Gambar 4 × 6 inci pada 300 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Untuk gambar selebar 4 inci dan setinggi 6 inci:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Lebar: 4 × 300 = 1.200 piksel",
+                      "Tinggi: 6 × 300 = 1.800 piksel"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Ukuran gambar yang dibutuhkan adalah 1.200 × 1.800 piksel, ditulis sebagai lebar × tinggi. Di sini, 300 PPI adalah persyaratan proyek yang eksplisit, bukan nilai bawaan universal."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Contoh: Lebar 2 inci di CSS",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "CSS mendefinisikan 1 inci sebagai 96 piksel CSS, sehingga:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "2 × 96 = 192 piksel CSS"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Ini adalah hubungan satuan CSS yang tepat. Hal ini tidak menjamin elemen berukuran 2 inci fisik di layar, dan piksel CSS belum tentu sama satu banding satu dengan piksel perangkat."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Contoh: Ukuran pecahan",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Untuk lebar 2⅜ inci pada 150 PPI, pertahankan nilai desimal lengkapnya:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "2,375 × 150 = 356,25 piksel"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Hasil matematisnya tepat, tetapi gambar raster membutuhkan lebar dalam piksel bulat. Jika dibulatkan ke piksel terdekat, lebarnya 356 piksel. Jika spesifikasi mensyaratkan lebar yang sama atau melebihi hasil hitungan, bulatkan ke atas menjadi 357 piksel."
+                  }
+                ]
+              },
+              {
+                type: "note",
+                text: "Bulatkan hanya hasil akhirnya."
+              }
+            ]
           },
           {
-            heading: "Tabel konversi cepat",
+            heading: "Tabel referensi inci ke piksel",
             blocks: [
               {
                 type: "p",
-                text: "Nilai ini tepat untuk PPI yang disebutkan. Kolomnya adalah contoh perhitungan, bukan pengaturan bawaan perangkat lunak.",
+                text: "Setiap sel menunjukkan piksel untuk satu dimensi pada PPI yang tertera. Terapkan perhitungan secara terpisah untuk lebar dan tinggi."
               },
               {
                 type: "table",
-                caption: "Inci ke piksel pada 96, 150, dan 300 PPI",
-                table: softwareTable("id", {
-                  corner: "Panjang (inci)",
-                  cols: ["Pada 96 PPI (px)", "Pada 150 PPI (px)", "Pada 300 PPI (px)"],
-                }),
+                caption: "Inci ke piksel pada 72, 96, 150, 300, dan 600 PPI",
+                table: softwareTable("id", { corner: "Inci", col: "{ppi} PPI" })
               },
-            ],
+              {
+                type: "p",
+                text: "Ini adalah nilai aritmetika yang tepat, bukan pengaturan yang disarankan untuk setiap proyek. Untuk CSS, kolom 96 menggambarkan piksel CSS, bukan selalu kepadatan piksel gambar."
+              }
+            ]
           },
           {
-            heading: "Terapkan hasilnya di perangkat lunak Anda",
+            heading: "Menerapkan hasilnya di software Anda",
             blocks: [
               {
                 type: "sub",
@@ -763,264 +810,339 @@ export const id: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "Bandingkan dimensi piksel target dengan dimensi gambar saat ini sebelum melakukan perubahan.",
-                  },
-                  {
-                    type: "p",
-                    text: "Saat resampling dinonaktifkan, mengubah PPI tidak mengubah jumlah piksel tetapi mengubah ukuran cetak yang dimaksud. Saat resampling aktif, mengubah ukuran atau resolusi dapat menambah atau mengurangi piksel. Pertahankan lebar dan tinggi tetap proporsional saat mengubah ukuran. Adobe menjelaskan hubungan ini dalam panduan mengubah ukuran dan resampling.",
-                  },
-                  {
-                    type: "p",
-                    text: "Menaikkan PPI saja tidak menciptakan detail tambahan. Memperbesar dengan resampling menambahkan piksel hasil perhitungan; detail yang tidak ada di gambar asli tidak kembali.",
-                  },
-                ],
+                    text: "Di Photoshop, ukuran fisik, resolusi, dan dimensi piksel saling terkait. Mengubah resolusi tanpa resampling mengubah ukuran cetak yang dimaksud sambil mempertahankan jumlah piksel. Resampling mengubah jumlah piksel. Periksa operasi mana yang dibutuhkan proyek Anda sebelum menerapkan konversi. [Penjelasan Adobe tentang ukuran gambar dan resampling](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html) (dalam bahasa Inggris)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Illustrator: periksa resolusi ekspor raster",
+                heading: "Illustrator dan InDesign: pisahkan ukuran halaman dari output gambar",
                 blocks: [
                   {
                     type: "p",
-                    text: "Karya vektor tidak memiliki jumlah piksel yang tetap. Saat Anda mengekspornya ke format raster seperti PNG atau JPEG, ukuran fisik karya dan resolusi ekspor menentukan dimensi keluaran.",
+                    text: "Untuk pekerjaan di Illustrator atau Adobe InDesign, tentukan dulu apakah persyaratannya menyangkut halaman fisik atau gambar raster. Gunakan konversi untuk menghitung piksel yang dibutuhkan gambar pada ukuran cetak yang dimaksud."
                   },
                   {
                     type: "p",
-                    text: "Misalnya, area ekspor selebar 4 inci pada 300 PPI membutuhkan lebar 1.200 px. Periksa dimensi file hasil ekspor, terutama jika ekspor menyertakan batas atau padding tambahan. Pengaturan yang tersedia di Illustrator bergantung pada format ekspor.",
-                  },
-                ],
+                    text: "Saat mengekspor karya dari Illustrator, periksa opsi resolusi format yang dipilih; ukuran dokumen dalam inci saja tidak menentukan dimensi raster akhir. [Panduan ekspor Illustrator dari Adobe](https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/export-artwork-from-illustrator.html) (dalam bahasa Inggris)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Figma: perhitungkan skala ekspor",
+                heading: "Figma, Canva, dan Paint: periksa gambar akhir",
                 blocks: [
                   {
                     type: "p",
-                    text: "Untuk aset raster, hitung dulu piksel keluaran yang dibutuhkan, lalu perhitungkan skala ekspor. Frame selebar 600 piksel yang diekspor pada 2× menghasilkan gambar selebar 1.200 piksel. Jangan menerapkan pengali lagi jika frame Anda sudah memakai dimensi keluaran target. Lihat format dan pengaturan ekspor Figma.",
+                    text: "Untuk gambar yang disiapkan di Figma, Canva, atau Microsoft Paint, jadikan dimensi hasil hitungan sebagai target file raster akhir. Pastikan lebar dan tingginya setelah menyimpan atau mengekspor."
                   },
                   {
                     type: "p",
-                    text: "Untuk gambar selebar 4 inci yang akan dicetak pada 300 PPI, targetnya adalah lebar 1.200 px, apa pun kombinasi frame dan skala yang dipakai untuk membuatnya.",
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            heading: "Hindari kesalahan konversi yang umum",
-            blocks: [
-              {
-                type: "sub",
-                heading: "PPI dan DPI menjelaskan hal yang berbeda",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "PPI mengukur piksel gambar per inci; DPI umumnya mengukur titik printer per inci. Jika spesifikasi cetak memakai “DPI” untuk gambar, pastikan apakah yang dimaksud adalah PPI gambar yang dibutuhkan. Jangan otomatis memakai resolusi titik perangkat keras printer sebagai masukan konverter.",
-                  },
-                ],
+                    text: "Di Figma, periksa skala dan dimensi ekspor selain dimensi desain. Keduanya bagian dari alur ekspor yang dijelaskan dalam [dokumentasi ekspor Figma](https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma) (dalam bahasa Inggris)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Piksel CSS adalah satuan logis",
+                heading: "PowerPoint, Word, dan Google Slides: gunakan ukuran penempatan yang dimaksud",
                 blocks: [
                   {
                     type: "p",
-                    text: "CSS mendefinisikan 1 inci sebagai 96 piksel CSS. Itu tidak berarti setiap gambar harus memakai 96 PPI, atau bahwa elemen berukuran satu inci CSS akan berukuran satu inci fisik di setiap layar. Layar berkerapatan tinggi dapat memakai beberapa piksel perangkat untuk satu piksel CSS. Lihat penjelasan W3C tentang satuan CSS.",
+                    text: "Saat menyiapkan gambar untuk PowerPoint, Word, atau Google Slides, hitung dari ukuran tampilan gambar tersebut. Gambar yang akan menempati 4 inci pada halaman cetak membutuhkan lebar 1.200 piksel pada 300 PPI yang ditentukan."
                   },
-                ],
+                  {
+                    type: "p",
+                    text: "Pisahkan dimensi slide atau halaman dari persyaratan ekspor gambar. Google Slides mendukung ukuran halaman khusus dalam inci, sentimeter, poin, atau piksel, tetapi pengaturan itu tidak boleh dianggap sebagai aturan resolusi ekspor yang universal. [Panduan ukuran halaman Google Slides](https://support.google.com/docs/answer/3447672?co=GENIE.Platform%3DDesktop&hl=en-uk) (dalam bahasa Inggris)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Periksa hasil akhir, bukan hanya ukuran dokumen",
+                heading: "Excel dan Google Sheets: hitung dengan rumus",
                 blocks: [
                   {
                     type: "p",
-                    text: "Saat menyiapkan gambar untuk Canva, Procreate, Paint, InDesign, Word, PowerPoint, atau Google Slides, bedakan dimensi piksel gambar dari ukuran saat ditempatkan. Periksa dimensi gambar akhir dan ukuran cetak yang dimaksud, alih-alih menganggap nama aplikasi menentukan konversinya.",
+                    text: "Jika sel A2 berisi inci dan B2 berisi PPI, gunakan rumus ini di Excel atau Google Sheets:"
                   },
-                ],
-              },
-            ],
-          },
+                  {
+                    type: "math",
+                    lines: [
+                      "=A2*B2"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Untuk membulatkan hasil ke piksel bulat terdekat:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "=ROUND(A2*B2;0)"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Rumus ini menghitung dimensi gambar; tidak mengatur ukuran fisik sel. Untuk pekerjaan tata letak di Excel, periksa satuan ukuran dan tampilan secara terpisah. [Panduan Microsoft tentang lebar kolom dan tinggi baris](https://support.microsoft.com/en-gb/excel/change-the-column-width-and-row-height?appver=zxl900&helpid=20926&ns=excel&syslcid=2057&uilcid=2057&version=90) (dalam bahasa Inggris)."
+                  }
+                ]
+              }
+            ]
+          }
         ],
         faq: [
           {
-            question: "PPI berapa yang sebaiknya saya gunakan?",
-            answer:
-              "Gunakan resolusi yang dibutuhkan alur kerja keluaran Anda. Untuk cetak, tanyakan kepada percetakan. Untuk aset layar yang ditentukan dalam piksel, gunakan dimensi piksel itu secara langsung; konversi inci mungkin tidak diperlukan.",
+            question: "Bagaimana cara mengubah inci ke piksel di Photoshop?",
+            answer: "Di Photoshop, buka Image > Image Size lalu ubah satuan lebar dan tinggi menjadi Pixels. Photoshop menghitung dimensi piksel dari ukuran dan resolusi gambar:\n\nPiksel = inci × PPI\n\nMisalnya, gambar selebar 5 inci pada 300 PPI memiliki lebar 1.500 piksel. Mengubah satuan ukur saja tidak mengubah ukuran gambar. Pengaturan Resample menentukan apakah perubahan ukuran dapat menambah atau mengurangi piksel."
           },
           {
-            question: "Mengapa gambar yang sama tampak berbeda ukurannya di aplikasi yang berbeda?",
-            answer:
-              "Aplikasi dapat menyesuaikan gambar dengan halaman, menampilkannya pada tingkat zoom tertentu, atau memakai metadata resolusi untuk menentukan ukuran saat ditempatkan. Ukuran yang terlihat saja tidak memberi tahu apakah dimensi pikselnya berubah.",
+            question: "Mengapa dimensi piksel hasil ekspor berbeda dari ukuran artboard Illustrator saya?",
+            answer: "Ukuran artboard dalam inci tidak menentukan dimensi piksel hasil ekspor tanpa resolusi ekspor. Untuk ekspor raster:\n\nPiksel ekspor = inci artboard × PPI ekspor\n\nMisalnya, artboard selebar 4 inci yang diekspor pada 300 PPI menghasilkan lebar 1.200 piksel, dengan asumsi ekspor memakai batas artboard. Periksa resolusi dan area ekspor jika hasilnya berbeda dari perhitungan Anda."
           },
           {
-            question: "Bisakah saya menghitung inci ke piksel di Excel atau Google Sheets?",
-            answer:
-              "Bisa. Jika sel A2 berisi inci dan B2 berisi PPI, gunakan:\n=A2*B2\nUntuk membulatkan ukuran positif ke piksel bulat terdekat, gunakan:\n=ROUND(A2*B2;0)\n(Pemisah argumen bisa berupa koma atau titik koma, tergantung pengaturan wilayah.) Ini menghitung dimensi piksel; tidak mengubah ukuran gambar atau lebar kolom spreadsheet.",
+            question: "Bagaimana cara mengonversi inci ke piksel untuk frame Figma?",
+            answer: "Pertama, tentukan resolusi output yang dibutuhkan. Kalikan lebar dan tinggi yang dimaksud dalam inci dengan PPI tersebut untuk menghitung dimensi gambar raster target.\n\nMisalnya, gambar yang akan dicetak selebar 8,5 inci × setinggi 11 inci pada 300 PPI membutuhkan:\n\nLebar: 8,5 × 300 = 2.550 piksel\nTinggi: 11 × 300 = 3.300 piksel\n\nPeriksa skala ekspor dan dimensi output di Figma agar gambar akhir sesuai target tersebut. Perhitungan ini menentukan persyaratan gambar raster; tidak otomatis menetapkan ukuran halaman fisik PDF."
           },
-        ],
+          {
+            question: "Berapa ukuran piksel yang dibutuhkan untuk desain Canva 8,5 × 11 inci pada 300 PPI?",
+            answer: "Anda membutuhkan 2.550 × 3.300 piksel, ditulis sebagai lebar × tinggi:\n\n8,5 × 300 = lebar 2.550 piksel\n11 × 300 = tinggi 3.300 piksel\n\nDimensi ini mencakup area jadi 8,5 × 11 inci. Jika percetakan Anda mensyaratkan bleed, hitung area tambahan itu secara terpisah dan ikuti spesifikasinya. Canva juga menyarankan untuk memeriksa persyaratan bleed dari penyedia jasa cetak Anda."
+          },
+          {
+            question: "Rumus apa yang mengonversi inci ke piksel di Excel?",
+            answer: "Jika A2 berisi inci dan B2 berisi PPI, masukkan:\n\n=A2*B2\n\nMisalnya, 2,5 inci pada 300 PPI sama dengan 750 piksel. Untuk membulatkan hasil pecahan ke piksel bulat terdekat, gunakan:\n\n=ROUND(A2*B2;0)\n\nKedua rumus juga berfungsi di Google Sheets. Hitung lebar dan tinggi secara terpisah, dan bulatkan hanya hasil akhirnya."
+          }
+        ]
       } as HubText,
-      // Content: Content/Inches to Pixels for Images.docx
+      // Content: Content/Images Content.docx
       print: {
         nav: "Cetak & foto",
-        h1: "Konverter Inci ke Piksel untuk Cetak dan Foto",
-        description:
-          "Konversi inci ke piksel untuk cetakan dan foto dengan PPI yang dibutuhkan. Lihat rumus, contoh perhitungan, dan ukuran 4×6, 5×7, 8×10, serta 8,5×11 dalam piksel.",
-        answer:
-          "Konversi inci ke piksel untuk gambar dan foto dengan resolusi yang dibutuhkan dalam piksel per inci (PPI). Piksel = inci × PPI, jadi 1 inci sama dengan 300 piksel pada 300 PPI atau 150 piksel pada 150 PPI. Tanpa resolusi yang ditentukan, satu inci tidak memiliki nilai piksel yang tetap.",
+        h1: "Inci ke Piksel untuk Cetak dan Foto",
+        seoTitle: "Kalkulator Inci ke Piksel untuk Cetak dan Foto",
+        description: "Konversikan inci ke piksel untuk cetak foto dan poster. Hitung dimensi gambar pada PPI pilihan Anda, lengkap dengan ukuran cetak umum, contoh, dan tips cropping.",
+        answer: "Untuk cetak dan foto, konversikan inci ke piksel dengan mengalikan setiap dimensi dengan resolusi pilihan Anda dalam piksel per inci (PPI). Foto 4 × 6 inci pada 300 PPI membutuhkan 1.200 × 1.800 piksel. Inci saja tidak dapat menentukan dimensi piksel: PPI-lah yang menentukan.",
         sections: [
           {
-            heading: "Cara mengonversi inci ke piksel",
+            heading: "Cara mengonversi ukuran cetak Anda",
             blocks: [
               {
                 type: "steps",
                 items: [
-                  "Tentukan lebar dan tinggi cetak yang dimaksud dalam inci.",
-                  "Pilih resolusi gambar yang diminta percetakan atau proyek Anda.",
-                  "Hitung setiap dimensi dengan nilai PPI yang sama.",
-                  "Gunakan lebar dan tinggi piksel yang dihasilkan saat menyiapkan gambar Anda.",
-                ],
+                  "Tentukan lebar dan tinggi gambar yang diinginkan dalam inci.",
+                  "Pilih PPI target sesuai persyaratan penyedia jasa cetak Anda.",
+                  "Hitung setiap dimensi dengan PPI yang sama.",
+                  "Bandingkan hasilnya dengan dimensi piksel gambar Anda setelah di-crop."
+                ]
               },
               {
                 type: "note",
-                text: "Jaga urutan lebar dan tinggi dengan benar: foto lanskap lebih lebar daripada tingginya, sedangkan foto potret lebih tinggi daripada lebarnya.",
-              },
-            ],
+                text: "Gunakan ukuran area gambar yang dicetak. Jika tata letak Anda memiliki bingkai, area tersebut bisa lebih kecil daripada kertasnya."
+              }
+            ]
           },
           {
-            heading: "Rumus dan contoh perhitungan",
+            heading: "Rumus inci ke piksel",
             blocks: [
-              { type: "math", lines: ["Piksel = inci × PPI"], large: true },
-              { type: "p", text: "Untuk gambar utuh:" },
               {
                 type: "math",
-                lines: ["Lebar dalam piksel = lebar dalam inci × PPI", "Tinggi dalam piksel = tinggi dalam inci × PPI"],
+                lines: [
+                  "Lebar piksel = Lebar dalam inci × PPI",
+                  "Tinggi piksel = Tinggi dalam inci × PPI"
+                ],
+                large: true
               },
               {
                 type: "p",
-                text: "“Inci” menggambarkan ukuran fisik yang dimaksud. “PPI” berarti piksel per inci. Hasilnya adalah jumlah piksel di sepanjang setiap sisi, dengan asumsi kerapatan piksel yang sama secara horizontal dan vertikal.",
+                text: "Lebar dan tinggi menggambarkan ukuran fisik cetakan. PPI berarti piksel per inci; hasilnya diukur dalam piksel, disingkat px. Hitung setiap sisi secara terpisah, bukan dengan mengalikan lebar dan tinggi. Hubungan ini juga memungkinkan Anda menghitung ukuran cetak dengan membagi piksel dengan PPI."
               },
               {
                 type: "sub",
-                heading: "Foto 6 × 4 inci pada 300 PPI",
+                heading: "Contoh: foto 4 × 6 inci pada 300 PPI",
                 blocks: [
-                  { type: "math", lines: ["Lebar: 6 × 300 = 1.800 piksel", "Tinggi: 4 × 300 = 1.200 piksel"] },
-                  { type: "p", text: "Dimensi gambar yang dibutuhkan adalah 1.800 × 1.200 piksel." },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Gambar 8 × 10 inci pada 150 PPI",
-                blocks: [
-                  { type: "math", lines: ["Lebar: 8 × 150 = 1.200 piksel", "Tinggi: 10 × 150 = 1.500 piksel"] },
+                  {
+                    type: "math",
+                    lines: [
+                      "Lebar: 4 × 300 = 1.200 px",
+                      "Tinggi: 6 × 300 = 1.800 px"
+                    ]
+                  },
                   {
                     type: "p",
-                    text: "Hasilnya 1.200 × 1.500 piksel. Pada 300 PPI, ukuran cetak yang sama membutuhkan 2.400 × 3.000 piksel—dua kali lipat piksel di setiap sisi.",
-                  },
-                ],
+                    text: "Dimensi yang dibutuhkan adalah 1.200 × 1.800 px. Untuk cetakan lanskap 6 × 4 inci, tukar posisinya."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Ukuran dengan pecahan inci",
+                heading: "Contoh: foto 8 × 10 inci pada 240 PPI",
                 blocks: [
-                  { type: "p", text: "Untuk sisi berukuran 2,125 inci pada 300 PPI:" },
-                  { type: "math", lines: ["2,125 × 300 = 637,5 piksel"] },
                   {
                     type: "p",
-                    text: "Gambar harus memakai piksel bulat, jadi membulatkan ke piksel bulat terdekat menghasilkan 638 piksel. Pada 300 PPI, itu setara dengan sekitar 2,1267 inci.",
+                    text: "Jika penyedia jasa cetak Anda menerima 240 PPI:"
                   },
-                ],
+                  {
+                    type: "math",
+                    lines: [
+                      "Lebar: 8 × 240 = 1.920 px",
+                      "Tinggi: 10 × 240 = 2.400 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Hasilnya 1.920 × 2.400 px. Pada 300 PPI, ukuran cetak yang sama membutuhkan 2.400 × 3.000 px."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Contoh: poster 24 × 36 inci pada 150 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Jika 150 PPI sesuai untuk printer dan jarak pandangnya:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Lebar: 24 × 150 = 3.600 px",
+                      "Tinggi: 36 × 150 = 5.400 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Hasilnya 3.600 × 5.400 px. Resolusi yang lebih rendah bisa cocok untuk cetakan besar yang dilihat dari jauh, tetapi spesifikasi penyedia jasa cetak sebaiknya menjadi acuan pilihan Anda."
+                  }
+                ]
               },
               {
                 type: "note",
-                text: "Bulatkan hanya setelah mengalikan. Jika spesifikasi cetak menetapkan jumlah piksel minimum, bulatkan ke atas bila perlu untuk memenuhinya. Ikuti dimensi piksel persis yang diberikan percetakan Anda.",
-              },
-            ],
+                text: "Pembulatan: Gunakan ukuran inci lengkap selama perhitungan dan bulatkan hanya dimensi piksel akhirnya. Misalnya, 2,333 inci × 300 PPI = 699,9 piksel, atau sekitar 700 px. Jika Anda harus memenuhi PPI minimum, bulatkan hasil pecahan ke atas. Pembulatan ke piksel bulat dapat sedikit mengubah ukuran fisik yang tepat atau proporsinya."
+              }
+            ]
           },
           {
-            heading: "Ukuran cetak umum dalam piksel",
+            heading: "Ukuran cetak foto dalam piksel",
             blocks: [
               {
                 type: "p",
-                text: "Semua nilai di bawah tepat untuk dimensi dan PPI yang disebutkan. Ukuran ditulis lebar × tinggi dan tidak termasuk bingkai atau bleed.",
+                text: "Ini adalah perhitungan tepat untuk dimensi yang disebutkan, tanpa bleed dan bingkai. Kolom 150 PPI hanya sebagai perbandingan, bukan rekomendasi untuk semua cetakan."
               },
               {
                 type: "table",
-                caption: "Ukuran cetak umum dalam piksel pada 150, 300, dan 600 PPI",
-                table: printTable("id", {
-                  corner: "Ukuran cetak (inci)",
-                  cols: ["Pada 150 PPI (piksel)", "Pada 300 PPI (piksel)", "Pada 600 PPI (piksel)"],
-                  row: "{w} × {h}",
-                }),
-              },
-              { type: "p", text: "Untuk orientasi lanskap, tukar lebar dan tinggi." },
-            ],
+                caption: "Ukuran cetak foto dalam piksel pada 150 dan 300 PPI",
+                table: printTable("id", { corner: "Ukuran cetak (inci)", cols: ["Pada 150 PPI (px)", "Pada 300 PPI (px)"], row: "{w} × {h}" })
+              }
+            ]
           },
           {
-            heading: "Menyiapkan gambar untuk dicetak",
+            heading: "Memilih PPI untuk cetakan Anda",
+            blocks: [
+              {
+                type: "p",
+                text: "300 PPI adalah titik awal yang baik untuk cetak foto detail yang dilihat dari dekat. Gunakan nilai lain jika penyedia jasa cetak memintanya. Target yang lebih rendah, seperti 240 PPI, bisa cocok untuk alur kerja tertentu; nilai itu bukan definisi universal “kualitas foto standar”."
+              },
+              {
+                type: "p",
+                text: "Poster dan spanduk besar bisa menoleransi PPI yang lebih rendah karena dilihat dari jarak yang lebih jauh. Ukuran saja tidak menentukan resolusi yang tepat: poster dengan teks kecil yang dibaca dari dekat punya kebutuhan berbeda dengan papan yang dilihat dari jauh."
+              }
+            ]
+          },
+          {
+            heading: "Periksa detail ini sebelum mencetak",
             blocks: [
               {
                 type: "sub",
-                heading: "Gunakan PPI gambar, bukan DPI printer",
+                heading: "PPI dan DPI menggambarkan hal yang berbeda",
                 blocks: [
                   {
                     type: "p",
-                    text: "PPI menggambarkan jumlah piksel gambar untuk setiap inci yang dicetak. DPI menggambarkan titik per inci yang dihasilkan printer. Printer bisa memakai beberapa titik untuk mereproduksi satu piksel gambar, jadi resolusi DPI perangkat kerasnya bukan angka yang otomatis dimasukkan saat menghitung dimensi gambar.",
-                  },
-                  {
-                    type: "p",
-                    text: "Gunakan persyaratan resolusi gambar untuk pekerjaan Anda. Nilai seperti 72, 96, 150, 300, atau 600 PPI menghasilkan angka berbeda; tidak ada yang merupakan faktor konversi universal.",
-                  },
-                ],
+                    text: "PPI menggambarkan kerapatan piksel gambar pada ukuran cetak tertentu. DPI menggambarkan titik keluaran printer. DPI yang diiklankan sebuah printer bukan nilai yang otomatis dimasukkan ke perhitungan ukuran gambar. Gunakan PPI gambar yang diminta."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Pertahankan proporsi foto",
+                heading: "Sesuaikan proporsi foto",
                 blocks: [
                   {
                     type: "p",
-                    text: "Pertahankan rasio lebar-tinggi asli saat mengubah ukuran foto. Mengubah lebar dan tinggi secara terpisah dapat meregangkan wajah dan objek lainnya.",
+                    text: "Cetakan 4 × 6 memiliki rasio aspek 2:3; cetakan 8 × 10 memiliki rasio 4:5. Foto yang sama tidak bisa mengisi kedua bentuk tanpa diubah."
                   },
                   {
                     type: "p",
-                    text: "Jika proporsi foto berbeda dari ukuran cetak, pangkas foto agar pas atau pertahankan foto utuh dengan bingkai. Misalnya, foto 6 × 4 memiliki rasio 3:2, sedangkan cetakan lanskap 10 × 8 memiliki rasio 5:4. Untuk memenuhi cetakan itu sambil mempertahankan proporsi gambar, foto harus dipangkas.",
-                  },
-                ],
+                    text: "Untuk menjaga proporsi, crop gambar agar pas atau sisakan bingkai. Meregangkannya akan mengubah bentuk orang dan objek. Periksa sisa dimensi piksel setelah di-crop."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Periksa gambar asli sebelum memperbesarnya",
+                heading: "Tambahkan bleed hanya jika diminta",
                 blocks: [
                   {
                     type: "p",
-                    text: "Dimensi hasil perhitungan menggambarkan target. Dimensi itu tidak menunjukkan apakah foto yang ada memiliki detail yang cukup.",
+                    text: "Bleed memperluas desain melewati tepi potong akhir agar pergeseran kecil saat memotong tidak meninggalkan garis putih. Ikuti ukuran yang diminta percetakan Anda."
                   },
                   {
                     type: "p",
-                    text: "Mengubah metadata PPI tanpa resampling tidak mengubah dimensi piksel sebenarnya. Resampling menambah atau mengurangi piksel, tetapi menambah jumlah piksel tidak otomatis memulihkan detail yang hilang.",
+                    text: "Misalnya, jika percetakan meminta bleed 0,125 inci di setiap sisi desain 4 × 6 inci:"
                   },
-                  { type: "p", text: "Ketajaman cetakan juga bergantung pada fokus, kompresi, dan kualitas gambar sumber." },
-                ],
+                  {
+                    type: "math",
+                    lines: [
+                      "Lebar penuh: 4 + 0,125 + 0,125 = 4,25 inci",
+                      "Tinggi penuh: 6 + 0,125 + 0,125 = 6,25 inci",
+                      "Pada 300 PPI: 1.275 × 1.875 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Ukuran akhir setelah dipotong tetap 4 × 6 inci."
+                  }
+                ]
               },
-            ],
-          },
+              {
+                type: "sub",
+                heading: "Periksa piksel yang benar-benar Anda miliki",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Menambah dimensi piksel melalui resampling tidak otomatis mengembalikan detail foto yang hilang. Mengubah pengaturan PPI saja tanpa resampling tidak mengubah jumlah piksel."
+                  },
+                  {
+                    type: "p",
+                    text: "Periksa resolusi efektif pada ukuran cetak akhir:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "PPI efektif = Dimensi piksel ÷ Dimensi cetak dalam inci"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Gambar 2.400 × 3.000 px yang dicetak 8 × 10 inci memiliki 300 PPI di kedua sisinya. Periksa kedua dimensi setelah di-crop dan pastikan tata letak cetak menggunakan ukuran yang dimaksud."
+                  }
+                ]
+              }
+            ]
+          }
         ],
         faq: [
           {
-            question: "Seberapa besar saya bisa mencetak foto yang sudah ada?",
-            answer:
-              "Bagi setiap dimensi piksel dengan PPI yang dimaksud:\nDimensi cetak dalam inci = piksel ÷ PPI\nGambar 3.000 × 2.400 piksel setara dengan 10 × 8 inci pada 300 PPI, atau 20 × 16 inci pada 150 PPI, sebelum pemangkasan atau penskalaan saat mencetak. PPI yang lebih rendah menyebarkan piksel yang sama ke area yang lebih luas.",
+            question: "Bisakah saya mencetak gambar berlabel 72 PPI?",
+            answer: "Bisa. Label itu saja tidak menunjukkan apakah gambar memiliki cukup piksel. Misalnya, gambar 1.200 × 1.800 px menghasilkan 300 PPI saat dicetak 4 × 6 inci, terlepas dari pengaturan 72 PPI sebelumnya. Dimensi piksel sebenarnya dan ukuran cetak akhir yang menentukan PPI efektif."
           },
           {
-            question: "Apakah gambar saya akan tercetak seukuran tampilannya di layar?",
-            answer:
-              "Belum tentu. Ukuran di layar bergantung pada tampilan dan skala tayangan. Ukuran cetak bergantung pada dimensi piksel, resolusi cetak yang dipilih, dan penskalaan apa pun saat mencetak. Periksa dimensi fisik yang dimaksud di pengaturan cetak.",
+            question: "Apakah memenuhi target piksel menjamin foto yang tajam?",
+            answer: "Tidak. Perhitungan ini menentukan kerapatan piksel pada ukuran yang dipilih. Foto yang sudah buram, sangat terkompresi, atau tidak fokus tetap bisa terlihat kurang baik meskipun dimensi pikselnya memenuhi target. Periksa gambar sumbernya, bukan hanya dimensinya."
           },
           {
-            question: "Apakah dimensi piksel menunjukkan ukuran file?",
-            answer:
-              "Tidak. Dimensi piksel menggambarkan lebar dan tinggi gambar, sedangkan ukuran file mengukur penyimpanan dalam byte, KB, atau MB. Ukuran file juga bergantung pada format, kompresi, isi gambar, dan kedalaman bit.\nGambar JPEG, PNG, TIFF, dan WebP semuanya memiliki dimensi piksel. Dimensi itu saja tidak menentukan ukuran cetak fisik yang tetap.",
+            question: "Apakah mengubah DPI mengubah jumlah piksel dalam gambar?",
+            answer: "Tidak. DPI hanya menentukan berapa piksel yang dicetak per inci, sehingga mengubah ukuran cetak. Dimensi piksel gambar tetap sama kecuali Anda melakukan resampling."
           },
-        ],
+          {
+            question: "DPI berapa yang sebaiknya saya gunakan untuk mencetak?",
+            answer: "300 DPI adalah standar untuk cetakan yang tajam dan berkualitas tinggi. 150 DPI sering kali cukup untuk poster dan spanduk besar yang dilihat dari kejauhan."
+          }
+        ]
       } as HubText,
       // Content: Content/Size Page Content.docx
       sizes: {
@@ -1128,6 +1250,16 @@ export const id: Messages = {
             answer:
               "Tukar lebar dan tingginya. Pada 300 PPI, US Letter lanskap berukuran 3300 x 2550 piksel; Tabloid lanskap berukuran 5100 x 3300 piksel.",
           },
+          {
+            question: "DPI berapa yang sebaiknya dipakai untuk layar dan web?",
+            answer:
+              "Gunakan 96 DPI untuk pekerjaan web dan CSS, karena CSS mendefinisikan 96 px per inci. Beberapa alat desain dan perangkat lunak lama memakai 72 DPI sebagai standar.",
+          },
+          {
+            question: "Berapa ukuran piksel halaman US Letter pada 300 PPI?",
+            answer:
+              "US Letter berukuran 8,5 × 11 inci, yaitu 2.550 × 3.300 px pada 300 PPI.",
+          },
         ],
       } as HubText,
       // Content: Content/Chart Page Content.docx
@@ -1167,29 +1299,9 @@ export const id: Messages = {
               "Bagi jumlah piksel dengan DPI. Misalnya, {#1200} px pada 300 DPI adalah {#1200} ÷ 300 = 4 inci.",
           },
           {
-            question: "DPI berapa yang sebaiknya dipakai untuk layar dan web?",
-            answer:
-              "Gunakan 96 DPI untuk pekerjaan web dan CSS, karena CSS mendefinisikan 96 px per inci. Beberapa alat desain dan perangkat lunak lama memakai 72 DPI sebagai standar.",
-          },
-          {
-            question: "DPI berapa yang sebaiknya dipakai untuk mencetak?",
-            answer:
-              "300 DPI adalah standar untuk hasil cetak yang tajam dan berkualitas tinggi. 150 DPI sering kali cukup untuk poster dan spanduk besar yang dilihat dari jauh.",
-          },
-          {
-            question: "Berapa ukuran piksel halaman US Letter pada 300 DPI?",
-            answer:
-              "US Letter berukuran {#8.5} × 11 inci, yaitu {#2550} × {#3300} px pada 300 DPI.",
-          },
-          {
             question: "Mengapa beberapa hasil memiliki desimal?",
             answer:
               "Beberapa konversi tidak menghasilkan bilangan bulat, misalnya 1/8 inci pada 150 DPI, yaitu {#18.75} px. Piksel adalah satuan bulat, jadi hasilnya biasanya dibulatkan ke piksel terdekat (19 px).",
-          },
-          {
-            question: "Apakah mengubah DPI mengubah jumlah piksel dalam gambar?",
-            answer:
-              "Tidak. DPI hanya menentukan berapa piksel yang dicetak per inci, sehingga yang berubah adalah ukuran cetaknya. Dimensi piksel gambar tetap sama kecuali Anda melakukan resampling.",
           },
         ],
       }),

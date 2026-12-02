@@ -1,4 +1,4 @@
-import { AppWindow, House, Info, Mail, Printer, Ruler, ShieldCheck, Table as TableIcon } from "lucide-react";
+import { AppWindow, House, Mail, Printer, Ruler, ShieldCheck, Table as TableIcon, UsersRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { InfoKey, PageKey } from "../../lib/hubs";
 
@@ -13,7 +13,8 @@ export const PAGE_ICONS: Record<PageKey, LucideIcon> = {
 
 /** Icons for the information pages in the "More" menu and footer. */
 export const INFO_ICONS: Record<InfoKey, LucideIcon> = {
-  about: Info,
+  // Not the "Info" icon: its class name (lucide-info) is hidden by some ad blockers.
+  about: UsersRound,
   contact: Mail,
   privacy: ShieldCheck,
 };

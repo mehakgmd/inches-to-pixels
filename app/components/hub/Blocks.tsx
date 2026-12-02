@@ -1,10 +1,12 @@
 import type { ContentBlock } from "../../lib/hubs";
+import type { Locale } from "../../i18n/config";
 import { DataTable } from "./parts";
+import LinkedText from "./LinkedText";
 
 const textClass = "mt-2 text-sm leading-relaxed text-ink-soft sm:text-base";
 
 /** Renders content blocks from the content documents with the site's existing card styles. */
-export default function Blocks({ blocks }: { blocks: ContentBlock[] }) {
+export default function Blocks({ blocks, locale }: { blocks: ContentBlock[]; locale: Locale }) {
   return (
     <>
       {blocks.map((block, i) => {
@@ -12,7 +14,7 @@ export default function Blocks({ blocks }: { blocks: ContentBlock[] }) {
           case "p":
             return (
               <p key={i} className={textClass}>
-                {block.text}
+                <LinkedText text={block.text} locale={locale} />
               </p>
             );
           case "steps":
@@ -63,7 +65,7 @@ export default function Blocks({ blocks }: { blocks: ContentBlock[] }) {
                 key={i}
                 className="mt-4 rounded-xl border border-line bg-surface-muted px-4 py-3 text-sm leading-relaxed text-ink-soft"
               >
-                {block.text}
+                <LinkedText text={block.text} locale={locale} />
               </p>
             );
           case "table":
@@ -72,7 +74,7 @@ export default function Blocks({ blocks }: { blocks: ContentBlock[] }) {
             return (
               <div key={i} className="mt-5 rounded-2xl border border-line bg-white/80 p-4 sm:p-5">
                 <h3 className="text-base font-bold text-ink">{block.heading}</h3>
-                <Blocks blocks={block.blocks} />
+                <Blocks blocks={block.blocks} locale={locale} />
               </div>
             );
         }

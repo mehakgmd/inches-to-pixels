@@ -18,13 +18,14 @@ import {
 
 const HOME_TABLE_INCHES = [0.5, 1, 2, 3, 4, 5, 6, 7, 8, 8.5, 9, 10, 11, 12, 14, 16, 18, 20, 24];
 
-/** Software page: 1–8 inches at 96, 150 and 300 PPI. */
-export function softwareTable(locale: Locale, t: { corner: string; cols: [string, string, string] }): Table {
+/** Software page (Content/Software Page Content.docx): 1–11 inches at 72, 96, 150, 300 and 600 PPI. `col` uses {ppi}. */
+export function softwareTable(locale: Locale, t: { corner: string; col: string }): Table {
   const f = numberFormat(locale);
+  const ppis = [72, 96, 150, 300, 600];
   return {
     corner: t.corner,
-    cols: t.cols,
-    rows: [1, 2, 4, 6, 8].map((i) => ({ label: f.dec(i), cells: [96, 150, 300].map((d) => f.px(i, d)) })),
+    cols: ppis.map((p) => fill(t.col, { ppi: p })),
+    rows: [1, 2, 4, 8.5, 11].map((i) => ({ label: f.dec(i), cells: ppis.map((p) => f.px(i, p)) })),
   };
 }
 
@@ -39,15 +40,15 @@ export function homeTable(locale: Locale, t: { corner: string; col: string }): T
   };
 }
 
-/** Print page: common print sizes at 150, 300 and 600 PPI. `row` uses {w} and {h}. */
-export function printTable(locale: Locale, t: { corner: string; cols: [string, string, string]; row: string }): Table {
+/** Print page (Content/Images Content.docx): photo print sizes at 150 and 300 PPI. `row` uses {w} and {h}. */
+export function printTable(locale: Locale, t: { corner: string; cols: [string, string]; row: string }): Table {
   const f = numberFormat(locale);
   return {
     corner: t.corner,
     cols: t.cols,
     rows: PRINT_SIZES.map(([w, h]) => ({
       label: fill(t.row, { w: f.dec(w), h: f.dec(h) }),
-      cells: [150, 300, 600].map((d) => `${f.px(w, d)} × ${f.px(h, d)}`),
+      cells: [150, 300].map((d) => `${f.px(w, d)} × ${f.px(h, d)}`),
     })),
   };
 }

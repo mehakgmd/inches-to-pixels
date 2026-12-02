@@ -124,11 +124,11 @@ export const it: Messages = {
       surfaceArea: "Superficie",
       lengthInInches: "Lunghezza in pollici",
       lengthInPixels: "Lunghezza in pixel",
-      pixelsAt: "Pixel a {dpi} DPI",
+      pixelsAt: "Dimensione in pixel",
       copyPixels: "Copia pixel",
       formulaTitle: "La formula",
-      formula: "Pixel = Pollici × DPI",
-      reverse: "Inversa: Pollici = Pixel ÷ DPI",
+      formula: "Pixel = Pollici × DPI/PPI",
+      reverse: "Inversa: Pollici = Pixel ÷ DPI/PPI",
       copyCss: "Copia CSS",
     },
     visual: {
@@ -351,9 +351,9 @@ export const it: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Convertitore da pollici a pixel | Converti con i PPI",
+      siteTitle: "Convertitore da pollici a pixel (in a px) – Calcola con qualsiasi DPI",
       siteDescription:
-        "Converti pollici in pixel con i PPI che preferisci. Scopri la formula, calcola larghezza e altezza e controlla dimensioni di esempio per stampa e CSS.",
+        "Convertitore e calcolatore da pollici a pixel gratuito e immediato con qualsiasi DPI. Converti (in a px) a 72, 96, 150, 300 o DPI personalizzati per ottenere dimensioni esatte in pixel.",
     },
     page: {
       skipToConverter: "Vai al convertitore",
@@ -657,105 +657,152 @@ export const it: Messages = {
       } as InfoText,
     },
     hubs: {
+      // Content: Content/Software Page Content.docx
       software: {
         nav: "Software",
-        h1: "Da pollici a pixel nei software",
-        seoTitle: "Da pollici a pixel nei software: guida alla conversione PPI",
-        description:
-          "Converti pollici in pixel con i PPI del tuo progetto. Esempi svolti e spiegazioni su come dimensioni d’immagine, ricampionamento e impostazioni di esportazione influenzano il risultato.",
-        answer:
-          "Per convertire pollici in pixel, moltiplica la misura in pollici per i pixel per pollice (PPI) richiesti. Un pollice equivale a 300 px a 300 PPI o a 96 px a 96 PPI. Nei software usa la risoluzione richiesta dall’output, non un valore predefinito presunto universale.",
+        h1: "Pollici in pixel nei software",
+        seoTitle: "Pollici in pixel nei software: guida a conversione e misure",
+        description: "Converti i pollici in pixel con i DPI/PPI che scegli. Formula, esempi svolti e indicazioni sulle dimensioni per app di grafica, documenti, presentazioni e fogli di calcolo.",
+        answer: "Converti i pollici in pixel per il tuo progetto grafico, documento o presentazione moltiplicando la misura per la risoluzione richiesta: pixel = pollici × PPI. Ad esempio, 1 pollice corrisponde a 300 pixel a 300 PPI o a 96 pixel a 96 PPI. Il valore giusto dipende dall’uscita prevista.",
         sections: [
           {
-            heading: "Come convertire le tue dimensioni",
+            heading: "Come convertire i pollici in pixel nei software",
             blocks: [
               {
                 type: "steps",
                 items: [
-                  "Individua la larghezza o l’altezza necessaria in pollici.",
-                  "Scegli i PPI richiesti per quell’output. Per la stampa, verifica la risoluzione d’immagine indicata dallo stampatore.",
-                  "Calcola il numero di pixel con la misura in pollici e i PPI.",
-                  "Ripeti per l’altra dimensione con gli stessi PPI.",
-                ],
+                  "Individua la misura in pollici. Per un’immagine rettangolare, tieni separate larghezza e altezza.",
+                  "Scegli i pixel per pollice richiesti per l’uscita. Usa le specifiche del tuo fornitore di stampa o la convenzione di design per schermo pertinente.",
+                  "Moltiplica ogni misura per quella risoluzione.",
+                  "Usa le dimensioni in pixel ottenute per preparare l’immagine, poi controlla le dimensioni del file esportato."
+                ]
               },
               {
                 type: "note",
-                text: "Per un’immagine esistente, mantieni le proporzioni. Se larghezza e altezza richieste hanno proporzioni diverse, ritaglia l’immagine o aggiungi spazio intorno invece di deformarla.",
-              },
-            ],
+                text: "Se la destinazione indica già una dimensione in pixel, usa direttamente quella."
+              }
+            ]
           },
           {
-            heading: "Formula ed esempi",
+            heading: "Formula ed esempi svolti",
             blocks: [
-              { type: "math", lines: ["Pixel = Pollici × PPI"], large: true },
+              {
+                type: "math",
+                lines: [
+                  "Pixel = pollici × PPI"
+                ],
+                large: true
+              },
               {
                 type: "list",
                 items: [
-                  "Pixel (px): il numero di pixel dell’immagine lungo una dimensione.",
-                  "Pollici (in): la lunghezza fisica prevista di quella dimensione.",
-                  "PPI: il numero di pixel dell’immagine per pollice a quella dimensione.",
-                ],
-              },
-              { type: "p", text: "Il calcolo si applica separatamente a larghezza e altezza." },
-              {
-                type: "sub",
-                heading: "Un’immagine di 4 × 6 pollici a 300 PPI",
-                blocks: [
-                  { type: "math", lines: ["Larghezza: 4 × 300 = 1.200 px", "Altezza: 6 × 300 = 1.800 px"] },
-                  {
-                    type: "p",
-                    text: "Le dimensioni di destinazione sono 1.200 × 1.800 px, senza abbondanza o bordi aggiuntivi.",
-                  },
-                ],
+                  "Pixel: il numero di pixel dell’immagine lungo una dimensione.",
+                  "Pollici: la lunghezza fisica prevista di quella dimensione.",
+                  "PPI: pixel per pollice."
+                ]
               },
               {
-                type: "sub",
-                heading: "Un’immagine di 8 × 10 pollici a 150 PPI",
-                blocks: [
-                  { type: "math", lines: ["Larghezza: 8 × 150 = 1.200 px", "Altezza: 10 × 150 = 1.500 px"] },
-                  {
-                    type: "p",
-                    text: "Il risultato è 1.200 × 1.500 px. Questo esempio usa 150 PPI come requisito indicato, non come raccomandazione per ogni lavoro di stampa.",
-                  },
-                ],
+                type: "p",
+                text: "Per la conversione inversa:"
               },
               {
-                type: "sub",
-                heading: "Una misura decimale",
-                blocks: [
-                  { type: "p", text: "Per una larghezza di 2,125 pollici a 300 PPI:" },
-                  { type: "math", lines: ["2,125 × 300 = 637,5 px"] },
-                  {
-                    type: "p",
-                    text: "Il risultato matematico è esatto, ma un’immagine raster richiede una larghezza intera. Arrotondando al pixel più vicino, usa 638 px. A 300 PPI corrispondono a circa 2,127 pollici.",
-                  },
+                type: "math",
+                lines: [
+                  "Pollici = pixel ÷ PPI"
                 ],
+                large: true
               },
               {
                 type: "note",
-                text: "Arrotonda alla fine del calcolo. Se una specifica di produzione fissa un numero minimo di pixel, arrotonda per eccesso quando serve.",
+                text: "La formula si trova anche scritta come pixel = pollici × DPI. Per il dimensionamento delle immagini, si presuppone che «DPI» indichi i pixel dell’immagine per pollice. La specifica fisica di punti per pollice di una stampante è una misura diversa."
               },
-            ],
+              {
+                type: "sub",
+                heading: "Esempio: un’immagine di 4 × 6 pollici a 300 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Per un’immagine larga 4 pollici e alta 6 pollici:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Larghezza: 4 × 300 = 1200 pixel",
+                      "Altezza: 6 × 300 = 1800 pixel"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "La dimensione richiesta è 1200 × 1800 pixel, espressa come larghezza × altezza. Qui 300 PPI è un requisito esplicito del progetto, non un valore predefinito universale."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Esempio: una larghezza di 2 pollici in CSS",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Il CSS definisce 1 pollice come 96 pixel CSS, quindi:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "2 × 96 = 192 pixel CSS"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "È una relazione esatta tra unità CSS. Non garantisce che l’elemento misuri 2 pollici fisici sullo schermo, e i pixel CSS non corrispondono necessariamente uno a uno ai pixel del dispositivo."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Esempio: una misura frazionaria",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Per una larghezza di 2⅜ pollici a 150 PPI, mantieni il valore decimale completo:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "2,375 × 150 = 356,25 pixel"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Il risultato matematico è esatto, ma un’immagine raster richiede una larghezza in pixel interi. Arrotondata al pixel più vicino, la larghezza è di 356 pixel. Se la specifica richiede di raggiungere o superare la larghezza calcolata, arrotonda invece per eccesso a 357 pixel."
+                  }
+                ]
+              },
+              {
+                type: "note",
+                text: "Arrotonda solo il risultato finale."
+              }
+            ]
           },
           {
-            heading: "Tabella di conversione rapida",
+            heading: "Tabella di riferimento da pollici a pixel",
             blocks: [
               {
                 type: "p",
-                text: "Questi valori sono esatti per i PPI indicati. Le colonne sono esempi di calcolo, non impostazioni predefinite dei software.",
+                text: "Ogni cella mostra i pixel per una dimensione ai PPI indicati. Applica il calcolo separatamente a larghezza e altezza."
               },
               {
                 type: "table",
-                caption: "Pollici in pixel a 96, 150 e 300 PPI",
-                table: softwareTable("it", {
-                  corner: "Lunghezza (pollici)",
-                  cols: ["A 96 PPI (px)", "A 150 PPI (px)", "A 300 PPI (px)"],
-                }),
+                caption: "Pollici in pixel a 72, 96, 150, 300 e 600 PPI",
+                table: softwareTable("it", { corner: "Pollici", col: "{ppi} PPI" })
               },
-            ],
+              {
+                type: "p",
+                text: "Sono valori aritmetici esatti, non impostazioni consigliate per ogni progetto. Per il CSS, la colonna 96 descrive pixel CSS e non necessariamente la densità di pixel di un’immagine."
+              }
+            ]
           },
           {
-            heading: "Applica il risultato nel tuo software",
+            heading: "Applicare il risultato nel tuo software",
             blocks: [
               {
                 type: "sub",
@@ -763,264 +810,339 @@ export const it: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "Prima di modificare, confronta le dimensioni in pixel di destinazione con quelle dell’immagine attuale.",
-                  },
-                  {
-                    type: "p",
-                    text: "Con il ricampionamento disattivato, cambiare i PPI mantiene il numero di pixel e cambia la dimensione di stampa prevista. Con il ricampionamento attivo, cambiare dimensione o risoluzione può aggiungere o togliere pixel. Mantieni larghezza e altezza proporzionali quando ridimensioni. Adobe spiega queste relazioni nella sua guida su ridimensionamento e ricampionamento.",
-                  },
-                  {
-                    type: "p",
-                    text: "Aumentare solo i PPI non crea dettaglio aggiuntivo. Ingrandire tramite ricampionamento aggiunge pixel calcolati, ma non recupera il dettaglio assente nell’originale.",
-                  },
-                ],
+                    text: "In Photoshop dimensione fisica, risoluzione e dimensioni in pixel sono collegate. Cambiare la risoluzione senza ricampionare modifica la dimensione di stampa prevista mantenendo il numero di pixel. Il ricampionamento cambia il numero di pixel. Verifica quale operazione richiede il tuo progetto prima di applicare una conversione. [Spiegazione di Adobe su dimensione immagine e ricampionamento](https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/image-size-resolution-and-resampling.html) (in inglese)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Illustrator: controlla la risoluzione di esportazione raster",
+                heading: "Illustrator e InDesign: separa il formato pagina dall’immagine esportata",
                 blocks: [
                   {
                     type: "p",
-                    text: "La grafica vettoriale non ha un numero fisso di pixel. Quando la esporti in un formato raster come PNG o JPEG, la dimensione fisica della grafica e la risoluzione di esportazione determinano le dimensioni di output.",
+                    text: "Nei lavori con Illustrator o Adobe InDesign, stabilisci prima se il requisito riguarda una pagina fisica o un’immagine raster. Usa la conversione per calcolare i pixel necessari a un’immagine alla dimensione di stampa prevista."
                   },
                   {
                     type: "p",
-                    text: "Per esempio, un’area di esportazione larga 4 pollici a 300 PPI richiede 1.200 px di larghezza. Controlla le dimensioni del file esportato, soprattutto se l’esportazione include margini o limiti aggiuntivi. Le impostazioni disponibili in Illustrator dipendono dal formato di esportazione.",
-                  },
-                ],
+                    text: "Quando esporti grafica da Illustrator, controlla le opzioni di risoluzione del formato scelto; una dimensione del documento in pollici non definisce da sola le dimensioni raster finali. [Guida di Adobe all’esportazione da Illustrator](https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/export-artwork-from-illustrator.html) (in inglese)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Figma: tieni conto della scala di esportazione",
+                heading: "Figma, Canva e Paint: controlla l’immagine finale",
                 blocks: [
                   {
                     type: "p",
-                    text: "Per una risorsa raster, calcola prima i pixel di output necessari, poi considera la scala di esportazione. Un frame largo 600 pixel esportato a 2× produce un’immagine larga 1.200 pixel. Non applicare un altro moltiplicatore se il frame ha già le dimensioni di output. Consulta i formati e le impostazioni di esportazione di Figma.",
+                    text: "Per un’immagine preparata in Figma, Canva o Microsoft Paint, considera le dimensioni calcolate come obiettivo per il file raster finale. Verifica larghezza e altezza dopo il salvataggio o l’esportazione."
                   },
                   {
                     type: "p",
-                    text: "Per un’immagine larga 4 pollici destinata alla stampa a 300 PPI, l’obiettivo è 1.200 px di larghezza, qualunque sia la combinazione di frame e scala usata.",
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            heading: "Evita gli errori di conversione più comuni",
-            blocks: [
-              {
-                type: "sub",
-                heading: "PPI e DPI indicano cose diverse",
-                blocks: [
-                  {
-                    type: "p",
-                    text: "I PPI misurano i pixel d’immagine per pollice; i DPI in genere misurano i punti per pollice di una stampante. Se una specifica di stampa usa «DPI» per un’immagine, verifica se intende i PPI d’immagine richiesti. Non usare automaticamente la risoluzione hardware della stampante come valore del convertitore.",
-                  },
-                ],
+                    text: "In Figma, controlla la scala e le dimensioni di esportazione oltre alle dimensioni del design. Fanno parte del flusso di esportazione descritto nella [documentazione di Figma sull’esportazione](https://help.figma.com/hc/en-us/articles/360040028114-Export-static-designs-from-Figma) (in inglese)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "I pixel CSS sono unità logiche",
+                heading: "PowerPoint, Word e Google Slides: parti dalla dimensione di inserimento prevista",
                 blocks: [
                   {
                     type: "p",
-                    text: "Il CSS definisce 1 pollice come 96 pixel CSS. Ciò non significa che ogni immagine debba avere 96 PPI, né che un elemento di un pollice CSS misuri un pollice fisico su ogni schermo. Gli schermi ad alta densità possono usare più pixel del dispositivo per un pixel CSS. Consulta la spiegazione del W3C sulle unità CSS.",
+                    text: "Quando prepari un’immagine per PowerPoint, Word o Google Slides, calcola in base alla dimensione con cui comparirà. Un’immagine destinata a occupare 4 pollici di una pagina stampata richiede 1200 pixel in larghezza a 300 PPI specificati."
                   },
-                ],
+                  {
+                    type: "p",
+                    text: "Tieni separate le dimensioni della diapositiva o della pagina dai requisiti di esportazione dell’immagine. Google Slides supporta formati di pagina personalizzati in pollici, centimetri, punti o pixel, ma questa impostazione non va considerata una regola universale per la risoluzione di esportazione. [Guida di Google Slides sul formato pagina](https://support.google.com/docs/answer/3447672?co=GENIE.Platform%3DDesktop&hl=en-uk) (in inglese)."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Controlla l’output finale, non solo la dimensione del documento",
+                heading: "Excel e Fogli Google: calcola con una formula",
                 blocks: [
                   {
                     type: "p",
-                    text: "Quando prepari un’immagine per Canva, Procreate, Paint, InDesign, Word, PowerPoint o Presentazioni Google, distingui tra le dimensioni in pixel dell’immagine e la sua dimensione una volta inserita. Verifica le dimensioni finali e la dimensione di stampa prevista invece di presumere che il nome del programma determini la conversione.",
+                    text: "Se la cella A2 contiene i pollici e B2 i PPI, usa questa formula in Excel o Fogli Google:"
                   },
-                ],
-              },
-            ],
-          },
+                  {
+                    type: "math",
+                    lines: [
+                      "=A2*B2"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Per arrotondare il risultato al pixel intero più vicino:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "=ARROTONDA(A2*B2;0)"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Questa formula calcola le dimensioni dell’immagine; non imposta la dimensione fisica di una cella. Per i layout in Excel, controlla separatamente le unità di misura e la visualizzazione. [Guida di Microsoft su larghezza delle colonne e altezza delle righe](https://support.microsoft.com/en-gb/excel/change-the-column-width-and-row-height?appver=zxl900&helpid=20926&ns=excel&syslcid=2057&uilcid=2057&version=90) (in inglese)."
+                  }
+                ]
+              }
+            ]
+          }
         ],
         faq: [
           {
-            question: "Quali PPI devo usare?",
-            answer:
-              "Usa la risoluzione richiesta dal tuo flusso di output. Per la stampa, chiedi allo stampatore. Per una risorsa a schermo indicata in pixel, usa direttamente quelle dimensioni; la conversione dai pollici può essere superflua.",
+            question: "Come si passa da pollici a pixel in Photoshop?",
+            answer: "In Photoshop, apri Immagine > Dimensione immagine e imposta Pixel come unità per larghezza e altezza. Photoshop calcola le dimensioni in pixel in base alla dimensione e alla risoluzione dell’immagine:\n\nPixel = pollici × PPI\n\nAd esempio, un’immagine larga 5 pollici a 300 PPI è larga 1500 pixel. Cambiare solo l’unità di misura non ridimensiona l’immagine. L’opzione Ricampiona stabilisce se il ridimensionamento può aggiungere o rimuovere pixel."
           },
           {
-            question: "Perché la stessa immagine appare di dimensioni diverse in app diverse?",
-            answer:
-              "Un’app può adattare l’immagine alla pagina, mostrarla a un certo livello di zoom o usare i metadati di risoluzione per stabilirne la dimensione inserita. La dimensione apparente non indica da sola se sono cambiate le dimensioni in pixel.",
+            question: "Perché le dimensioni in pixel esportate sono diverse dalla tavola da disegno di Illustrator?",
+            answer: "La dimensione in pollici di una tavola da disegno non determina le dimensioni in pixel esportate senza una risoluzione di esportazione. Per un’esportazione raster:\n\nPixel esportati = pollici della tavola da disegno × PPI di esportazione\n\nAd esempio, una tavola da disegno larga 4 pollici esportata a 300 PPI produce una larghezza di 1200 pixel, se l’esportazione usa i limiti della tavola. Controlla risoluzione e area di esportazione quando il risultato è diverso dal tuo calcolo."
           },
           {
-            question: "Posso calcolare pollici in pixel in Excel o Fogli Google?",
-            answer:
-              "Sì. Se la cella A2 contiene i pollici e B2 i PPI, usa:\n=A2*B2\nPer arrotondare una misura positiva al pixel intero più vicino, usa (in Excel in italiano):\n=ARROTONDA(A2*B2;0)\nQuesto calcola una dimensione in pixel; non ridimensiona un’immagine né cambia la larghezza di una colonna.",
+            question: "Come si convertono i pollici in pixel per un frame di Figma?",
+            answer: "Per prima cosa, decidi la risoluzione di uscita richiesta. Moltiplica larghezza e altezza previste in pollici per quei PPI per calcolare le dimensioni dell’immagine raster di destinazione.\n\nAd esempio, un’immagine da stampare larga 8,5 pollici × alta 11 pollici a 300 PPI richiede:\n\nLarghezza: 8,5 × 300 = 2550 pixel\nAltezza: 11 × 300 = 3300 pixel\n\nControlla la scala di esportazione e le dimensioni di uscita in Figma perché l’immagine finale corrisponda a questo obiettivo. Il calcolo definisce i requisiti dell’immagine raster; non stabilisce automaticamente il formato fisico della pagina di un PDF."
           },
-        ],
+          {
+            question: "Che dimensione in pixel serve per un design Canva di 8,5 × 11 pollici a 300 PPI?",
+            answer: "Servono 2550 × 3300 pixel, espressi come larghezza × altezza:\n\n8,5 × 300 = 2550 pixel di larghezza\n11 × 300 = 3300 pixel di altezza\n\nQueste dimensioni coprono l’area finita di 8,5 × 11 pollici. Se la tipografia richiede l’abbondanza, considera quest’area aggiuntiva separatamente e segui le sue specifiche. Anche Canva consiglia di verificare i requisiti di abbondanza del tuo fornitore di stampa."
+          },
+          {
+            question: "Quale formula converte i pollici in pixel in Excel?",
+            answer: "Se A2 contiene i pollici e B2 i PPI, inserisci:\n\n=A2*B2\n\nAd esempio, 2,5 pollici a 300 PPI corrispondono a 750 pixel. Per arrotondare un risultato frazionario al pixel intero più vicino, usa:\n\n=ARROTONDA(A2*B2;0)\n\nEntrambe le formule funzionano anche in Fogli Google. Calcola separatamente larghezza e altezza e arrotonda solo il risultato finale."
+          }
+        ]
       } as HubText,
-      // Content: Content/Inches to Pixels for Images.docx
+      // Content: Content/Images Content.docx
       print: {
         nav: "Stampa e foto",
-        h1: "Convertitore da pollici a pixel per stampa e foto",
-        description:
-          "Converti pollici in pixel per stampe e foto ai PPI richiesti. Formula, esempi svolti e i formati 4×6, 5×7, 8×10 e 8,5×11 in pixel.",
-        answer:
-          "Converti pollici in pixel per immagini e foto con la risoluzione richiesta in pixel per pollice (PPI). Pixel = pollici × PPI, quindi 1 pollice corrisponde a 300 pixel a 300 PPI o a 150 pixel a 150 PPI. Senza una risoluzione indicata, un pollice non ha un valore fisso in pixel.",
+        h1: "Pollici in pixel per stampa e foto",
+        seoTitle: "Calcolatore da pollici a pixel per stampa e foto",
+        description: "Converti i pollici in pixel per stampe fotografiche e poster. Calcola le dimensioni dell’immagine con i PPI che scegli, con i formati di stampa più comuni, esempi e consigli per il ritaglio.",
+        answer: "Per stampa e foto, converti i pollici in pixel moltiplicando ogni dimensione per la risoluzione scelta in pixel per pollice (PPI). Una foto di 4 × 6 pollici a 300 PPI richiede 1200 × 1800 pixel. I pollici da soli non determinano le dimensioni in pixel: contano i PPI.",
         sections: [
           {
-            heading: "Come convertire pollici in pixel",
+            heading: "Come convertire il formato di stampa",
             blocks: [
               {
                 type: "steps",
                 items: [
-                  "Stabilisci la larghezza e l’altezza di stampa previste in pollici.",
-                  "Scegli la risoluzione d’immagine richiesta dallo stampatore o dal progetto.",
-                  "Calcola ogni dimensione con lo stesso valore di PPI.",
-                  "Usa la larghezza e l’altezza in pixel ottenute per preparare l’immagine.",
-                ],
+                  "Individua la larghezza e l’altezza previste dell’immagine in pollici.",
+                  "Scegli un valore di PPI in base ai requisiti del tuo servizio di stampa.",
+                  "Calcola ogni dimensione con gli stessi PPI.",
+                  "Confronta il risultato con le dimensioni in pixel dell’immagine dopo un eventuale ritaglio."
+                ]
               },
               {
                 type: "note",
-                text: "Mantieni larghezza e altezza nell’ordine giusto: una foto orizzontale è più larga che alta, mentre una foto verticale è più alta che larga.",
-              },
-            ],
+                text: "Usa la dimensione dell’area stampata dell’immagine. Se il layout include un bordo, quell’area può essere più piccola del foglio."
+              }
+            ]
           },
           {
-            heading: "Formula ed esempi svolti",
+            heading: "Formula da pollici a pixel",
             blocks: [
-              { type: "math", lines: ["Pixel = pollici × PPI"], large: true },
-              { type: "p", text: "Per un’immagine completa:" },
               {
                 type: "math",
-                lines: ["Larghezza in pixel = larghezza in pollici × PPI", "Altezza in pixel = altezza in pollici × PPI"],
+                lines: [
+                  "Larghezza in pixel = larghezza in pollici × PPI",
+                  "Altezza in pixel = altezza in pollici × PPI"
+                ],
+                large: true
               },
               {
                 type: "p",
-                text: "«Pollici» indica la misura fisica prevista. «PPI» significa pixel per pollice. Il risultato è il numero di pixel lungo ogni lato, assumendo la stessa densità di pixel in orizzontale e in verticale.",
+                text: "Larghezza e altezza descrivono il formato fisico di stampa. PPI significa pixel per pollice; i risultati si misurano in pixel, abbreviati px. Calcola ogni lato separatamente, invece di moltiplicare larghezza e altezza tra loro. La stessa relazione permette anche di calcolare il formato di stampa dividendo i pixel per i PPI."
               },
               {
                 type: "sub",
-                heading: "Una foto di 6 × 4 pollici a 300 PPI",
+                heading: "Esempio: foto di 4 × 6 pollici a 300 PPI",
                 blocks: [
-                  { type: "math", lines: ["Larghezza: 6 × 300 = 1.800 pixel", "Altezza: 4 × 300 = 1.200 pixel"] },
-                  { type: "p", text: "Le dimensioni d’immagine necessarie sono 1.800 × 1.200 pixel." },
-                ],
-              },
-              {
-                type: "sub",
-                heading: "Un’immagine di 8 × 10 pollici a 150 PPI",
-                blocks: [
-                  { type: "math", lines: ["Larghezza: 8 × 150 = 1.200 pixel", "Altezza: 10 × 150 = 1.500 pixel"] },
+                  {
+                    type: "math",
+                    lines: [
+                      "Larghezza: 4 × 300 = 1200 px",
+                      "Altezza: 6 × 300 = 1800 px"
+                    ]
+                  },
                   {
                     type: "p",
-                    text: "Il risultato è 1.200 × 1.500 pixel. A 300 PPI, lo stesso formato di stampa richiede 2.400 × 3.000 pixel: il doppio dei pixel su ogni lato.",
-                  },
-                ],
+                    text: "Le dimensioni richieste sono 1200 × 1800 px. Per una stampa orizzontale di 6 × 4 pollici, invertile."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Una misura in frazioni di pollice",
+                heading: "Esempio: foto di 8 × 10 pollici a 240 PPI",
                 blocks: [
-                  { type: "p", text: "Per un lato di 2,125 pollici a 300 PPI:" },
-                  { type: "math", lines: ["2,125 × 300 = 637,5 pixel"] },
                   {
                     type: "p",
-                    text: "Un’immagine usa pixel interi, quindi arrotondando al pixel intero più vicino si ottengono 638 pixel. A 300 PPI corrispondono a circa 2,1267 pollici.",
+                    text: "Se il tuo servizio di stampa accetta 240 PPI:"
                   },
-                ],
+                  {
+                    type: "math",
+                    lines: [
+                      "Larghezza: 8 × 240 = 1920 px",
+                      "Altezza: 10 × 240 = 2400 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Il risultato è 1920 × 2400 px. A 300 PPI, lo stesso formato richiede 2400 × 3000 px."
+                  }
+                ]
+              },
+              {
+                type: "sub",
+                heading: "Esempio: poster di 24 × 36 pollici a 150 PPI",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Se 150 PPI sono adatti alla stampante e alla distanza di visione:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "Larghezza: 24 × 150 = 3600 px",
+                      "Altezza: 36 × 150 = 5400 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Il risultato è 3600 × 5400 px. Risoluzioni più basse possono andare bene per stampe grandi viste da più lontano, ma la scelta dovrebbe seguire le specifiche del servizio di stampa."
+                  }
+                ]
               },
               {
                 type: "note",
-                text: "Arrotonda solo dopo la moltiplicazione. Se una specifica di stampa fissa un numero minimo di pixel, arrotonda per eccesso quando serve. Segui le dimensioni esatte in pixel fornite dal tuo stampatore.",
-              },
-            ],
+                text: "Arrotondamento: mantieni le misure complete in pollici durante il calcolo e arrotonda solo le dimensioni finali in pixel. Per esempio, 2,333 pollici × 300 PPI = 699,9 pixel, cioè circa 700 px. Se devi raggiungere un minimo di PPI, arrotonda per eccesso i risultati frazionari. L’arrotondamento a pixel interi può modificare leggermente il formato fisico esatto o le proporzioni."
+              }
+            ]
           },
           {
-            heading: "Formati di stampa comuni in pixel",
+            heading: "Formati di stampa fotografica in pixel",
             blocks: [
               {
                 type: "p",
-                text: "Tutti i valori sono esatti per le dimensioni e i PPI indicati. Le misure sono larghezza × altezza ed escludono bordi e abbondanze.",
+                text: "Sono calcoli esatti per le dimensioni indicate, senza abbondanza e bordi. La colonna a 150 PPI serve da confronto e non è una raccomandazione per ogni stampa."
               },
               {
                 type: "table",
-                caption: "Formati di stampa comuni in pixel a 150, 300 e 600 PPI",
-                table: printTable("it", {
-                  corner: "Formato di stampa (pollici)",
-                  cols: ["A 150 PPI (pixel)", "A 300 PPI (pixel)", "A 600 PPI (pixel)"],
-                  row: "{w} × {h}",
-                }),
-              },
-              { type: "p", text: "Per l’orientamento orizzontale, inverti larghezza e altezza." },
-            ],
+                caption: "Formati di stampa fotografica in pixel a 150 e 300 PPI",
+                table: printTable("it", { corner: "Formato di stampa (pollici)", cols: ["A 150 PPI (px)", "A 300 PPI (px)"], row: "{w} × {h}" })
+              }
+            ]
           },
           {
-            heading: "Preparare le immagini per la stampa",
+            heading: "Come scegliere i PPI per la stampa",
+            blocks: [
+              {
+                type: "p",
+                text: "300 PPI sono un buon punto di partenza per stampe fotografiche dettagliate viste da vicino. Usa un valore diverso quando il servizio di stampa lo richiede. Un valore più basso, come 240 PPI, può essere adatto a un determinato flusso di lavoro; non è una definizione universale di «qualità fotografica standard»."
+              },
+              {
+                type: "p",
+                text: "Poster e striscioni di grandi dimensioni possono tollerare meno PPI perché si guardano da più lontano. La dimensione da sola non stabilisce la risoluzione giusta: un poster con testo piccolo letto da vicino ha esigenze diverse da un cartellone visto a distanza."
+              }
+            ]
+          },
+          {
+            heading: "Controlla questi dettagli prima di stampare",
             blocks: [
               {
                 type: "sub",
-                heading: "Usa i PPI dell’immagine, non i DPI della stampante",
+                heading: "PPI e DPI descrivono cose diverse",
                 blocks: [
                   {
                     type: "p",
-                    text: "I PPI indicano quanti pixel d’immagine sono assegnati a ogni pollice stampato. I DPI indicano i punti per pollice prodotti dalla stampante. Una stampante può usare più punti per riprodurre un solo pixel, quindi la sua risoluzione DPI hardware non è il valore da inserire automaticamente nel calcolo delle dimensioni.",
-                  },
-                  {
-                    type: "p",
-                    text: "Usa la risoluzione d’immagine richiesta per il tuo lavoro. Valori come 72, 96, 150, 300 o 600 PPI danno risultati diversi; nessuno è un fattore di conversione universale.",
-                  },
-                ],
+                    text: "I PPI descrivono la densità dei pixel dell’immagine a un certo formato di stampa. I DPI descrivono i punti prodotti da una stampante. I DPI dichiarati di una stampante non sono il valore da inserire automaticamente nel calcolo delle dimensioni dell’immagine. Usa i PPI richiesti per l’immagine."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Mantieni le proporzioni della foto",
+                heading: "Rispetta le proporzioni della foto",
                 blocks: [
                   {
                     type: "p",
-                    text: "Mantieni il rapporto originale tra larghezza e altezza quando ridimensioni una foto. Cambiare larghezza e altezza separatamente può deformare volti e altri soggetti.",
+                    text: "Una stampa 4 × 6 ha un rapporto d’aspetto di 2:3; una stampa 8 × 10 ha un rapporto di 4:5. La stessa foto non può riempire entrambe le forme senza modifiche."
                   },
                   {
                     type: "p",
-                    text: "Se le proporzioni della foto non corrispondono al formato di stampa, ritagliala oppure mantieni l’intera foto con dei bordi. Per esempio, una foto 6 × 4 ha un rapporto 3:2, mentre una stampa orizzontale 10 × 8 ha un rapporto 5:4. Per riempire quella stampa mantenendo le proporzioni dell’immagine bisogna ritagliare.",
-                  },
-                ],
+                    text: "Per mantenere le proporzioni, ritaglia l’immagine in modo che si adatti oppure lascia dei bordi. Allungarla deforma persone e oggetti. Controlla le dimensioni in pixel che restano dopo il ritaglio."
+                  }
+                ]
               },
               {
                 type: "sub",
-                heading: "Controlla l’immagine originale prima di ingrandirla",
+                heading: "Aggiungi l’abbondanza solo se richiesta",
                 blocks: [
                   {
                     type: "p",
-                    text: "Le dimensioni calcolate descrivono un obiettivo. Non stabiliscono se una foto esistente contiene abbastanza dettaglio.",
+                    text: "L’abbondanza estende la grafica oltre il bordo di taglio finale, così piccoli spostamenti nel taglio non lasciano strisce bianche. Segui la misura richiesta dalla tipografia."
                   },
                   {
                     type: "p",
-                    text: "Modificare i metadati PPI senza ricampionare lascia invariate le dimensioni reali in pixel. Il ricampionamento aggiunge o toglie pixel, ma aumentarne il numero non recupera automaticamente il dettaglio mancante.",
+                    text: "Per esempio, se una tipografia chiede 0,125 pollici di abbondanza su ogni lato di un design di 4 × 6 pollici:"
                   },
-                  { type: "p", text: "La nitidezza della stampa dipende anche dalla messa a fuoco, dalla compressione e dalla qualità dell’immagine di partenza." },
-                ],
+                  {
+                    type: "math",
+                    lines: [
+                      "Larghezza totale: 4 + 0,125 + 0,125 = 4,25 pollici",
+                      "Altezza totale: 6 + 0,125 + 0,125 = 6,25 pollici",
+                      "A 300 PPI: 1275 × 1875 px"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Il formato finito dopo il taglio resta di 4 × 6 pollici."
+                  }
+                ]
               },
-            ],
-          },
+              {
+                type: "sub",
+                heading: "Controlla i pixel che hai davvero",
+                blocks: [
+                  {
+                    type: "p",
+                    text: "Aumentare le dimensioni in pixel tramite ricampionamento non recupera automaticamente i dettagli fotografici mancanti. Cambiare solo l’impostazione dei PPI senza ricampionare lascia invariato il numero di pixel."
+                  },
+                  {
+                    type: "p",
+                    text: "Controlla la risoluzione effettiva al formato di stampa finale:"
+                  },
+                  {
+                    type: "math",
+                    lines: [
+                      "PPI effettivi = dimensione in pixel ÷ dimensione stampata in pollici"
+                    ]
+                  },
+                  {
+                    type: "p",
+                    text: "Un’immagine di 2400 × 3000 px stampata a 8 × 10 pollici ha 300 PPI su entrambi i lati. Controlla entrambe le dimensioni dopo il ritaglio e verifica che il layout di stampa usi il formato previsto."
+                  }
+                ]
+              }
+            ]
+          }
         ],
         faq: [
           {
-            question: "Quanto grande posso stampare una foto esistente?",
-            answer:
-              "Dividi ogni dimensione in pixel per i PPI previsti:\nDimensione di stampa in pollici = pixel ÷ PPI\nUn’immagine di 3.000 × 2.400 pixel corrisponde a 10 × 8 pollici a 300 PPI, oppure a 20 × 16 pollici a 150 PPI, prima di ritagli o ridimensionamenti in stampa. PPI più bassi distribuiscono gli stessi pixel su un’area più ampia.",
+            question: "Posso stampare un’immagine indicata a 72 PPI?",
+            answer: "Sì. L’indicazione da sola non dice se l’immagine ha abbastanza pixel. Per esempio, un’immagine di 1200 × 1800 px offre 300 PPI se stampata a 4 × 6 pollici, indipendentemente da una precedente impostazione a 72 PPI. Sono le dimensioni reali in pixel e il formato di stampa finale a determinare i PPI effettivi."
           },
           {
-            question: "La mia immagine verrà stampata alla dimensione che vedo sullo schermo?",
-            answer:
-              "Non necessariamente. La dimensione a schermo dipende dal display e dal livello di zoom. La dimensione di stampa dipende dalle dimensioni in pixel, dalla risoluzione di stampa scelta e da eventuali ridimensionamenti applicati in stampa. Controlla le dimensioni fisiche previste nelle impostazioni di stampa.",
+            question: "Raggiungere i pixel previsti garantisce una foto nitida?",
+            answer: "No. Il calcolo stabilisce la densità di pixel al formato scelto. Una foto già sfocata, molto compressa o messa a fuoco male può avere un aspetto scadente anche se le sue dimensioni in pixel raggiungono l’obiettivo. Controlla l’immagine di partenza oltre alle sue dimensioni."
           },
           {
-            question: "Le dimensioni in pixel indicano la dimensione del file?",
-            answer:
-              "No. Le dimensioni in pixel descrivono larghezza e altezza dell’immagine, mentre la dimensione del file misura lo spazio occupato in byte, KB o MB. Dipende anche da formato, compressione, contenuto dell’immagine e profondità di colore.\nLe immagini JPEG, PNG, TIFF e WebP hanno tutte dimensioni in pixel. Da sole, queste dimensioni non stabiliscono una dimensione di stampa fisica.",
+            question: "Cambiare i DPI cambia il numero di pixel di un’immagine?",
+            answer: "No. I DPI indicano solo quanti pixel vengono stampati per pollice, quindi cambiano il formato stampato. Le dimensioni in pixel dell’immagine restano le stesse, a meno che tu non la ricampioni."
           },
-        ],
+          {
+            question: "Quali DPI devo usare per la stampa?",
+            answer: "300 DPI sono lo standard per stampe nitide e di alta qualità. 150 DPI sono spesso sufficienti per poster e striscioni di grandi dimensioni visti da lontano."
+          }
+        ]
       } as HubText,
       // Content: Content/Size Page Content.docx
       sizes: {
@@ -1128,6 +1250,16 @@ export const it: Messages = {
             answer:
               "Inverti larghezza e altezza. A 300 PPI, il US Letter in orizzontale misura 3300 x 2550 pixel e il Tabloid in orizzontale 5100 x 3300 pixel.",
           },
+          {
+            question: "Quali DPI usare per schermi e web?",
+            answer:
+              "Usa 96 DPI per il web e il CSS, perché il CSS definisce 96 px per pollice. Alcuni strumenti di grafica e software meno recenti usano 72 DPI come standard.",
+          },
+          {
+            question: "Quanti pixel misura una pagina US Letter a 300 PPI?",
+            answer:
+              "US Letter misura 8,5 × 11 pollici, cioè 2550 × 3300 px a 300 PPI.",
+          },
         ],
       } as HubText,
       // Content: Content/Chart Page Content.docx
@@ -1167,29 +1299,9 @@ export const it: Messages = {
               "Dividi il numero di pixel per i DPI. Ad esempio, {#1200} px a 300 DPI sono {#1200} ÷ 300 = 4 pollici.",
           },
           {
-            question: "Quali DPI usare per schermi e web?",
-            answer:
-              "Usa 96 DPI per il web e il CSS, perché il CSS definisce 96 px per pollice. Alcuni strumenti di grafica e software meno recenti usano 72 DPI come standard.",
-          },
-          {
-            question: "Quali DPI usare per la stampa?",
-            answer:
-              "300 DPI è lo standard per stampe nitide e di alta qualità. 150 DPI spesso bastano per poster e striscioni di grandi dimensioni visti da lontano.",
-          },
-          {
-            question: "Quanti pixel misura una pagina US Letter a 300 DPI?",
-            answer:
-              "US Letter misura {#8.5} × 11 pollici, cioè {#2550} × {#3300} px a 300 DPI.",
-          },
-          {
             question: "Perché alcuni risultati hanno decimali?",
             answer:
               "Alcune conversioni non danno numeri interi, come 1/8 di pollice a 150 DPI, che corrisponde a {#18.75} px. I pixel sono unità intere, quindi il risultato di solito viene arrotondato al pixel più vicino (19 px).",
-          },
-          {
-            question: "Cambiare i DPI cambia il numero di pixel di un’immagine?",
-            answer:
-              "No. I DPI indicano solo quanti pixel vengono stampati per pollice, quindi cambiano la dimensione di stampa. Le dimensioni in pixel dell’immagine restano invariate, a meno che non la ricampioni.",
           },
         ],
       }),

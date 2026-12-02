@@ -12,7 +12,13 @@ import { chipClass, labelClass } from "../ui";
 /** Compact calculator for topic pages. Inches → pixels, or pixels → inches when mode is "px". */
 export default function HubCalculator({ config }: { config: CalcConfig }) {
   const { t: all, f, href } = useI18n();
-  const t = all.hubCalc;
+  // Pages with `ppi` set label the resolution "PPI" instead of "DPI" in every language.
+  const label = config.ppi ? "PPI" : "DPI";
+  const t = config.ppi
+    ? (Object.fromEntries(
+        Object.entries(all.hubCalc).map(([k, v]) => [k, v.replace(/DPI/g, "PPI")]),
+      ) as typeof all.hubCalc)
+    : all.hubCalc;
   const uid = useId();
   const reverse = config.mode === "px";
   const unit = reverse ? "px" : "in";
@@ -148,7 +154,7 @@ export default function HubCalculator({ config }: { config: CalcConfig }) {
               aria-pressed={dpi === d}
               className={chipClass(dpi === d, "sm")}
             >
-              {d} DPI
+              {d} {label}
             </button>
           ))}
 
@@ -180,7 +186,7 @@ export default function HubCalculator({ config }: { config: CalcConfig }) {
               aria-describedby={customInvalid ? `${uid}-custom-dpi-error` : undefined}
               className="w-14 bg-transparent text-end text-[11px] font-bold tracking-normal normal-case tabular-nums placeholder:font-normal placeholder:text-ink-muted/70 focus:outline-none"
             />
-            <span aria-hidden="true">DPI</span>
+            <span aria-hidden="true">{label}</span>
           </div>
         </div>
         {customInvalid && (
