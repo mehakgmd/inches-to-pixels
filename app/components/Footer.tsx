@@ -19,7 +19,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-5">
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link href={localePath(locale, "/")} className="inline-flex items-center gap-3" aria-label={ui.nav.homeAria}>
               <span
                 aria-hidden="true"
@@ -46,9 +46,10 @@ export default function Footer({ locale }: { locale: Locale }) {
           </div>
 
           {/* Pages */}
-          <nav aria-label={t.pages} className="lg:col-span-3">
+          <nav aria-label={t.pages} className="lg:col-span-4">
             <p className={headingClass}>{t.pages}</p>
-            <ul className="mt-4 space-y-2.5">
+            {/* Two columns, like the language list beside it */}
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
               {PAGE_KEYS.map((key) => {
                 const Icon = PAGE_ICONS[key];
                 return (
