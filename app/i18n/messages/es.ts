@@ -64,12 +64,14 @@ export const es: Messages = {
       sending: "Enviando…",
       sent: "¡Gracias! Tu mensaje se ha enviado. Te responderemos a {email}.",
       failed: "Lo sentimos, ahora mismo no se pudo enviar tu mensaje. Escríbenos directamente a",
+      rateLimited:
+        "Has enviado varios mensajes en poco tiempo. Espera unos minutos y vuelve a intentarlo, o escríbenos a",
       invalidName: "Introduce tu nombre.",
       invalidEmail: "Introduce un correo electrónico válido.",
       invalidMessage: "Escribe un mensaje de al menos 10 caracteres.",
       privacyNote: "Usamos tu nombre y tu correo solo para responderte. Consulta nuestra",
     },
-    faq: { eyebrow: "Preguntas frecuentes", title: "RESPUESTAS DE", highlight: "EXPERTOS" },
+    faq: { eyebrow: "FAQ", title: "Preguntas", highlight: "frecuentes" },
     hero: {
       badge: "El arte de la escala digital",
       badgeRule: "1 PULG = 96 PX",
@@ -133,8 +135,8 @@ export const es: Messages = {
     },
     visual: {
       eyebrow: "Vista en tiempo real",
-      title: "EL VISOR",
-      highlight: "ARQUITECTÓNICO",
+      title: "Vista previa en vivo de",
+      highlight: "pulgadas a píxeles",
       description:
         "Observa cómo la escala física en pulgadas se traduce en estructuras de píxeles digitales en vivo. Alterna entre el dibujo de precisión, la lupa de píxeles de joyero y la exposición de galería.",
       modeAria: "Modo de vista previa",
@@ -155,8 +157,8 @@ export const es: Messages = {
     },
     slides: {
       eyebrow: "Clase magistral visual y diapositivas",
-      title: "PULGADAS A PÍXELES",
-      highlight: "VISUALES Y DIAPOSITIVAS",
+      title: "Guía visual de",
+      highlight: "pulgadas a píxeles",
       description:
         "Una exploración visual interactiva de la física de pulgadas a píxeles, los estándares del W3C, la geometría de subpíxeles Retina y las escalas de impresión de lujo.",
       carouselAria: "Diapositivas de pulgadas a píxeles",
@@ -295,8 +297,8 @@ export const es: Messages = {
     },
     presets: {
       eyebrow: "Índice de dimensiones seleccionadas",
-      title: "LA MATRIZ DE",
-      highlight: "DIMENSIONES",
+      title: "Tamaños populares de",
+      highlight: "impresión y pantalla",
       description:
         "Un compendio de dimensiones de referencia para enmarcado de museo, papelería editorial, pantallas insignia y recursos digitales.",
       filterAria: "Filtrar tamaños por categoría",
@@ -1423,6 +1425,8 @@ export const es: Messages = {
         description:
           "Tabla de pulgadas a píxeles de 1/8 de pulgada a 96 pulgadas a 72, 96, 150 y 300 DPI, con conversiones comunes y la fórmula Píxeles = Pulgadas × DPI.",
         answer: "Fórmula: Píxeles = Pulgadas × DPI",
+        intro:
+          "Esta tabla convierte longitudes de 1/8 de pulgada a 96 pulgadas en píxeles a 72, 96, 150 y 300 DPI. Aquí, DPI significa la resolución de la imagen en píxeles por pulgada (PPI). Busca tu longitud en la primera columna y lee el valor en la columna de tu resolución, o usa el conversor de abajo para cualquier otro valor.",
         chart: {
           heading: "Tabla de pulgadas a píxeles a 72, 96, 150 y 300 DPI",
           caption: "Tabla de conversión de pulgadas a píxeles a 72, 96, 150 y 300 DPI",

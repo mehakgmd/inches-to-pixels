@@ -1,12 +1,23 @@
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from "../i18n/config";
-import { INFO_KEYS, INFO_PATH, PAGE_KEYS, PAGE_PATH, SITEMAP_PATH } from "../lib/hubs";
+import {
+  INFO_KEYS,
+  INFO_PATH,
+  INFO_UPDATED,
+  PAGE_KEYS,
+  PAGE_PATH,
+  PAGE_UPDATED,
+  SITEMAP_PATH,
+  SITEMAP_UPDATED,
+} from "../lib/hubs";
 import { SITE_URL } from "../lib/site";
 
-/** Date shown as <lastmod> for every page (YYYY-MM-DD). Update it when you publish content changes. */
-const LAST_MODIFIED = "2026-12-01";
-
-/** Every page, as its English path, in sitemap order. */
-const PATHS = [...PAGE_KEYS.map((k) => PAGE_PATH[k]), ...INFO_KEYS.map((k) => INFO_PATH[k]), SITEMAP_PATH];
+/** Every page, as its English path, with the date its content last changed (<lastmod>), in sitemap order. */
+const LAST_MODIFIED = new Map<string, string>([
+  ...PAGE_KEYS.map((k): [string, string] => [PAGE_PATH[k], PAGE_UPDATED[k]]),
+  ...INFO_KEYS.map((k): [string, string] => [INFO_PATH[k], INFO_UPDATED[k]]),
+  [SITEMAP_PATH, SITEMAP_UPDATED],
+]);
+const PATHS = [...LAST_MODIFIED.keys()];
 
 /** English homepage 1.0, other homepages and English pages 0.8, pages inside the other languages 0.64. */
 function priority(locale: Locale, path: string): string {
@@ -24,7 +35,7 @@ function urlBlock(locale: Locale, path: string): string {
   return [
     "  <url>",
     `    <loc>${escape(`${SITE_URL}${localePath(locale, path)}`)}</loc>`,
-    `    <lastmod>${LAST_MODIFIED}T00:00:00+00:00</lastmod>`,
+    `    <lastmod>${LAST_MODIFIED.get(path)}T00:00:00+00:00</lastmod>`,
     `    <priority>${priority(locale, path)}</priority>`,
     "  </url>",
   ].join("\n");

@@ -1,17 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import {
-  ArrowLeftRight,
-  ArrowRightLeft,
-  Check,
-  Code,
-  Copy,
-  Lock,
-  Maximize2,
-  Sparkles,
-  Unlock,
-} from "lucide-react";
+import { ArrowLeftRight, ArrowRightLeft, Check, Code, Copy, Lock, Maximize2, Sparkles, Unlock } from "lucide-react";
 import confetti from "canvas-confetti";
 import { MAX_DPI, aspectRatioLabel, dpiQuality, parsePositive, toPixels, trimNumber } from "../lib/units";
 import { chipClass, labelClass } from "./ui";
@@ -76,7 +66,19 @@ interface NumberFieldProps {
   error: string;
 }
 
-function NumberField({ id, label, unit, value, invalid, large, accent, onChange, onFocus, onBlur, error }: NumberFieldProps) {
+function NumberField({
+  id,
+  label,
+  unit,
+  value,
+  invalid,
+  large,
+  accent,
+  onChange,
+  onFocus,
+  onBlur,
+  error,
+}: NumberFieldProps) {
   const errorId = `${id}-error`;
   return (
     <div>
@@ -291,7 +293,11 @@ export default function InchesConverter({
             {t.tabLength}
           </p>
         ) : (
-          <div role="tablist" aria-label={t.modeAria} className="flex rounded-xl border border-brand-400/25 bg-surface p-1">
+          <div
+            role="tablist"
+            aria-label={t.modeAria}
+            className="flex rounded-xl border border-brand-400/25 bg-surface p-1"
+          >
             <button
               type="button"
               role="tab"
@@ -362,7 +368,9 @@ export default function InchesConverter({
             id={`${ids.dpi}-hint`}
             className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
               // The quality label is hidden on phones; an invalid-DPI message always shows.
-              isInvalid("dpi") ? "border-red-400/40 bg-red-500/10 text-red-600" : `hidden sm:inline ${TONE_CLASS[quality.tone]}`
+              isInvalid("dpi")
+                ? "border-red-400/40 bg-red-500/10 text-red-600"
+                : `hidden sm:inline ${TONE_CLASS[quality.tone]}`
             }`}
           >
             {isInvalid("dpi") ? fill(t.dpiRange, { max: f.int(MAX_DPI) }) : all.common.quality[quality.key]}

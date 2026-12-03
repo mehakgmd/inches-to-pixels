@@ -64,12 +64,14 @@ export const de: Messages = {
       sending: "Wird gesendet…",
       sent: "Vielen Dank! Ihre Nachricht wurde gesendet. Wir antworten an {email}.",
       failed: "Leider konnte Ihre Nachricht gerade nicht gesendet werden. Bitte schreiben Sie uns direkt an",
+      rateLimited:
+        "Sie haben in kurzer Zeit mehrere Nachrichten gesendet. Bitte warten Sie einige Minuten und versuchen Sie es erneut, oder schreiben Sie uns an",
       invalidName: "Bitte geben Sie Ihren Namen ein.",
       invalidEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
       invalidMessage: "Bitte schreiben Sie eine Nachricht mit mindestens 10 Zeichen.",
       privacyNote: "Wir verwenden Ihren Namen und Ihre E-Mail-Adresse nur, um Ihnen zu antworten. Siehe unsere",
     },
-    faq: { eyebrow: "Häufige Fragen", title: "EXPERTEN-", highlight: "ANTWORTEN" },
+    faq: { eyebrow: "FAQ", title: "Häufige", highlight: "Fragen" },
     hero: {
       badge: "Die Kunst des digitalen Maßstabs",
       badgeRule: "1 ZOLL = 96 PX",
@@ -133,8 +135,8 @@ export const de: Messages = {
     },
     visual: {
       eyebrow: "Echtzeitansicht",
-      title: "DER ARCHITEKTONISCHE",
-      highlight: "VIEWPORT",
+      title: "Live-Vorschau:",
+      highlight: "Zoll in Pixel",
       description:
         "Sehen Sie, wie physische Zollmaße live zu digitalen Pixelstrukturen werden. Wechseln Sie zwischen Präzisionszeichnung, Juwelierlupe für Pixel und Galerieansicht.",
       modeAria: "Vorschaumodus",
@@ -155,8 +157,8 @@ export const de: Messages = {
     },
     slides: {
       eyebrow: "Visuelle Masterclass & Foliensatz",
-      title: "ZOLL IN PIXEL:",
-      highlight: "VISUALS & FOLIEN",
+      title: "Zoll in Pixel:",
+      highlight: "visueller Leitfaden",
       description:
         "Eine interaktive visuelle Reise durch die Umrechnung von Zoll in Raster, W3C-Standards, Retina-Subpixel-Geometrie und hochwertige Druckformate.",
       carouselAria: "Folien zu Zoll in Pixel",
@@ -295,8 +297,8 @@ export const de: Messages = {
     },
     presets: {
       eyebrow: "Ausgewählter Formatindex",
-      title: "DIE FORMAT-",
-      highlight: "MATRIX",
+      title: "Beliebte Formate",
+      highlight: "für Druck und Bildschirm",
       description:
         "Eine Sammlung von Referenzformaten für Museumsrahmung, Geschäftsdrucksachen, Flaggschiff-Displays und digitale Inhalte.",
       filterAria: "Formate nach Kategorie filtern",
@@ -1423,6 +1425,8 @@ export const de: Messages = {
         description:
           "Tabelle Zoll in Pixel von 1/8 Zoll bis 96 Zoll bei 72, 96, 150 und 300 DPI, mit gängigen Umrechnungen und der Formel Pixel = Zoll × DPI.",
         answer: "Formel: Pixel = Zoll × DPI",
+        intro:
+          "Diese Tabelle rechnet Längen von 1/8 Zoll bis 96 Zoll in Pixel bei 72, 96, 150 und 300 DPI um. DPI steht hier für die Bildauflösung in Pixeln pro Zoll (PPI). Suchen Sie Ihre Länge in der ersten Spalte und lesen Sie den Wert in der Spalte Ihrer Auflösung ab, oder nutzen Sie den Umrechner unten für jeden anderen Wert.",
         chart: {
           heading: "Zoll in Pixel bei 72, 96, 150 und 300 DPI",
           caption: "Umrechnungstabelle Zoll in Pixel bei 72, 96, 150 und 300 DPI",

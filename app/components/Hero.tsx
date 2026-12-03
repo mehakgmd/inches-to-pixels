@@ -68,7 +68,11 @@ export default function Hero({ currentDpi, onDpiSelect, intro, children }: HeroP
             {h.shelfTitle}
           </h2>
 
-          <div role="group" aria-labelledby="dpi-shelf" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+          <div
+            role="group"
+            aria-labelledby="dpi-shelf"
+            className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
+          >
             {DPI_PRESETS.map((dpi, i) => {
               const isSelected = currentDpi === dpi;
               const meta = PRESET_META[dpi];
@@ -115,7 +119,9 @@ export default function Hero({ currentDpi, onDpiSelect, intro, children }: HeroP
             <div key={eq.label} className="p-3 text-center">
               <dt className="text-[11px] font-bold tracking-widest text-ink-muted uppercase">{eq.label}</dt>
               <dd className="mt-1 tabular-nums text-sm font-bold text-brand-700">
-                <span dir="ltr" className="inline-block">{eq.value}</span>{" "}
+                <span dir="ltr" className="inline-block">
+                  {eq.value}
+                </span>{" "}
                 <span className="text-xs font-normal text-ink-muted">({eq.note})</span>
               </dd>
             </div>

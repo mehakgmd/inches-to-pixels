@@ -6,12 +6,16 @@ import Footer from "../components/Footer";
 import { I18nProvider } from "../i18n/client";
 import { LOCALES, LOCALE_INFO, isLocale } from "../i18n/config";
 import { getMessages } from "../i18n/messages";
+import { SHARE_IMAGE, siteJsonLd } from "../lib/seo";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
+import JsonLd from "../components/JsonLd";
 import { ALLOW_INDEXING, BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SITE_NAME, SITE_URL } from "../lib/site";
 
+// Only the Latin file is preloaded. The stylesheet still lists every subset, so the browser fetches the
+// Cyrillic and extended-Latin files by unicode-range only on pages that use those letters (Russian, Swedish…).
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -24,7 +28,11 @@ const arabic = Noto_Sans_Arabic({
 });
 
 const robots: Metadata["robots"] = ALLOW_INDEXING
-  ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+  ? {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    }
   : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } };
 
 /** Every language is built ahead of time. */
@@ -53,8 +61,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: meta.siteTitle,
       description: meta.siteDescription,
       locale: LOCALE_INFO[lang].og,
+      images: [SHARE_IMAGE],
     },
-    twitter: { card: "summary", title: meta.siteTitle, description: meta.siteDescription },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.siteTitle,
+      description: meta.siteDescription,
+      images: [SHARE_IMAGE],
+    },
     robots,
     // Search engine ownership tags, on every page: Google Search Console and Bing Webmaster Tools
     verification: {
@@ -77,13 +91,22 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     // The theme script sets class="dark" before React loads, so <html> differs from the server markup on purpose.
-    <html lang={lang} dir={LOCALE_INFO[lang].dir} className={`${inter.variable} ${arabic.variable}`} suppressHydrationWarning>
+    <html
+      lang={lang}
+      dir={LOCALE_INFO[lang].dir}
+      className={`${inter.variable} ${arabic.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased selection:bg-brand-200 selection:text-ink">
+        <JsonLd data={siteJsonLd(lang)} />
         <I18nProvider locale={lang} ui={messages.ui}>
-          <div id="top" className="relative min-h-screen overflow-x-clip bg-gradient-to-b from-canvas to-canvas-end text-ink">
+          <div
+            id="top"
+            className="relative min-h-screen overflow-x-clip bg-gradient-to-b from-canvas to-canvas-end text-ink"
+          >
             {/* Animated background: two light color fields drifting behind the content */}
             <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
               <div className="bg-orb bg-orb-violet motion-safe:animate-orb-a" />

@@ -30,11 +30,7 @@ export default function LinkedText({ text, locale }: { text: string; locale: Loc
         const path = PATHS[key];
         if (!path) return <Fragment key={i}>{words}</Fragment>;
         return (
-          <Link
-            key={i}
-            href={localePath(locale, path)}
-            className={linkClass}
-          >
+          <Link key={i} href={localePath(locale, path)} className={linkClass}>
             {words}
           </Link>
         );

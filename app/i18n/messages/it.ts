@@ -64,12 +64,14 @@ export const it: Messages = {
       sending: "Invio in corso…",
       sent: "Grazie! Il tuo messaggio è stato inviato. Ti risponderemo a {email}.",
       failed: "Spiacenti, al momento non è stato possibile inviare il messaggio. Scrivici direttamente a",
+      rateLimited:
+        "Hai inviato diversi messaggi in poco tempo. Attendi qualche minuto e riprova, oppure scrivici a",
       invalidName: "Inserisci il tuo nome.",
       invalidEmail: "Inserisci un indirizzo email valido.",
       invalidMessage: "Scrivi un messaggio di almeno 10 caratteri.",
       privacyNote: "Usiamo nome ed email solo per risponderti. Leggi la nostra",
     },
-    faq: { eyebrow: "Domande frequenti", title: "RISPOSTE", highlight: "ESPERTE" },
+    faq: { eyebrow: "FAQ", title: "Domande", highlight: "frequenti" },
     hero: {
       badge: "L’arte della scala digitale",
       badgeRule: "1 POLL = 96 PX",
@@ -133,8 +135,8 @@ export const it: Messages = {
     },
     visual: {
       eyebrow: "Vista in tempo reale",
-      title: "IL VIEWPORT",
-      highlight: "ARCHITETTONICO",
+      title: "Anteprima dal vivo",
+      highlight: "da pollici a pixel",
       description:
         "Guarda la scala fisica in pollici trasformarsi in strutture di pixel digitali dal vivo. Passa dal disegno di precisione alla lente da gioielliere fino all’esposizione in galleria.",
       modeAria: "Modalità di anteprima",
@@ -155,8 +157,8 @@ export const it: Messages = {
     },
     slides: {
       eyebrow: "Masterclass visiva e slide",
-      title: "DA POLLICI A PIXEL:",
-      highlight: "IMMAGINI E SLIDE",
+      title: "Da pollici a pixel:",
+      highlight: "guida visiva",
       description:
         "Un’esplorazione visiva interattiva del passaggio da pollici a pixel, degli standard W3C, della geometria dei subpixel Retina e dei formati di stampa di pregio.",
       carouselAria: "Slide da pollici a pixel",
@@ -295,8 +297,8 @@ export const it: Messages = {
     },
     presets: {
       eyebrow: "Indice di formati selezionati",
-      title: "LA MATRICE DEI",
-      highlight: "FORMATI",
+      title: "Formati comuni",
+      highlight: "per stampa e schermo",
       description:
         "Una raccolta di formati di riferimento per cornici museali, cancelleria editoriale, display di punta e risorse digitali.",
       filterAria: "Filtra i formati per categoria",
@@ -1423,6 +1425,8 @@ export const it: Messages = {
         description:
           "Tabella da pollici a pixel da 1/8 di pollice a 96 pollici a 72, 96, 150 e 300 DPI, con le conversioni più comuni e la formula Pixel = Pollici × DPI.",
         answer: "Formula: Pixel = Pollici × DPI",
+        intro:
+          "Questa tabella converte lunghezze da 1/8 di pollice a 96 pollici in pixel a 72, 96, 150 e 300 DPI. Qui DPI indica la risoluzione dell’immagine in pixel per pollice (PPI). Trova la tua lunghezza nella prima colonna e leggi il valore nella colonna della tua risoluzione, oppure usa il convertitore qui sotto per qualsiasi altro valore.",
         chart: {
           heading: "Pollici in pixel a 72, 96, 150 e 300 DPI",
           caption: "Tabella di conversione da pollici a pixel a 72, 96, 150 e 300 DPI",

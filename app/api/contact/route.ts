@@ -20,6 +20,38 @@ const EMAIL_PATTERN = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
 type Field = "name" | "email" | "message";
 
+/**
+ * Rate limit: at most RATE_LIMIT.max messages per visitor (IP address) in RATE_LIMIT.windowMs.
+ * Kept in server memory, so it resets on restart and each server instance counts on its own. That is enough
+ * to stop one visitor or script from flooding the inbox; addresses are forgotten when their window ends.
+ */
+const RATE_LIMIT = { max: 5, windowMs: 10 * 60 * 1000 };
+const recentSends = new Map<string, number[]>();
+
+/** Visitor IP as reported by the hosting proxy. */
+function clientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+/** Records a send for this IP and returns false once it is over the limit. */
+function allowSend(ip: string, now = Date.now()): boolean {
+  // Drop addresses whose window has ended, so the map stays small.
+  for (const [key, times] of recentSends) {
+    if (times[times.length - 1] <= now - RATE_LIMIT.windowMs) recentSends.delete(key);
+  }
+  const times = (recentSends.get(ip) ?? []).filter((t) => t > now - RATE_LIMIT.windowMs);
+  if (times.length >= RATE_LIMIT.max) {
+    recentSends.set(ip, times);
+    return false;
+  }
+  times.push(now);
+  recentSends.set(ip, times);
+  return true;
+}
+
+let warnedAboutSender = false;
+
 function clean(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
@@ -52,8 +84,22 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return Response.json({ error: "not_configured" }, { status: 503 });
 
+  if (!allowSend(clientIp(request))) {
+    return Response.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(RATE_LIMIT.windowMs / 1000) } },
+    );
+  }
+
   const to = process.env.CONTACT_TO_EMAIL || FORM_RECIPIENT;
   const from = process.env.CONTACT_FROM_EMAIL || `${SITE_NAME} <onboarding@resend.dev>`;
+  if (!process.env.CONTACT_FROM_EMAIL && !warnedAboutSender) {
+    warnedAboutSender = true;
+    console.warn(
+      "Contact form: CONTACT_FROM_EMAIL is not set, so mail is sent from Resend's test sender (onboarding@resend.dev), " +
+        "which only delivers to the Resend account owner's address. Verify the domain in Resend and set CONTACT_FROM_EMAIL.",
+    );
+  }
 
   try {
     const res = await fetch("https://api.resend.com/emails", {

@@ -84,6 +84,8 @@ export interface ChartText {
   seoTitle: string;
   description: string;
   answer: string;
+  /** Paragraph under the formula: what the chart covers, that DPI here means image PPI, and how to read it. */
+  intro: string;
   chart: {
     heading: string;
     caption: string;
@@ -115,6 +117,7 @@ export function chartHub(locale: Locale, t: ChartText): HubText {
     seoTitle: t.seoTitle,
     description: t.description,
     answer: t.answer,
+    introNotes: [t.intro],
     sections: [
       {
         heading: t.chart.heading,

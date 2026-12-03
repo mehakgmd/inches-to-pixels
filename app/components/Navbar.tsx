@@ -2,18 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  BookOpen,
-  Check,
-  Compass,
-  GraduationCap,
-  HelpCircle,
-  Layers,
-  Menu,
-  Share2,
-  Sliders,
-  X,
-} from "lucide-react";
+import { BookOpen, Check, Compass, GraduationCap, HelpCircle, Layers, Menu, Share2, Sliders, X } from "lucide-react";
 import { useI18n } from "../i18n/client";
 import { INFO_KEYS, INFO_PATH, PAGE_KEYS, PAGE_PATH } from "../lib/hubs";
 import { INFO_ICONS, PAGE_ICONS } from "./hub/icons";
@@ -46,9 +35,7 @@ export default function Navbar() {
 
   // Highlight the link for the section currently in view.
   useEffect(() => {
-    const sections = LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
+    const sections = LINKS.map((l) => document.getElementById(l.id)).filter((el): el is HTMLElement => el !== null);
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting);
@@ -113,10 +100,16 @@ export default function Navbar() {
           </span>
           <span className="min-w-0">
             {/* Brand name stays in English in every language */}
-            <span dir="ltr" lang="en" className="block truncate font-display text-base font-bold tracking-wider text-ink sm:text-lg">
+            <span
+              dir="ltr"
+              lang="en"
+              className="block truncate font-display text-base font-bold tracking-wider text-ink sm:text-lg"
+            >
               INCHES TO <span className="brand-text-gradient">PIXEL</span>
             </span>
-            <span className="hidden tabular-nums text-[11px] tracking-wider text-ink-muted lg:block">{t.nav.brandSub}</span>
+            <span className="hidden tabular-nums text-[11px] tracking-wider text-ink-muted lg:block">
+              {t.nav.brandSub}
+            </span>
           </span>
         </Link>
 
@@ -173,7 +166,10 @@ export default function Navbar() {
 
       {/* Menu for small and medium screens */}
       {menuOpen && (
-        <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-brand-400/15 bg-canvas/95 xl:hidden">
+        <div
+          id="mobile-menu"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-brand-400/15 bg-canvas/95 xl:hidden"
+        >
           <nav aria-label={t.nav.pagesAria} className="mx-auto max-w-7xl px-4 pt-4">
             <p className="mb-2 text-[11px] font-semibold tracking-widest text-ink-muted uppercase">{t.nav.pages}</p>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -224,7 +220,9 @@ export default function Navbar() {
 
           {isHome && (
             <nav aria-label={t.nav.onThisPage} className="mx-auto max-w-7xl px-4 pt-4">
-              <p className="mb-2 text-[11px] font-semibold tracking-widest text-ink-muted uppercase">{t.nav.onThisPage}</p>
+              <p className="mb-2 text-[11px] font-semibold tracking-widest text-ink-muted uppercase">
+                {t.nav.onThisPage}
+              </p>
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {LINKS.map((link) => (
                   <li key={link.id}>

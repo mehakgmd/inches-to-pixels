@@ -37,7 +37,10 @@ export function DataTable({ table, caption }: { table: Table; caption: string })
         <tbody>
           {table.rows.map((row) => (
             <tr key={row.label} className="border-t border-line">
-              <th scope="row" className="sticky start-0 bg-white px-3 py-2 text-start font-semibold whitespace-nowrap text-ink">
+              <th
+                scope="row"
+                className="sticky start-0 bg-white px-3 py-2 text-start font-semibold whitespace-nowrap text-ink"
+              >
                 {row.label}
               </th>
               {row.cells.map((cell, i) => (
@@ -108,8 +111,15 @@ export function RelatedLinks({ locale, current }: { locale: Locale; current: Hub
 /** White card wrapper used for every content section on topic pages. */
 export function SectionCard({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="luxury-card scroll-mt-24 rounded-3xl p-5 sm:p-7">
-      <h2 id={id ? `${id}-title` : undefined} className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
+    <section
+      id={id}
+      aria-labelledby={id ? `${id}-title` : undefined}
+      className="luxury-card scroll-mt-24 rounded-3xl p-5 sm:p-7"
+    >
+      <h2
+        id={id ? `${id}-title` : undefined}
+        className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl"
+      >
         {title}
       </h2>
       {children}

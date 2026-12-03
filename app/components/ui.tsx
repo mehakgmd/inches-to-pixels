@@ -17,10 +17,7 @@ export function SectionHeader({ id, icon: Icon, eyebrow, title, highlight, descr
         <Icon className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
         {eyebrow}
       </div>
-      <h2
-        id={id}
-        className="mt-3 font-display text-2xl font-bold tracking-tight text-balance text-ink sm:text-4xl"
-      >
+      <h2 id={id} className="mt-3 font-display text-2xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
         {title} <span className="brand-text-gradient">{highlight}</span>
       </h2>
       {description && (

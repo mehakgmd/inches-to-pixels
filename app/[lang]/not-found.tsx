@@ -22,18 +22,29 @@ export default function NotFound() {
       <Navbar />
       <main className="relative">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-radial-aurora opacity-70" />
-        <section aria-labelledby="not-found-title" className="relative mx-auto max-w-3xl px-4 pt-14 pb-10 text-center sm:px-6 sm:pt-20">
+        <section
+          aria-labelledby="not-found-title"
+          className="relative mx-auto max-w-3xl px-4 pt-14 pb-10 text-center sm:px-6 sm:pt-20"
+        >
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-surface-sunken px-3.5 py-1 text-[11px] font-semibold tracking-widest text-brand-700 uppercase">
             <SearchX className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
             {nf.eyebrow}
           </div>
-          <p aria-hidden="true" className="mt-4 font-display text-8xl leading-none font-extrabold tracking-tight sm:text-9xl">
+          <p
+            aria-hidden="true"
+            className="mt-4 font-display text-8xl leading-none font-extrabold tracking-tight sm:text-9xl"
+          >
             <span className="brand-text-gradient">404</span>
           </p>
-          <h1 id="not-found-title" className="mt-5 font-display text-2xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
+          <h1
+            id="not-found-title"
+            className="mt-5 font-display text-2xl font-bold tracking-tight text-balance text-ink sm:text-4xl"
+          >
             {nf.heading}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-pretty text-ink-soft sm:text-base">{nf.body}</p>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-pretty text-ink-soft sm:text-base">
+            {nf.body}
+          </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link

@@ -64,12 +64,14 @@ export const fr: Messages = {
       sending: "Envoi…",
       sent: "Merci ! Votre message a bien été envoyé. Nous vous répondrons à {email}.",
       failed: "Désolé, votre message n’a pas pu être envoyé pour le moment. Écrivez-nous directement à",
+      rateLimited:
+        "Vous avez envoyé plusieurs messages en peu de temps. Patientez quelques minutes et réessayez, ou écrivez-nous à",
       invalidName: "Veuillez saisir votre nom.",
       invalidEmail: "Veuillez saisir une adresse e-mail valide.",
       invalidMessage: "Veuillez écrire un message d’au moins 10 caractères.",
       privacyNote: "Nous utilisons votre nom et votre e-mail uniquement pour vous répondre. Voir notre",
     },
-    faq: { eyebrow: "Questions fréquentes", title: "CONSEILS", highlight: "D’EXPERT" },
+    faq: { eyebrow: "FAQ", title: "Questions", highlight: "fréquentes" },
     hero: {
       badge: "L’art de l’échelle numérique",
       badgeRule: "1 PO = 96 PX",
@@ -133,8 +135,8 @@ export const fr: Messages = {
     },
     visual: {
       eyebrow: "Vue en temps réel",
-      title: "LA FENÊTRE",
-      highlight: "ARCHITECTURALE",
+      title: "Aperçu en direct",
+      highlight: "des pouces en pixels",
       description:
         "Voyez l’échelle physique en pouces se transformer en structures de pixels numériques en direct. Passez du dessin de précision à la loupe de joaillier, puis à l’exposition en galerie.",
       modeAria: "Mode d’aperçu",
@@ -155,8 +157,8 @@ export const fr: Messages = {
     },
     slides: {
       eyebrow: "Masterclass visuelle et diaporama",
-      title: "POUCES EN PIXELS :",
-      highlight: "VISUELS ET DIAPOS",
+      title: "Pouces en pixels :",
+      highlight: "guide visuel",
       description:
         "Une exploration visuelle interactive du passage des pouces aux pixels, des standards du W3C, de la géométrie des sous-pixels Retina et des formats d’impression haut de gamme.",
       carouselAria: "Diapositives pouces en pixels",
@@ -295,8 +297,8 @@ export const fr: Messages = {
     },
     presets: {
       eyebrow: "Index de formats choisis",
-      title: "LA MATRICE DES",
-      highlight: "FORMATS",
+      title: "Formats populaires",
+      highlight: "pour l’impression et l’écran",
       description:
         "Un recueil de formats de référence pour l’encadrement muséal, la papeterie éditoriale, les écrans phares et les supports numériques.",
       filterAria: "Filtrer les formats par catégorie",
@@ -1423,6 +1425,8 @@ export const fr: Messages = {
         description:
           "Tableau des pouces en pixels de 1/8 de pouce à 96 pouces à 72, 96, 150 et 300 DPI, avec les conversions courantes et la formule Pixels = Pouces × DPI.",
         answer: "Formule : Pixels = Pouces × DPI",
+        intro:
+          "Ce tableau convertit des longueurs de 1/8 de pouce à 96 pouces en pixels à 72, 96, 150 et 300 DPI. Ici, DPI désigne la résolution de l’image en pixels par pouce (PPI). Repérez votre longueur dans la première colonne et lisez la valeur dans la colonne de votre résolution, ou utilisez le convertisseur ci-dessous pour toute autre valeur.",
         chart: {
           heading: "Pouces en pixels à 72, 96, 150 et 300 DPI",
           caption: "Tableau de conversion des pouces en pixels à 72, 96, 150 et 300 DPI",

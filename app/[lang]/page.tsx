@@ -4,21 +4,18 @@ import Studio from "../components/Studio";
 import DpiGuideSection from "../components/DpiGuideSection";
 import FaqSection from "../components/FaqSection";
 import HomeTopics, { HomeBrowse } from "../components/hub/HomeTopics";
-import { LOCALE_INFO, isLocale, localePath } from "../i18n/config";
+import { isLocale, localePath } from "../i18n/config";
 import { getMessages } from "../i18n/messages";
 import { SITE_NAME, SITE_URL } from "../lib/site";
-import { alternates, faqJsonLd, serializeJsonLd } from "../lib/seo";
+import { PAGE_UPDATED } from "../lib/hubs";
+import { faqJsonLd, pageMetadata } from "../lib/seo";
+import JsonLd from "../components/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { meta } = getMessages(lang).content;
-  const links = alternates(lang, "/");
-  return {
-    title: { absolute: meta.siteTitle },
-    alternates: links,
-    openGraph: { locale: LOCALE_INFO[lang].og, ...(SITE_URL ? { url: localePath(lang, "/") } : {}) },
-  };
+  return pageMetadata(lang, "/", { title: meta.siteTitle, description: meta.siteDescription, absolute: true });
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -27,24 +24,30 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { content } = getMessages(lang);
   const home = content.home;
 
-  // Structured data so search engines understand the page is a free web tool.
+  // Structured data so search engines understand the page is a free web tool, in this language.
+  const url = `${SITE_URL}${localePath(lang, "/")}`;
   const appJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": `${url}#app`,
     name: SITE_NAME,
+    url,
     description: content.meta.siteDescription,
     inLanguage: lang,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    ...(SITE_URL ? { url: SITE_URL } : {}),
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    dateModified: PAGE_UPDATED.home,
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(appJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(home.faqs)) }} />
+      <JsonLd data={appJsonLd} />
+      <JsonLd data={faqJsonLd(home.faqs)} />
       <a
         href="#converter"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:rounded-lg focus:bg-brand-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink"

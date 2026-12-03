@@ -4,9 +4,27 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Check, ChevronDown, Globe } from "lucide-react";
+import { DE, ES, FR, ID, IT, PT, RU, SA, SE, US } from "country-flag-icons/react/3x2";
 import { useI18n } from "../i18n/client";
 import { footerHeadingClass } from "./ui";
-import { LOCALES, LOCALE_INFO, localePath, splitLocale } from "../i18n/config";
+import { LOCALES, LOCALE_INFO, localePath, splitLocale, type Locale } from "../i18n/config";
+
+/**
+ * Flag shown next to each language in the navbar menu (SVG, because Windows does not draw flag emoji).
+ * Each language uses the country its formatting follows: US English, Spain, Portugal, Saudi Arabia for Arabic.
+ */
+const FLAGS: Record<Locale, typeof US> = {
+  en: US,
+  es: ES,
+  ru: RU,
+  fr: FR,
+  de: DE,
+  it: IT,
+  pt: PT,
+  id: ID,
+  ar: SA,
+  sv: SE,
+};
 
 /** The current page's English path, so a language link opens the same page in that language. */
 export function useEnglishPath(): string {
@@ -63,6 +81,7 @@ export default function LanguageMenu() {
         >
           {LOCALES.map((l) => {
             const active = l === locale;
+            const Flag = FLAGS[l];
             return (
               <li key={l}>
                 <Link
@@ -72,10 +91,18 @@ export default function LanguageMenu() {
                   aria-current={active ? "true" : undefined}
                   onClick={() => setOpen(false)}
                   className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
-                    active ? "bg-brand-400/10 font-semibold text-brand-700" : "text-ink-soft hover:bg-surface-muted hover:text-ink"
+                    active
+                      ? "bg-brand-400/10 font-semibold text-brand-700"
+                      : "text-ink-soft hover:bg-surface-muted hover:text-ink"
                   }`}
                 >
-                  <span>{LOCALE_INFO[l].name}</span>
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <Flag
+                      aria-hidden="true"
+                      className="h-3.5 w-[1.3125rem] shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgba(15,23,42,0.12)]"
+                    />
+                    <span className="truncate">{LOCALE_INFO[l].name}</span>
+                  </span>
                   {active ? (
                     <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                   ) : (

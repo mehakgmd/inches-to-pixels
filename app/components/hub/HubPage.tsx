@@ -8,8 +8,9 @@ import Blocks from "./Blocks";
 import { AnswerBox, DataTable, PAGE_ICONS, RelatedLinks, SectionCard } from "./parts";
 import { localePath, type Locale } from "../../i18n/config";
 import { getMessages } from "../../i18n/messages";
-import type { Hub } from "../../lib/hubs";
-import { faqJsonLd, serializeJsonLd } from "../../lib/seo";
+import { PAGE_UPDATED, type Hub } from "../../lib/hubs";
+import { faqJsonLd, webPageJsonLd } from "../../lib/seo";
+import JsonLd from "../JsonLd";
 
 /** Shared layout for every topic page: heading, direct answer, calculator, sections, FAQ, related links. */
 export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
@@ -19,7 +20,18 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(hub.faq)) }} />
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: hub.path,
+          name: hub.h1,
+          description: hub.description,
+          home: ui.common.pageNames.home,
+          crumb: hub.nav,
+          dateModified: PAGE_UPDATED[hub.key],
+        })}
+      />
+      <JsonLd data={faqJsonLd(hub.faq)} />
       <a
         href="#calculator"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:rounded-lg focus:bg-brand-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink"
@@ -36,7 +48,10 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
             <nav aria-label={t.breadcrumb}>
               <ol className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-brand-400/35 bg-white/70 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase shadow-sm backdrop-blur">
                 <li>
-                  <Link href={localePath(locale, "/")} className="text-ink-muted transition-colors hover:text-brand-700">
+                  <Link
+                    href={localePath(locale, "/")}
+                    className="text-ink-muted transition-colors hover:text-brand-700"
+                  >
                     {ui.common.pageNames.home}
                   </Link>
                 </li>
@@ -58,7 +73,10 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
             </h1>
             <AnswerBox>{hub.answer}</AnswerBox>
             {hub.introNotes?.map((note) => (
-              <p key={note} className="mx-auto mt-3 max-w-2xl text-start text-sm leading-relaxed text-pretty text-ink-soft">
+              <p
+                key={note}
+                className="mx-auto mt-3 max-w-2xl text-start text-sm leading-relaxed text-pretty text-ink-soft"
+              >
                 {note}
               </p>
             ))}
@@ -80,7 +98,10 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
               {s.body && <p className="mt-2 text-sm leading-relaxed text-ink-soft sm:text-base">{s.body}</p>}
               {s.table && <DataTable table={s.table} caption={s.heading} />}
               {s.formula && (
-                <pre dir="ltr" className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface-muted p-3 text-xs text-brand-700 tabular-nums">
+                <pre
+                  dir="ltr"
+                  className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface-muted p-3 text-xs text-brand-700 tabular-nums"
+                >
                   <code>{s.formula}</code>
                 </pre>
               )}

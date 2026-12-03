@@ -9,7 +9,7 @@ import { INFO_PATH } from "../../lib/hubs";
 import { labelClass } from "../ui";
 
 type Field = "name" | "email" | "message";
-type Status = "idle" | "sending" | "sent" | "failed";
+type Status = "idle" | "sending" | "sent" | "failed" | "limited";
 
 const EMAIL_PATTERN = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
@@ -51,6 +51,8 @@ export default function ContactForm({ address }: { address: string }) {
         setSentTo(values.email.trim());
         setValues({ name: "", email: "", message: "", website: "" });
         setStatus("sent");
+      } else if (res.status === 429) {
+        setStatus("limited");
       } else if (res.status === 400 && data.fields?.length) {
         setErrors(data.fields);
         setStatus("idle");
@@ -85,7 +87,10 @@ export default function ContactForm({ address }: { address: string }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex items-start gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5">
+      <div
+        role="status"
+        className="flex items-start gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5"
+      >
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
         <p className="text-sm leading-relaxed text-ink">{fill(t.sent, { email: sentTo })}</p>
       </div>
@@ -132,9 +137,9 @@ export default function ContactForm({ address }: { address: string }) {
         />
       </div>
 
-      {status === "failed" && (
+      {(status === "failed" || status === "limited") && (
         <p role="alert" className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-600">
-          {t.failed}{" "}
+          {status === "limited" ? t.rateLimited : t.failed}{" "}
           <a href={`mailto:${address}`} dir="ltr" className="font-semibold underline">
             {address}
           </a>

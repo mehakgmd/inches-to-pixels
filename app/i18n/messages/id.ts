@@ -64,12 +64,14 @@ export const id: Messages = {
       sending: "Mengirim…",
       sent: "Terima kasih! Pesan Anda sudah terkirim. Kami akan membalas ke {email}.",
       failed: "Maaf, pesan Anda belum dapat dikirim saat ini. Silakan kirim email langsung ke",
+      rateLimited:
+        "Anda telah mengirim beberapa pesan dalam waktu singkat. Tunggu beberapa menit lalu coba lagi, atau kirim email ke",
       invalidName: "Masukkan nama Anda.",
       invalidEmail: "Masukkan alamat email yang valid.",
       invalidMessage: "Tulis pesan minimal 10 karakter.",
       privacyNote: "Kami memakai nama dan email Anda hanya untuk membalas. Lihat",
     },
-    faq: { eyebrow: "Pertanyaan umum", title: "PANDUAN", highlight: "AHLI" },
+    faq: { eyebrow: "FAQ", title: "Pertanyaan yang", highlight: "Sering Diajukan" },
     hero: {
       badge: "Seni skala digital",
       badgeRule: "1 INCI = 96 PX",
@@ -133,8 +135,8 @@ export const id: Messages = {
     },
     visual: {
       eyebrow: "Tampilan waktu nyata",
-      title: "VIEWPORT",
-      highlight: "ARSITEKTURAL",
+      title: "Pratinjau langsung",
+      highlight: "inci ke piksel",
       description:
         "Lihat skala fisik dalam inci berubah menjadi struktur piksel digital secara langsung. Beralih antara gambar teknik presisi, kaca pembesar piksel ala perhiasan, dan pameran galeri.",
       modeAria: "Mode pratinjau",
@@ -155,8 +157,8 @@ export const id: Messages = {
     },
     slides: {
       eyebrow: "Kelas visual & slide",
-      title: "INCI KE PIKSEL:",
-      highlight: "VISUAL & SLIDE",
+      title: "Inci ke piksel:",
+      highlight: "panduan visual",
       description:
         "Penjelajahan visual interaktif tentang perubahan inci menjadi raster, standar W3C, geometri subpiksel Retina, dan skala cetak premium.",
       carouselAria: "Slide inci ke piksel",
@@ -295,8 +297,8 @@ export const id: Messages = {
     },
     presets: {
       eyebrow: "Indeks ukuran pilihan",
-      title: "MATRIKS",
-      highlight: "UKURAN",
+      title: "Ukuran populer",
+      highlight: "untuk cetak dan layar",
       description:
         "Kumpulan ukuran acuan untuk bingkai museum, alat tulis redaksi, layar unggulan, dan aset digital.",
       filterAria: "Saring ukuran menurut kategori",
@@ -1423,6 +1425,8 @@ export const id: Messages = {
         description:
           "Tabel inci ke piksel dari 1/8 inci hingga 96 inci pada 72, 96, 150, dan 300 DPI, lengkap dengan konversi umum dan rumus Piksel = Inci × DPI.",
         answer: "Rumus: Piksel = Inci × DPI",
+        intro:
+          "Tabel ini mengonversi panjang dari 1/8 inci hingga 96 inci ke piksel pada 72, 96, 150, dan 300 DPI. Di sini, DPI berarti resolusi gambar dalam piksel per inci (PPI). Cari panjang Anda di kolom pertama lalu baca nilainya di kolom resolusi Anda, atau gunakan konverter di bawah untuk nilai lainnya.",
         chart: {
           heading: "Inci ke piksel pada 72, 96, 150, dan 300 DPI",
           caption: "Tabel konversi inci ke piksel pada 72, 96, 150, dan 300 DPI",

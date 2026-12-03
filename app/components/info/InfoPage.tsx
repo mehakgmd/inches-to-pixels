@@ -11,8 +11,9 @@ import { getInfo, type InfoPageData } from "../../i18n/content";
 import { fill } from "../../i18n/format";
 import { getMessages } from "../../i18n/messages";
 import type { InfoKey } from "../../lib/hubs";
-import { alternates } from "../../lib/seo";
-import { CONTACT_EMAIL, SITE_URL } from "../../lib/site";
+import { pageMetadata, webPageJsonLd } from "../../lib/seo";
+import JsonLd from "../JsonLd";
+import { CONTACT_EMAIL } from "../../lib/site";
 import ContactForm from "./ContactForm";
 
 /** "Last updated" date in the page's language, e.g. November 25, 2026 / 25. November 2026. */
@@ -26,9 +27,22 @@ function formatDate(locale: Locale, isoDate: string): string {
 function InfoPage({ locale, page }: { locale: Locale; page: InfoPageData }) {
   const { ui, content } = getMessages(locale);
   const Icon = INFO_ICONS[page.key];
+  const pageType = page.key === "about" ? "AboutPage" : page.key === "contact" ? "ContactPage" : "WebPage";
 
   return (
     <>
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: page.path,
+          type: pageType,
+          name: page.h1,
+          description: page.description,
+          home: ui.common.pageNames.home,
+          crumb: ui.nav.info[page.key],
+          dateModified: page.updated,
+        })}
+      />
       <Navbar />
       <main>
         <section aria-labelledby="page-title" className="relative pt-8 pb-10 sm:pt-12 sm:pb-12">
@@ -37,7 +51,10 @@ function InfoPage({ locale, page }: { locale: Locale; page: InfoPageData }) {
             <nav aria-label={content.page.breadcrumb}>
               <ol className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-brand-400/35 bg-white/70 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase shadow-sm backdrop-blur">
                 <li>
-                  <Link href={localePath(locale, "/")} className="text-ink-muted transition-colors hover:text-brand-700">
+                  <Link
+                    href={localePath(locale, "/")}
+                    className="text-ink-muted transition-colors hover:text-brand-700"
+                  >
                     {ui.common.pageNames.home}
                   </Link>
                 </li>
@@ -60,7 +77,9 @@ function InfoPage({ locale, page }: { locale: Locale; page: InfoPageData }) {
             <AnswerBox>{page.intro}</AnswerBox>
             {page.key !== "contact" && (
               <p className="mt-4 text-xs text-ink-muted">
-                <time dateTime={page.updated}>{fill(content.page.lastUpdated, { date: formatDate(locale, page.updated) })}</time>
+                <time dateTime={page.updated}>
+                  {fill(content.page.lastUpdated, { date: formatDate(locale, page.updated) })}
+                </time>
               </p>
             )}
           </div>
@@ -77,7 +96,11 @@ function InfoPage({ locale, page }: { locale: Locale; page: InfoPageData }) {
               <SectionCard id="email-us" title={ui.contact.directTitle}>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft sm:text-base">
                   {ui.contact.directText}{" "}
-                  <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className="font-semibold text-brand-700 hover:underline">
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    dir="ltr"
+                    className="font-semibold text-brand-700 hover:underline"
+                  >
                     {CONTACT_EMAIL}
                   </a>
                 </p>
@@ -104,19 +127,7 @@ export function infoRoute(key: InfoKey) {
     const { lang } = await params;
     if (!isLocale(lang)) return {};
     const page = getInfo(lang, key);
-    return {
-      title: page.h1,
-      description: page.description,
-      alternates: alternates(lang, page.path),
-      openGraph: {
-        type: "website",
-        title: page.h1,
-        description: page.description,
-        locale: LOCALE_INFO[lang].og,
-        ...(SITE_URL ? { url: localePath(lang, page.path) } : {}),
-      },
-      twitter: { card: "summary", title: page.h1, description: page.description },
-    };
+    return pageMetadata(lang, page.path, { title: page.h1, description: page.description });
   }
 
   async function Page({ params }: Props) {

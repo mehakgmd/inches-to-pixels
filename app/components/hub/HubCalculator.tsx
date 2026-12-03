@@ -138,11 +138,7 @@ export default function HubCalculator({ config }: { config: CalcConfig }) {
         <span id={`${uid}-dpi`} className={labelClass}>
           {t.dpi}
         </span>
-        <div
-          role="group"
-          aria-labelledby={`${uid}-dpi`}
-          className="mt-2 flex flex-wrap gap-2"
-        >
+        <div role="group" aria-labelledby={`${uid}-dpi`} className="mt-2 flex flex-wrap gap-2">
           {CALC_DPIS.map((d) => (
             <button
               key={d}
@@ -222,7 +218,10 @@ export default function HubCalculator({ config }: { config: CalcConfig }) {
 
       <p className="mt-4 text-xs text-ink-muted">
         {t.needMore}{" "}
-        <Link href={`${href("/")}#converter`} className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline">
+        <Link
+          href={`${href("/")}#converter`}
+          className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline"
+        >
           {t.openFull}
           <ArrowRight className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
         </Link>

@@ -64,12 +64,14 @@ export const pt: Messages = {
       sending: "A enviar…",
       sent: "Obrigado! A sua mensagem foi enviada. Vamos responder para {email}.",
       failed: "Lamentamos, de momento não foi possível enviar a mensagem. Escreva-nos diretamente para",
+      rateLimited:
+        "Enviou várias mensagens em pouco tempo. Aguarde alguns minutos e tente novamente, ou escreva-nos para",
       invalidName: "Introduza o seu nome.",
       invalidEmail: "Introduza um endereço de email válido.",
       invalidMessage: "Escreva uma mensagem com pelo menos 10 caracteres.",
       privacyNote: "Usamos o seu nome e email apenas para lhe responder. Consulte a nossa",
     },
-    faq: { eyebrow: "Perguntas frequentes", title: "RESPOSTAS DE", highlight: "ESPECIALISTA" },
+    faq: { eyebrow: "FAQ", title: "Perguntas", highlight: "frequentes" },
     hero: {
       badge: "A arte da escala digital",
       badgeRule: "1 POL = 96 PX",
@@ -133,8 +135,8 @@ export const pt: Messages = {
     },
     visual: {
       eyebrow: "Vista em tempo real",
-      title: "A JANELA",
-      highlight: "ARQUITETÓNICA",
+      title: "Pré-visualização ao vivo",
+      highlight: "de polegadas para píxeis",
       description:
         "Veja a escala física em polegadas transformar-se em estruturas de píxeis digitais em tempo real. Alterne entre o desenho de precisão, a lupa de joalheiro e a exposição em galeria.",
       modeAria: "Modo de pré-visualização",
@@ -155,8 +157,8 @@ export const pt: Messages = {
     },
     slides: {
       eyebrow: "Masterclass visual e diapositivos",
-      title: "POLEGADAS PARA PÍXEIS:",
-      highlight: "VISUAIS E DIAPOSITIVOS",
+      title: "Polegadas para píxeis:",
+      highlight: "guia visual",
       description:
         "Uma exploração visual interativa da passagem de polegadas para píxeis, dos padrões do W3C, da geometria de subpíxeis Retina e dos formatos de impressão de luxo.",
       carouselAria: "Diapositivos de polegadas para píxeis",
@@ -295,8 +297,8 @@ export const pt: Messages = {
     },
     presets: {
       eyebrow: "Índice de dimensões selecionadas",
-      title: "A MATRIZ DE",
-      highlight: "DIMENSÕES",
+      title: "Formatos populares",
+      highlight: "para impressão e ecrã",
       description:
         "Um compêndio de dimensões de referência para molduras de museu, papelaria editorial, ecrãs topo de gama e recursos digitais.",
       filterAria: "Filtrar tamanhos por categoria",
@@ -1423,6 +1425,8 @@ export const pt: Messages = {
         description:
           "Tabela de polegadas para píxeis de 1/8 de polegada a 96 polegadas a 72, 96, 150 e 300 DPI, com conversões comuns e a fórmula Píxeis = Polegadas × DPI.",
         answer: "Fórmula: Píxeis = Polegadas × DPI",
+        intro:
+          "Esta tabela converte comprimentos de 1/8 de polegada a 96 polegadas em píxeis a 72, 96, 150 e 300 DPI. Aqui, DPI significa a resolução da imagem em píxeis por polegada (PPI). Encontre o seu comprimento na primeira coluna e leia o valor na coluna da sua resolução, ou use o conversor abaixo para qualquer outro valor.",
         chart: {
           heading: "Polegadas para píxeis a 72, 96, 150 e 300 DPI",
           caption: "Tabela de conversão de polegadas para píxeis a 72, 96, 150 e 300 DPI",

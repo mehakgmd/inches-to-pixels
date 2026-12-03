@@ -64,12 +64,14 @@ export const sv: Messages = {
       sending: "Skickar…",
       sent: "Tack! Ditt meddelande har skickats. Vi svarar till {email}.",
       failed: "Tyvärr kunde ditt meddelande inte skickas just nu. Mejla oss direkt på",
+      rateLimited:
+        "Du har skickat flera meddelanden på kort tid. Vänta några minuter och försök igen, eller mejla oss på",
       invalidName: "Ange ditt namn.",
       invalidEmail: "Ange en giltig e-postadress.",
       invalidMessage: "Skriv ett meddelande på minst 10 tecken.",
       privacyNote: "Vi använder ditt namn och din e-post bara för att svara dig. Läs vår",
     },
-    faq: { eyebrow: "Vanliga frågor", title: "EXPERT-", highlight: "SVAR" },
+    faq: { eyebrow: "FAQ", title: "Vanliga", highlight: "frågor" },
     hero: {
       badge: "Konsten att skala digitalt",
       badgeRule: "1 TUM = 96 PX",
@@ -133,8 +135,8 @@ export const sv: Messages = {
     },
     visual: {
       eyebrow: "Realtidsvy",
-      title: "DEN ARKITEKTONISKA",
-      highlight: "VYPORTEN",
+      title: "Liveförhandsvisning:",
+      highlight: "tum till pixlar",
       description:
         "Se hur fysisk skala i tum blir till levande digitala pixelstrukturer. Växla mellan precisionsritning, juvelerarens pixellupp och galleriutställning.",
       modeAria: "Förhandsvisningsläge",
@@ -155,8 +157,8 @@ export const sv: Messages = {
     },
     slides: {
       eyebrow: "Visuell mästarklass & bildspel",
-      title: "TUM TILL PIXLAR:",
-      highlight: "VISUELLT & BILDSPEL",
+      title: "Tum till pixlar:",
+      highlight: "visuell guide",
       description:
         "En interaktiv visuell genomgång av hur tum blir raster, W3C-standarder, subpixelgeometri i Retina och exklusiva tryckformat.",
       carouselAria: "Bildspel om tum till pixlar",
@@ -295,8 +297,8 @@ export const sv: Messages = {
     },
     presets: {
       eyebrow: "Utvalt formatindex",
-      title: "FORMAT-",
-      highlight: "MATRISEN",
+      title: "Populära format",
+      highlight: "för tryck och skärm",
       description:
         "En samling referensformat för museiinramning, trycksaker, toppskärmar och digitala material.",
       filterAria: "Filtrera format efter kategori",
@@ -1423,6 +1425,8 @@ export const sv: Messages = {
         description:
           "Tabell från tum till pixlar, från 1/8 tum till 96 tum vid 72, 96, 150 och 300 DPI, med vanliga omvandlingar och formeln Pixlar = Tum × DPI.",
         answer: "Formel: Pixlar = Tum × DPI",
+        intro:
+          "Tabellen omvandlar längder från 1/8 tum till 96 tum till pixlar vid 72, 96, 150 och 300 DPI. Här betyder DPI bildens upplösning i pixlar per tum (PPI). Hitta din längd i första kolumnen och läs av värdet i kolumnen för din upplösning, eller använd omvandlaren nedan för andra värden.",
         chart: {
           heading: "Tum till pixlar vid 72, 96, 150 och 300 DPI",
           caption: "Omvandlingstabell tum till pixlar vid 72, 96, 150 och 300 DPI",

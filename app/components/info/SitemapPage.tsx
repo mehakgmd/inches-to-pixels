@@ -7,13 +7,14 @@ import { AnswerBox, SectionCard } from "../hub/parts";
 import { INFO_ICONS, PAGE_ICONS } from "../hub/icons";
 import { LOCALES, LOCALE_INFO, isLocale, localePath, type Locale } from "../../i18n/config";
 import { getMessages } from "../../i18n/messages";
-import { INFO_KEYS, INFO_PATH, PAGE_KEYS, PAGE_PATH, SITEMAP_PATH } from "../../lib/hubs";
-import { alternates } from "../../lib/seo";
-import { SITE_URL } from "../../lib/site";
+import { INFO_KEYS, INFO_PATH, PAGE_KEYS, PAGE_PATH, SITEMAP_PATH, SITEMAP_UPDATED } from "../../lib/hubs";
+import { pageMetadata, webPageJsonLd } from "../../lib/seo";
+import JsonLd from "../JsonLd";
 
 const itemClass =
   "group flex items-start gap-3 rounded-2xl border border-line bg-white/80 p-4 transition-[border-color,box-shadow] hover:border-brand-400/60 hover:shadow-[0_10px_30px_rgba(99,102,241,0.12)]";
-const iconBox = "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-400/30 bg-brand-50 text-brand-700";
+const iconBox =
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-400/30 bg-brand-50 text-brand-700";
 
 /** Human-readable sitemap: a link to every page, the information pages and the other languages. */
 function SitemapPage({ locale }: { locale: Locale }) {
@@ -23,6 +24,18 @@ function SitemapPage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: SITEMAP_PATH,
+          type: "CollectionPage",
+          name: t.h1,
+          description: t.description,
+          home: ui.common.pageNames.home,
+          crumb: t.label,
+          dateModified: SITEMAP_UPDATED,
+        })}
+      />
       <Navbar />
       <main>
         <section aria-labelledby="page-title" className="relative pt-8 pb-10 sm:pt-12 sm:pb-12">
@@ -123,18 +136,7 @@ export async function generateSitemapMetadata({ params }: Props): Promise<Metada
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = getMessages(lang).content.sitemap;
-  return {
-    title: t.h1,
-    description: t.description,
-    alternates: alternates(lang, SITEMAP_PATH),
-    openGraph: {
-      type: "website",
-      title: t.h1,
-      description: t.description,
-      locale: LOCALE_INFO[lang].og,
-      ...(SITE_URL ? { url: localePath(lang, SITEMAP_PATH) } : {}),
-    },
-  };
+  return pageMetadata(lang, SITEMAP_PATH, { title: t.h1, description: t.description });
 }
 
 export async function SitemapRoute({ params }: Props) {

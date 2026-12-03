@@ -97,15 +97,17 @@ const ui = {
     sending: "Sending…",
     sent: "Thank you! Your message has been sent. We will reply to {email}.",
     failed: "Sorry, your message could not be sent right now. Please email us instead at",
+    rateLimited:
+      "You have sent several messages in a short time. Please wait a few minutes and try again, or email us at",
     invalidName: "Please enter your name.",
     invalidEmail: "Please enter a valid email address.",
     invalidMessage: "Please write a message of at least 10 characters.",
     privacyNote: "We use your name and email only to reply to you. See our",
   },
   faq: {
-    eyebrow: "Frequently Asked Questions",
-    title: "EXPERT",
-    highlight: "GUIDANCE",
+    eyebrow: "FAQ",
+    title: "Frequently Asked",
+    highlight: "Questions",
   },
   hero: {
     badge: "The Fine Art of Digital Scale",
@@ -172,8 +174,8 @@ const ui = {
   },
   visual: {
     eyebrow: "Real-Time View",
-    title: "THE ARCHITECTURAL",
-    highlight: "VIEWPORT",
+    title: "Live Inches to Pixels",
+    highlight: "Preview",
     description:
       "Witness physical imperial scale translated into live digital raster structures. Switch between precision drafting, jeweler's pixel loupe, and luxury gallery exhibition.",
     modeAria: "Preview mode",
@@ -194,8 +196,8 @@ const ui = {
   },
   slides: {
     eyebrow: "Visual Masterclass & Slides Deck",
-    title: "INCHES TO PIXELS",
-    highlight: "VISUALS & SLIDES",
+    title: "Inches to Pixels",
+    highlight: "Visual Guide",
     description:
       "An interactive visual exploration of imperial-to-raster physics, W3C standards, subpixel Retina geometry, and luxury print scales.",
     carouselAria: "Inches to pixels slides",
@@ -334,8 +336,8 @@ const ui = {
   },
   presets: {
     eyebrow: "Curated Dimensions Index",
-    title: "THE LUXURY DIMENSION",
-    highlight: "MATRIX",
+    title: "Popular Print & Screen",
+    highlight: "Sizes",
     description:
       "A comprehensive compendium of gold-standard dimensions across museum art framing, editorial stationery, flagship displays, and digital assets.",
     filterAria: "Filter presets by category",
@@ -1464,6 +1466,8 @@ const content = {
       description:
         "Inches to pixels chart from 1/8 inch to 96 inches at 72, 96, 150 and 300 DPI, with common conversions and the formula Pixels = Inches × DPI.",
       answer: "Formula: Pixels = Inches × DPI",
+      intro:
+        "This chart converts lengths from 1/8 inch to 96 inches into pixels at 72, 96, 150 and 300 DPI. Here, DPI means the image resolution in pixels per inch (PPI). Find your length in the first column and read across to your resolution, or use the converter below for any other value.",
       chart: {
         heading: "Inches to pixels chart at 72, 96, 150 and 300 DPI",
         caption: "Inches to pixels conversion chart at 72, 96, 150 and 300 DPI",

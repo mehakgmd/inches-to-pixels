@@ -20,7 +20,11 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-4">
-            <Link href={localePath(locale, "/")} className="inline-flex items-center gap-3" aria-label={ui.nav.homeAria}>
+            <Link
+              href={localePath(locale, "/")}
+              className="inline-flex items-center gap-3"
+              aria-label={ui.nav.homeAria}
+            >
               <span
                 aria-hidden="true"
                 className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-400/40 bg-gradient-to-br from-brand-50 to-white shadow-[0_0_15px_rgba(99,102,241,0.2)]"
@@ -54,7 +58,10 @@ export default function Footer({ locale }: { locale: Locale }) {
                 const Icon = PAGE_ICONS[key];
                 return (
                   <li key={key}>
-                    <Link href={localePath(locale, PAGE_PATH[key])} className={`inline-flex items-center gap-2 ${linkClass}`}>
+                    <Link
+                      href={localePath(locale, PAGE_PATH[key])}
+                      className={`inline-flex items-center gap-2 ${linkClass}`}
+                    >
                       <Icon className="h-3.5 w-3.5 shrink-0 text-brand-600" aria-hidden="true" />
                       {ui.common.pageNames[key]}
                     </Link>
@@ -65,7 +72,10 @@ export default function Footer({ locale }: { locale: Locale }) {
                 const Icon = INFO_ICONS[key];
                 return (
                   <li key={key}>
-                    <Link href={localePath(locale, INFO_PATH[key])} className={`inline-flex items-center gap-2 ${linkClass}`}>
+                    <Link
+                      href={localePath(locale, INFO_PATH[key])}
+                      className={`inline-flex items-center gap-2 ${linkClass}`}
+                    >
                       <Icon className="h-3.5 w-3.5 shrink-0 text-brand-600" aria-hidden="true" />
                       {ui.nav.info[key]}
                     </Link>

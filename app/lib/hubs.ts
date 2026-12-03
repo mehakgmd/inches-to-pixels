@@ -195,12 +195,27 @@ export const PAGE_PATH: Record<PageKey, string> = {
   ...Object.fromEntries(HUB_KEYS.map((k) => [k, HUB_CONFIG[k].path])),
 } as Record<PageKey, string>;
 
+/**
+ * Date each page's content last changed (YYYY-MM-DD), sent as <lastmod> in sitemap.xml and as dateModified
+ * in the page's structured data. Change a date when that page's text or tool changes.
+ */
+export const PAGE_UPDATED: Record<PageKey, string> = {
+  home: "2026-12-03",
+  software: "2026-12-03",
+  print: "2026-12-03",
+  sizes: "2026-12-03",
+  chart: "2026-12-03",
+};
+
 /* ---------- information pages (About Us, Privacy Policy) ---------- */
 
 export type InfoKey = "about" | "contact" | "privacy" | "terms";
 
 /** Human-readable sitemap page (linked from the footer only). */
 export const SITEMAP_PATH = "/sitemap/";
+
+/** Date the sitemap page last changed (a page was added or removed). */
+export const SITEMAP_UPDATED = "2026-12-03";
 
 /** Order in the "More" menu and the footer. */
 export const INFO_KEYS: InfoKey[] = ["about", "contact", "privacy", "terms"];

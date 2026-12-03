@@ -79,7 +79,10 @@ export default function FaqSection({ items, description }: FaqSectionProps) {
                     <div className="border-t border-brand-400/15 px-5 pt-3 pb-5">
                       <p className="text-sm leading-relaxed whitespace-pre-line text-ink-soft">{faq.answer}</p>
                       {faq.codeSnippet && (
-                        <pre dir="ltr" className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface-muted p-3 tabular-nums text-xs text-brand-700">
+                        <pre
+                          dir="ltr"
+                          className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface-muted p-3 tabular-nums text-xs text-brand-700"
+                        >
                           <code>{faq.codeSnippet}</code>
                         </pre>
                       )}

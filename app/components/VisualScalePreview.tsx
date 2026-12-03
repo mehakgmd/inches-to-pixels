@@ -85,15 +85,17 @@ export default function VisualScalePreview({ currentDpi, widthInches, heightInch
           <h2 id="visual-title" className="mt-3 font-display text-2xl font-bold tracking-tight text-ink sm:text-4xl">
             {t.title} <span className="brand-text-gradient">{t.highlight}</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
-            {t.description}
-          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">{t.description}</p>
         </div>
 
         <div className="luxury-card mx-auto mt-10 max-w-5xl rounded-3xl border border-brand-400/30 p-4 shadow-2xl sm:p-8">
           {/* Mode selector and zoom */}
           <div className="flex flex-col gap-4 border-b border-brand-400/20 pb-5 sm:flex-row sm:items-center sm:justify-between">
-            <div role="group" aria-label={t.modeAria} className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+            <div
+              role="group"
+              aria-label={t.modeAria}
+              className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
+            >
               {MODES.map((m) => (
                 <button
                   type="button"
@@ -146,7 +148,11 @@ export default function VisualScalePreview({ currentDpi, widthInches, heightInch
           {/* Stage */}
           <div className="relative mt-6 overflow-hidden rounded-2xl border border-brand-400/20 bg-surface-muted shadow-inner">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-60" />
-            <div ref={stageRef} dir="ltr" className="relative flex min-h-[380px] overflow-auto p-4 sm:min-h-[440px] sm:p-6">
+            <div
+              ref={stageRef}
+              dir="ltr"
+              className="relative flex min-h-[380px] overflow-auto p-4 sm:min-h-[440px] sm:p-6"
+            >
               {viewMode === "canvas" && (
                 <figure className="m-auto flex flex-col items-center" aria-label={summary}>
                   <div className="flex">
@@ -201,10 +207,22 @@ export default function VisualScalePreview({ currentDpi, widthInches, heightInch
                       style={{ width: box.w, height: box.h }}
                       className="relative rounded-md border-2 border-brand-400 bg-gradient-to-br from-brand-50 via-white/95 to-brand-50 shadow-[0_0_35px_rgba(99,102,241,0.25)] transition-[width,height] duration-300 motion-reduce:transition-none"
                     >
-                      <span aria-hidden="true" className="absolute -top-1 -left-1 h-3 w-3 border-t-2 border-l-2 border-brand-500" />
-                      <span aria-hidden="true" className="absolute -top-1 -right-1 h-3 w-3 border-t-2 border-r-2 border-brand-500" />
-                      <span aria-hidden="true" className="absolute -bottom-1 -left-1 h-3 w-3 border-b-2 border-l-2 border-brand-500" />
-                      <span aria-hidden="true" className="absolute -right-1 -bottom-1 h-3 w-3 border-r-2 border-b-2 border-brand-500" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-1 -left-1 h-3 w-3 border-t-2 border-l-2 border-brand-500"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-1 -right-1 h-3 w-3 border-t-2 border-r-2 border-brand-500"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -bottom-1 -left-1 h-3 w-3 border-b-2 border-l-2 border-brand-500"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-1 -bottom-1 h-3 w-3 border-r-2 border-b-2 border-brand-500"
+                      />
                     </div>
                   </div>
 
@@ -223,18 +241,17 @@ export default function VisualScalePreview({ currentDpi, widthInches, heightInch
               {viewMode === "loupe" && (
                 <div className="m-auto w-full max-w-3xl space-y-6">
                   <div className="text-center">
-                    <h3 className="text-xs font-bold tracking-widest text-brand-700 uppercase">
-                      {t.loupeTitle}
-                    </h3>
-                    <p className="mt-1 text-xs text-ink-muted">
-                      {t.loupeDesc}
-                    </p>
+                    <h3 className="text-xs font-bold tracking-widest text-brand-700 uppercase">{t.loupeTitle}</h3>
+                    <p className="mt-1 text-xs text-ink-muted">{t.loupeDesc}</p>
                   </div>
 
                   <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <li className="rounded-2xl border border-line bg-surface-muted p-4 text-center">
                       <span className="tabular-nums text-xs font-bold text-ink-soft">{t.loupe72}</span>
-                      <div aria-hidden="true" className="relative mx-auto mt-3 h-32 w-32 overflow-hidden rounded-full border-2 border-slate-300 bg-slate-50 p-2 sm:h-36 sm:w-36">
+                      <div
+                        aria-hidden="true"
+                        className="relative mx-auto mt-3 h-32 w-32 overflow-hidden rounded-full border-2 border-slate-300 bg-slate-50 p-2 sm:h-36 sm:w-36"
+                      >
                         <div className="grid h-full w-full grid-cols-6 grid-rows-6 gap-[1.5px] bg-slate-200 p-1">
                           {Array.from({ length: 36 }).map((_, i) => (
                             <div
@@ -250,7 +267,10 @@ export default function VisualScalePreview({ currentDpi, widthInches, heightInch
 
                     <li className="rounded-2xl border border-brand-400/40 bg-gradient-to-b from-brand-50 to-white p-4 text-center shadow-[0_0_20px_rgba(99,102,241,0.15)]">
                       <span className="tabular-nums text-xs font-bold text-brand-700">{t.loupe96}</span>
-                      <div aria-hidden="true" className="relative mx-auto mt-3 h-32 w-32 overflow-hidden rounded-full border-2 border-brand-400 bg-slate-50 p-2 sm:h-36 sm:w-36">
+                      <div
+                        aria-hidden="true"
+                        className="relative mx-auto mt-3 h-32 w-32 overflow-hidden rounded-full border-2 border-brand-400 bg-slate-50 p-2 sm:h-36 sm:w-36"
+                      >
                         <div className="grid h-full w-full grid-cols-12 grid-rows-12 gap-[0.5px] bg-brand-50 p-1">
                           {Array.from({ length: 144 }).map((_, i) => (
                             <div
@@ -266,7 +286,10 @@ export default function VisualScalePreview({ currentDpi, widthInches, heightInch
 
                     <li className="rounded-2xl border border-emerald-500/30 bg-surface-muted p-4 text-center">
                       <span className="tabular-nums text-xs font-bold text-emerald-700">{t.loupe300}</span>
-                      <div aria-hidden="true" className="relative mx-auto mt-3 h-32 w-32 overflow-hidden rounded-full border-2 border-emerald-600/80 bg-slate-50 p-2 sm:h-36 sm:w-36">
+                      <div
+                        aria-hidden="true"
+                        className="relative mx-auto mt-3 h-32 w-32 overflow-hidden rounded-full border-2 border-emerald-600/80 bg-slate-50 p-2 sm:h-36 sm:w-36"
+                      >
                         <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-tr from-emerald-50 via-brand-300/40 to-emerald-400/80">
                           <Sparkles className="h-8 w-8 text-ink drop-shadow" />
                         </div>
@@ -283,30 +306,36 @@ export default function VisualScalePreview({ currentDpi, widthInches, heightInch
                 </div>
               )}
 
-              {viewMode === "gallery" && (() => {
-                const frame = fit(widthInches, heightInches, Math.min(380, stageWidth * 0.7), 260);
-                return (
-                  <figure className="m-auto flex flex-col items-center py-4 text-center" aria-label={summary}>
-                    <div aria-hidden="true" className="pointer-events-none -mb-20 h-32 w-52 rounded-full bg-brand-200/40 blur-[40px]" />
-                    <div
-                      aria-hidden="true"
-                      style={{ width: frame.w + 36, height: frame.h + 36 }}
-                      className="relative rounded-sm border-[10px] border-slate-700 bg-slate-100 p-2 shadow-[0_30px_60px_-10px_rgba(30,41,82,0.12),0_0_20px_rgba(99,102,241,0.3)] transition-[width,height] duration-300 motion-reduce:transition-none"
-                    >
-                      <div className="h-full w-full bg-gradient-to-br from-white via-white to-brand-50" />
-                    </div>
-                    <figcaption className="mt-6 rounded border border-brand-400/60 bg-gradient-to-r from-brand-50 via-brand-50 to-brand-50 px-4 py-2 shadow-md">
-                      <p className="font-display text-sm font-bold text-brand-700">
-                        {wLabel}&quot; × {hLabel}&quot;
-                      </p>
-                      <p className="tabular-nums text-[11px] text-ink-soft">
-                        {f.int(wPx)} × {f.int(hPx)} px @ {currentDpi} DPI
-                      </p>
-                      <p className="mt-1 text-[11px] tracking-widest text-brand-600 uppercase">{all.common.quality[quality.key]}</p>
-                    </figcaption>
-                  </figure>
-                );
-              })()}
+              {viewMode === "gallery" &&
+                (() => {
+                  const frame = fit(widthInches, heightInches, Math.min(380, stageWidth * 0.7), 260);
+                  return (
+                    <figure className="m-auto flex flex-col items-center py-4 text-center" aria-label={summary}>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none -mb-20 h-32 w-52 rounded-full bg-brand-200/40 blur-[40px]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        style={{ width: frame.w + 36, height: frame.h + 36 }}
+                        className="relative rounded-sm border-[10px] border-slate-700 bg-slate-100 p-2 shadow-[0_30px_60px_-10px_rgba(30,41,82,0.12),0_0_20px_rgba(99,102,241,0.3)] transition-[width,height] duration-300 motion-reduce:transition-none"
+                      >
+                        <div className="h-full w-full bg-gradient-to-br from-white via-white to-brand-50" />
+                      </div>
+                      <figcaption className="mt-6 rounded border border-brand-400/60 bg-gradient-to-r from-brand-50 via-brand-50 to-brand-50 px-4 py-2 shadow-md">
+                        <p className="font-display text-sm font-bold text-brand-700">
+                          {wLabel}&quot; × {hLabel}&quot;
+                        </p>
+                        <p className="tabular-nums text-[11px] text-ink-soft">
+                          {f.int(wPx)} × {f.int(hPx)} px @ {currentDpi} DPI
+                        </p>
+                        <p className="mt-1 text-[11px] tracking-widest text-brand-600 uppercase">
+                          {all.common.quality[quality.key]}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  );
+                })()}
             </div>
           </div>
         </div>

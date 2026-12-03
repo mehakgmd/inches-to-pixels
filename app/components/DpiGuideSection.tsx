@@ -12,7 +12,13 @@ export default function DpiGuideSection({ locale }: { locale: Locale }) {
   return (
     <section id="guide" aria-labelledby="guide-title" className="relative scroll-mt-20 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader id="guide-title" icon={BookOpen} eyebrow={guide.eyebrow} title={guide.title} highlight={guide.highlight} />
+        <SectionHeader
+          id="guide-title"
+          icon={BookOpen}
+          eyebrow={guide.eyebrow}
+          title={guide.title}
+          highlight={guide.highlight}
+        />
 
         <div className="mx-auto mt-6 max-w-3xl space-y-3 text-center">
           {choosing.paragraphs.map((p) => (

@@ -66,7 +66,9 @@ export default function MoreMenu({ currentPath }: { currentPath: string }) {
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${
-                    active ? "bg-brand-400/10 font-semibold text-brand-700" : "text-ink-soft hover:bg-surface-muted hover:text-ink"
+                    active
+                      ? "bg-brand-400/10 font-semibold text-brand-700"
+                      : "text-ink-soft hover:bg-surface-muted hover:text-ink"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />

@@ -1,0 +1,12 @@
+# Generated or rewritten by tools (Next.js updates tsconfig.json itself)
+.next/
+node_modules/
+package-lock.json
+next-env.d.ts
+tsconfig.json
+
+# Translation files: long content strings are kept one per line on purpose
+app/i18n/messages/
+
+# Content source documents (not in Git)
+Content/

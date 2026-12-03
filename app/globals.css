@@ -186,7 +186,9 @@ html.dark .brand-text-gradient {
 html.dark .luxury-card {
   background: rgba(22, 16, 38, 0.72);
   border-color: rgba(167, 139, 250, 0.18);
-  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 html.dark .bg-blueprint-grid {
   background-image:
@@ -302,7 +304,9 @@ h3 {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(99, 102, 241, 0.14);
-  box-shadow: 0 18px 40px -18px rgba(30, 41, 82, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 18px 40px -18px rgba(30, 41, 82, 0.16),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Blueprint grid */
@@ -314,7 +318,7 @@ h3 {
 }
 
 .bg-radial-aurora {
-  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.10) 0%, transparent 65%);
+  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.1) 0%, transparent 65%);
 }
 
 /* Hide horizontal scrollbars on chip rows while keeping them scrollable */
