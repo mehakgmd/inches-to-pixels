@@ -43,3 +43,7 @@ export function chipClass(active: boolean, size: "sm" | "md" = "md"): string {
 
 /** Small uppercase field label. */
 export const labelClass = "text-[11px] font-semibold tracking-wider text-ink-muted uppercase";
+
+/** Footer column heading: bold, with a short brand-coloured bar underneath. Used by both footer link columns. */
+export const footerHeadingClass =
+  "font-display text-base font-bold text-ink after:mt-2 after:block after:h-0.5 after:w-8 after:rounded-full after:bg-gradient-to-r after:from-brand-500 after:to-violet-500";

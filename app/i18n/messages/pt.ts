@@ -39,7 +39,7 @@ export const pt: Messages = {
       language: "Idioma",
       languageAria: "Escolher idioma",
       more: "Mais",
-      info: { about: "Sobre nós", contact: "Contacto", privacy: "Política de privacidade" },
+      info: { about: "Sobre nós", contact: "Contacto", privacy: "Política de privacidade", terms: "Termos de utilização" },
     },
     /** 404 page. */
     notFound: {
@@ -351,7 +351,7 @@ export const pt: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Conversor de polegadas para píxeis (in para px) - Calcule píxeis com qualquer DPI/PPI",
+      siteTitle: "Conversor de polegadas para píxeis (in para px) - DPI/PPI personalizável",
       siteDescription:
         "Conversor e calculadora de polegadas para píxeis gratuito e instantâneo, com qualquer DPI. Converta (in para px) a 72, 96, 150, 300 ou DPI personalizado para obter tamanhos exatos em píxeis.",
     },
@@ -366,10 +366,13 @@ export const pt: Messages = {
     },
     footer: {
       blurb:
-        "Conversor gratuito de polegadas para píxeis para ecrã e impressão. Converta qualquer tamanho com qualquer DPI, verifique tamanhos de impressão e consulte valores comuns num só lugar.",
+        "Conversor gratuito de polegadas para píxeis para ecrãs, impressão e qualquer outro uso. Converta qualquer tamanho com qualquer DPI e PPI, verifique tamanhos e consulte valores comuns num só lugar.",
       openConverter: "Abrir o conversor",
       pages: "Páginas",
       copyright: "©2026 InchestoPixel.com",
+      /** Shown after the copyright; {heart} becomes a heart icon. */
+      madeWith: "Feito com {heart}",
+      love: "amor",
       backToTop: "VOLTAR AO TOPO",
     },
     // Content: Content/Home Page Content (1).docx
@@ -654,6 +657,156 @@ export const pt: Messages = {
             ],
           },
         ],
+      } as InfoText,
+      terms: {
+        h1: "Termos de utilização",
+        description: "As condições de utilização do Inches to Pixel: um conversor gratuito fornecido tal como está, como pode usar o site e os seus resultados e os limites da nossa responsabilidade.",
+        intro: "Estes Termos de utilização aplicam-se à sua utilização do Inches to Pixel (InchestoPixel.com), incluindo os conversores, calculadoras, tabelas de referência e guias. Leia-os com atenção. Ao usar o site, aceita estes termos.",
+        sections: [
+          {
+            heading: "Aceitação destes termos",
+            blocks: [
+              {
+                type: "p",
+                text: "Ao aceder ao site ou ao usá-lo, confirma que leu, compreendeu e aceita estes Termos de utilização. Se não concordar, não use o site."
+              }
+            ]
+          },
+          {
+            heading: "Sobre o serviço",
+            blocks: [
+              {
+                type: "p",
+                text: "O Inches to Pixel é uma ferramenta online gratuita que converte medidas físicas, como polegadas, em dimensões em píxeis com o DPI ou PPI escolhido, e vice-versa. O site também disponibiliza tabelas de referência e explicações para impressão e ecrã."
+              },
+              {
+                type: "p",
+                text: "O serviço é gratuito. Não precisa de conta e os cálculos são feitos no seu navegador."
+              }
+            ]
+          },
+          {
+            heading: "Utilização do site",
+            blocks: [
+              {
+                type: "p",
+                text: "Pode usar o site para trabalhos pessoais, educativos e comerciais, incluindo projetos para clientes. Ao usá-lo, compromete-se a não:"
+              },
+              {
+                type: "list",
+                items: [
+                  "usar o site de qualquer forma que viole as leis ou regulamentos aplicáveis;",
+                  "tentar aceder sem autorização ao site, aos seus servidores ou a sistemas relacionados;",
+                  "perturbar ou sobrecarregar o site, por exemplo com pedidos automáticos, extração de dados (scraping) ou ataques;",
+                  "copiar, republicar ou vender o site ou partes substanciais do seu conteúdo como se fossem seus;",
+                  "enviar mensagens ilegais, abusivas ou enganosas através do formulário de contacto."
+                ]
+              }
+            ]
+          },
+          {
+            heading: "Exatidão dos resultados",
+            blocks: [
+              {
+                type: "p",
+                text: "As conversões usam a fórmula padrão: píxeis = polegadas × DPI/PPI. Trabalhamos para manter as calculadoras e tabelas corretas, mas os resultados podem ser arredondados a píxeis inteiros e a resolução certa depende do seu projeto."
+              },
+              {
+                type: "p",
+                text: "Antes da produção final, confirme sempre os valores importantes, como tamanhos de impressão, sangria e requisitos de resolução, com a sua gráfica, editora ou a especificação que segue. É responsável pela forma como usa os resultados."
+              }
+            ]
+          },
+          {
+            heading: "Sem aconselhamento profissional",
+            blocks: [
+              {
+                type: "p",
+                text: "O conteúdo do site é informação geral para o ajudar a compreender tamanhos de imagem e resolução. Não constitui aconselhamento profissional de impressão, design ou técnico para a sua situação específica."
+              }
+            ]
+          },
+          {
+            heading: "Propriedade intelectual",
+            blocks: [
+              {
+                type: "p",
+                text: "O design, os textos, os gráficos, o logótipo e o código do site pertencem ao Inches to Pixel e estão protegidos por direitos de autor e outras leis. Pode partilhar links para qualquer página. Não pode copiar nem reutilizar partes substanciais do site sem a nossa autorização por escrito."
+              },
+              {
+                type: "p",
+                text: "Os valores que calcular são seus e pode usá-los livremente no seu trabalho."
+              }
+            ]
+          },
+          {
+            heading: "Links para outros sites",
+            blocks: [
+              {
+                type: "p",
+                text: "Algumas páginas têm links para outros sites, como páginas de ajuda de programas. Disponibilizamos estes links por conveniência. Não controlamos esses sites e não somos responsáveis pelo seu conteúdo, disponibilidade ou práticas de privacidade."
+              }
+            ]
+          },
+          {
+            heading: "Disponibilidade e alterações do site",
+            blocks: [
+              {
+                type: "p",
+                text: "Procuramos manter o site disponível, mas não garantimos que esteja sempre online, sem interrupções ou sem erros. Podemos alterar, acrescentar ou remover funcionalidades, páginas ou conteúdo a qualquer momento e sem aviso prévio."
+              }
+            ]
+          },
+          {
+            heading: "Exclusão de garantias",
+            blocks: [
+              {
+                type: "p",
+                text: "O site e o seu conteúdo são fornecidos «tal como estão» e «conforme disponíveis», sem garantias de qualquer tipo, expressas ou implícitas, incluindo garantias de exatidão, adequação a um fim específico e não violação."
+              }
+            ]
+          },
+          {
+            heading: "Limitação de responsabilidade",
+            blocks: [
+              {
+                type: "p",
+                text: "Na máxima medida permitida por lei, o Inches to Pixel não é responsável por quaisquer perdas ou danos diretos, indiretos, acidentais ou consequentes resultantes da utilização, ou da impossibilidade de utilização, do site ou dos seus resultados. Isto inclui custos de reimpressão, trabalho perdido ou lucros cessantes."
+              },
+              {
+                type: "p",
+                text: "Nada nestes termos limita direitos que tenha e que não possam ser limitados ao abrigo da lei que lhe é aplicável."
+              }
+            ]
+          },
+          {
+            heading: "Privacidade",
+            blocks: [
+              {
+                type: "p",
+                text: "A nossa [Política de privacidade](privacy) explica que informações o site trata e de que forma. Ao usar o site, também aceita essa política."
+              }
+            ]
+          },
+          {
+            heading: "Alterações a estes termos",
+            blocks: [
+              {
+                type: "p",
+                text: "Podemos atualizar estes Termos de utilização periodicamente. A data no topo desta página indica quando foram atualizados pela última vez. Se continuar a usar o site depois de uma alteração, aceita os termos atualizados."
+              }
+            ]
+          },
+          {
+            heading: "Contacte-nos",
+            blocks: [
+              {
+                type: "p",
+                text: "Se tiver dúvidas sobre estes Termos de utilização, use o nosso [formulário de contacto](contact) ou envie um email para contact@inchestopixel.com."
+              }
+            ]
+          }
+        ]
       } as InfoText,
     },
     hubs: {

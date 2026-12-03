@@ -39,7 +39,7 @@ export const sv: Messages = {
       language: "Språk",
       languageAria: "Välj språk",
       more: "Mer",
-      info: { about: "Om oss", contact: "Kontakta oss", privacy: "Integritetspolicy" },
+      info: { about: "Om oss", contact: "Kontakta oss", privacy: "Integritetspolicy", terms: "Användarvillkor" },
     },
     /** 404 page. */
     notFound: {
@@ -351,7 +351,7 @@ export const sv: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Omvandlare tum till pixlar (in till px) - Räkna pixlar med valfri DPI/PPI",
+      siteTitle: "Omvandlare tum till pixlar (in till px) - Anpassningsbar DPI/PPI",
       siteDescription:
         "Gratis och snabb omvandlare och räknare för tum till pixlar med valfri DPI. Omvandla (in till px) vid 72, 96, 150, 300 eller egen DPI och få exakta pixelmått.",
     },
@@ -366,10 +366,13 @@ export const sv: Messages = {
     },
     footer: {
       blurb:
-        "Kostnadsfri omvandlare från tum till pixlar för skärm och tryck. Omvandla valfri storlek vid valfri DPI, kontrollera tryckformat och hitta vanliga värden på ett ställe.",
+        "Gratis omvandlare från tum till pixlar för skärm, tryck och allt annat. Omvandla valfri storlek vid valfri DPI och PPI, kontrollera storlekar och hitta vanliga värden på ett ställe.",
       openConverter: "Öppna omvandlaren",
       pages: "Sidor",
       copyright: "©2026 InchestoPixel.com",
+      /** Shown after the copyright; {heart} becomes a heart icon. */
+      madeWith: "Gjord med {heart}",
+      love: "kärlek",
       backToTop: "TILL TOPPEN",
     },
     // Content: Content/Home Page Content (1).docx
@@ -654,6 +657,156 @@ export const sv: Messages = {
             ],
           },
         ],
+      } as InfoText,
+      terms: {
+        h1: "Användarvillkor",
+        description: "Villkoren för att använda Inches to Pixel: en gratis omvandlare som tillhandahålls i befintligt skick, hur du får använda webbplatsen och dess resultat och gränserna för vårt ansvar.",
+        intro: "Dessa användarvillkor gäller när du använder Inches to Pixel (InchestoPixel.com), inklusive omvandlare, räknare, referenstabeller och guider. Läs dem noggrant. Genom att använda webbplatsen godkänner du villkoren.",
+        sections: [
+          {
+            heading: "Godkännande av villkoren",
+            blocks: [
+              {
+                type: "p",
+                text: "Genom att besöka eller använda webbplatsen bekräftar du att du har läst, förstått och godkänner dessa användarvillkor. Om du inte godkänner dem ska du inte använda webbplatsen."
+              }
+            ]
+          },
+          {
+            heading: "Om tjänsten",
+            blocks: [
+              {
+                type: "p",
+                text: "Inches to Pixel är ett gratis onlineverktyg som omvandlar fysiska mått, som tum, till pixelmått vid vald DPI eller PPI, och tillbaka. Webbplatsen erbjuder också referenstabeller och förklaringar för tryck och skärm."
+              },
+              {
+                type: "p",
+                text: "Tjänsten är gratis. Du behöver inget konto, och beräkningarna görs i din webbläsare."
+              }
+            ]
+          },
+          {
+            heading: "Användning av webbplatsen",
+            blocks: [
+              {
+                type: "p",
+                text: "Du får använda webbplatsen för privat, utbildnings- och kommersiellt arbete, även kundprojekt. När du använder den förbinder du dig att inte:"
+              },
+              {
+                type: "list",
+                items: [
+                  "använda webbplatsen på något sätt som bryter mot gällande lagar eller regler,",
+                  "försöka skaffa obehörig åtkomst till webbplatsen, dess servrar eller anslutna system,",
+                  "störa eller överbelasta webbplatsen, till exempel med automatiserade förfrågningar, skrapning eller attacker,",
+                  "kopiera, återpublicera eller sälja webbplatsen eller väsentliga delar av innehållet som ditt eget,",
+                  "skicka olagliga, kränkande eller vilseledande meddelanden via kontaktformuläret."
+                ]
+              }
+            ]
+          },
+          {
+            heading: "Resultatens noggrannhet",
+            blocks: [
+              {
+                type: "p",
+                text: "Omvandlingarna använder standardformeln: pixlar = tum × DPI/PPI. Vi arbetar för att räknare och tabeller ska vara korrekta, men resultaten kan avrundas till hela pixlar, och rätt upplösning beror på ditt projekt."
+              },
+              {
+                type: "p",
+                text: "Kontrollera alltid viktiga värden, som utskriftsformat, utfall och upplösningskrav, med ditt tryckeri, din förläggare eller den specifikation du följer före slutlig produktion. Du ansvarar för hur du använder resultaten."
+              }
+            ]
+          },
+          {
+            heading: "Ingen professionell rådgivning",
+            blocks: [
+              {
+                type: "p",
+                text: "Innehållet på webbplatsen är allmän information som hjälper dig att förstå bildstorlekar och upplösning. Det är inte professionell rådgivning om tryck, design eller teknik för just din situation."
+              }
+            ]
+          },
+          {
+            heading: "Immateriella rättigheter",
+            blocks: [
+              {
+                type: "p",
+                text: "Webbplatsens design, texter, grafik, logotyp och kod tillhör Inches to Pixel och skyddas av upphovsrätt och andra lagar. Du får dela länkar till alla sidor. Du får inte kopiera eller återanvända väsentliga delar av webbplatsen utan vårt skriftliga tillstånd."
+              },
+              {
+                type: "p",
+                text: "De värden du räknar fram är dina och får användas fritt i ditt eget arbete."
+              }
+            ]
+          },
+          {
+            heading: "Länkar till andra webbplatser",
+            blocks: [
+              {
+                type: "p",
+                text: "Vissa sidor länkar till andra webbplatser, till exempel programs hjälpsidor. Vi tillhandahåller länkarna för din bekvämlighet. Vi kontrollerar inte dessa webbplatser och ansvarar inte för deras innehåll, tillgänglighet eller integritetspraxis."
+              }
+            ]
+          },
+          {
+            heading: "Tillgänglighet och ändringar av webbplatsen",
+            blocks: [
+              {
+                type: "p",
+                text: "Vi strävar efter att hålla webbplatsen tillgänglig, men vi garanterar inte att den alltid är online, fungerar utan avbrott eller är felfri. Vi kan när som helst och utan förvarning ändra, lägga till eller ta bort funktioner, sidor eller innehåll."
+              }
+            ]
+          },
+          {
+            heading: "Ansvarsfriskrivning för garantier",
+            blocks: [
+              {
+                type: "p",
+                text: "Webbplatsen och dess innehåll tillhandahålls ”i befintligt skick” och ”i mån av tillgänglighet”, utan några uttryckliga eller underförstådda garantier, inklusive garantier om riktighet, lämplighet för ett visst syfte och att inga rättigheter kränks."
+              }
+            ]
+          },
+          {
+            heading: "Ansvarsbegränsning",
+            blocks: [
+              {
+                type: "p",
+                text: "I den utsträckning lagen tillåter ansvarar Inches to Pixel inte för direkta, indirekta, tillfälliga eller följdförluster eller skador som uppstår på grund av att du använder, eller inte kan använda, webbplatsen eller dess resultat. Det omfattar kostnader för omtryck, förlorat arbete och utebliven vinst."
+              },
+              {
+                type: "p",
+                text: "Inget i dessa villkor begränsar rättigheter som du har och som inte får begränsas enligt den lag som gäller för dig."
+              }
+            ]
+          },
+          {
+            heading: "Integritet",
+            blocks: [
+              {
+                type: "p",
+                text: "Vår [integritetspolicy](privacy) förklarar vilken information webbplatsen hanterar och hur. Genom att använda webbplatsen godkänner du även den policyn."
+              }
+            ]
+          },
+          {
+            heading: "Ändringar av villkoren",
+            blocks: [
+              {
+                type: "p",
+                text: "Vi kan uppdatera dessa användarvillkor då och då. Datumet högst upp på sidan visar när de senast uppdaterades. Om du fortsätter att använda webbplatsen efter en ändring godkänner du de uppdaterade villkoren."
+              }
+            ]
+          },
+          {
+            heading: "Kontakta oss",
+            blocks: [
+              {
+                type: "p",
+                text: "Om du har frågor om dessa användarvillkor kan du använda vårt [kontaktformulär](contact) eller mejla contact@inchestopixel.com."
+              }
+            ]
+          }
+        ]
       } as InfoText,
     },
     hubs: {

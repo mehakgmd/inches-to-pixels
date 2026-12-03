@@ -39,7 +39,7 @@ export const id: Messages = {
       language: "Bahasa",
       languageAria: "Pilih bahasa",
       more: "Lainnya",
-      info: { about: "Tentang Kami", contact: "Hubungi Kami", privacy: "Kebijakan Privasi" },
+      info: { about: "Tentang Kami", contact: "Hubungi Kami", privacy: "Kebijakan Privasi", terms: "Ketentuan Penggunaan" },
     },
     /** 404 page. */
     notFound: {
@@ -351,7 +351,7 @@ export const id: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Konverter Inci ke Piksel (in ke px) - Hitung Piksel di DPI/PPI Apa Pun",
+      siteTitle: "Konverter Inci ke Piksel (in ke px) - DPI/PPI yang Dapat Diatur",
       siteDescription:
         "Konverter dan kalkulator inci ke piksel gratis dan instan untuk DPI apa pun. Konversi (in ke px) pada 72, 96, 150, 300, atau DPI kustom untuk mendapatkan ukuran piksel yang tepat.",
     },
@@ -366,10 +366,13 @@ export const id: Messages = {
     },
     footer: {
       blurb:
-        "Konverter inci ke piksel gratis untuk layar dan cetak. Konversi ukuran apa pun pada DPI apa pun, periksa ukuran cetak, dan temukan nilai umum di satu tempat.",
+        "Konverter inci ke piksel gratis untuk layar, cetak, dan keperluan apa pun. Konversi ukuran apa pun pada DPI & PPI berapa pun, periksa ukuran, dan temukan nilai umum di satu tempat.",
       openConverter: "Buka konverter",
       pages: "Halaman",
       copyright: "©2026 InchestoPixel.com",
+      /** Shown after the copyright; {heart} becomes a heart icon. */
+      madeWith: "Dibuat dengan {heart}",
+      love: "cinta",
       backToTop: "KEMBALI KE ATAS",
     },
     // Content: Content/Home Page Content (1).docx
@@ -654,6 +657,156 @@ export const id: Messages = {
             ],
           },
         ],
+      } as InfoText,
+      terms: {
+        h1: "Ketentuan Penggunaan",
+        description: "Ketentuan penggunaan Inches to Pixel: konverter gratis yang disediakan apa adanya, cara Anda boleh memakai situs dan hasilnya, serta batas tanggung jawab kami.",
+        intro: "Ketentuan Penggunaan ini berlaku untuk penggunaan Anda atas Inches to Pixel (InchestoPixel.com), termasuk konverter, kalkulator, tabel referensi, dan panduannya. Harap baca dengan saksama. Dengan menggunakan situs ini, Anda menyetujui ketentuan ini.",
+        sections: [
+          {
+            heading: "Persetujuan atas ketentuan ini",
+            blocks: [
+              {
+                type: "p",
+                text: "Dengan mengakses atau menggunakan situs ini, Anda menyatakan telah membaca, memahami, dan menyetujui Ketentuan Penggunaan ini. Jika Anda tidak setuju, jangan gunakan situs ini."
+              }
+            ]
+          },
+          {
+            heading: "Tentang layanan",
+            blocks: [
+              {
+                type: "p",
+                text: "Inches to Pixel adalah alat online gratis yang mengonversi ukuran fisik, seperti inci, menjadi dimensi piksel pada DPI atau PPI pilihan Anda, dan sebaliknya. Situs ini juga menyediakan tabel referensi dan penjelasan untuk kebutuhan cetak dan layar."
+              },
+              {
+                type: "p",
+                text: "Layanan ini gratis. Anda tidak memerlukan akun, dan perhitungan dijalankan di browser Anda."
+              }
+            ]
+          },
+          {
+            heading: "Menggunakan situs",
+            blocks: [
+              {
+                type: "p",
+                text: "Anda boleh menggunakan situs ini untuk keperluan pribadi, pendidikan, dan komersial, termasuk proyek klien. Saat menggunakannya, Anda setuju untuk tidak:"
+              },
+              {
+                type: "list",
+                items: [
+                  "Menggunakan situs dengan cara apa pun yang melanggar hukum atau peraturan yang berlaku.",
+                  "Mencoba mendapatkan akses tanpa izin ke situs, servernya, atau sistem terkait.",
+                  "Mengganggu atau membebani situs, misalnya dengan permintaan otomatis, scraping, atau serangan.",
+                  "Menyalin, menerbitkan ulang, atau menjual situs atau sebagian besar kontennya sebagai milik Anda.",
+                  "Mengirim pesan yang melanggar hukum, kasar, atau menyesatkan melalui formulir kontak."
+                ]
+              }
+            ]
+          },
+          {
+            heading: "Ketepatan hasil",
+            blocks: [
+              {
+                type: "p",
+                text: "Konversi menggunakan rumus standar: piksel = inci × DPI/PPI. Kami berupaya menjaga kalkulator dan tabel tetap benar, tetapi hasil dapat dibulatkan ke piksel utuh, dan resolusi yang tepat bergantung pada proyek Anda."
+              },
+              {
+                type: "p",
+                text: "Selalu periksa nilai penting, seperti ukuran cetak, bleed, dan persyaratan resolusi, dengan percetakan, penerbit, atau spesifikasi yang Anda ikuti sebelum produksi akhir. Anda bertanggung jawab atas cara Anda menggunakan hasilnya."
+              }
+            ]
+          },
+          {
+            heading: "Bukan nasihat profesional",
+            blocks: [
+              {
+                type: "p",
+                text: "Konten di situs ini adalah informasi umum untuk membantu Anda memahami ukuran gambar dan resolusi. Konten ini bukan nasihat profesional di bidang cetak, desain, atau teknis untuk situasi khusus Anda."
+              }
+            ]
+          },
+          {
+            heading: "Hak kekayaan intelektual",
+            blocks: [
+              {
+                type: "p",
+                text: "Desain, teks, grafis, logo, dan kode situs ini adalah milik Inches to Pixel dan dilindungi oleh hak cipta serta hukum lainnya. Anda boleh membagikan tautan ke halaman mana pun. Anda tidak boleh menyalin atau menggunakan ulang sebagian besar situs tanpa izin tertulis dari kami."
+              },
+              {
+                type: "p",
+                text: "Angka yang Anda hitung adalah milik Anda dan bebas digunakan dalam pekerjaan Anda."
+              }
+            ]
+          },
+          {
+            heading: "Tautan ke situs lain",
+            blocks: [
+              {
+                type: "p",
+                text: "Beberapa halaman menautkan ke situs lain, seperti halaman bantuan perangkat lunak. Kami menyediakan tautan ini demi kemudahan. Kami tidak mengendalikan situs tersebut dan tidak bertanggung jawab atas konten, ketersediaan, atau praktik privasinya."
+              }
+            ]
+          },
+          {
+            heading: "Ketersediaan dan perubahan situs",
+            blocks: [
+              {
+                type: "p",
+                text: "Kami berupaya menjaga situs tetap tersedia, tetapi kami tidak menjamin situs akan selalu online, tanpa gangguan, atau bebas dari kesalahan. Kami dapat mengubah, menambah, atau menghapus fitur, halaman, atau konten kapan saja tanpa pemberitahuan."
+              }
+            ]
+          },
+          {
+            heading: "Penafian jaminan",
+            blocks: [
+              {
+                type: "p",
+                text: "Situs dan kontennya disediakan “apa adanya” dan “sebagaimana tersedia”, tanpa jaminan apa pun, baik tersurat maupun tersirat, termasuk jaminan ketepatan, kesesuaian untuk tujuan tertentu, dan tidak adanya pelanggaran."
+              }
+            ]
+          },
+          {
+            heading: "Batasan tanggung jawab",
+            blocks: [
+              {
+                type: "p",
+                text: "Sejauh diizinkan oleh hukum, Inches to Pixel tidak bertanggung jawab atas kerugian atau kerusakan langsung, tidak langsung, insidental, atau konsekuensial yang timbul dari penggunaan, atau ketidakmampuan menggunakan, situs atau hasilnya. Ini termasuk biaya cetak ulang, pekerjaan yang hilang, atau hilangnya keuntungan."
+              },
+              {
+                type: "p",
+                text: "Tidak ada isi ketentuan ini yang membatasi hak Anda yang tidak dapat dibatasi menurut hukum yang berlaku bagi Anda."
+              }
+            ]
+          },
+          {
+            heading: "Privasi",
+            blocks: [
+              {
+                type: "p",
+                text: "[Kebijakan Privasi](privacy) kami menjelaskan informasi apa yang ditangani situs ini dan bagaimana caranya. Dengan menggunakan situs ini, Anda juga menyetujui kebijakan tersebut."
+              }
+            ]
+          },
+          {
+            heading: "Perubahan atas ketentuan ini",
+            blocks: [
+              {
+                type: "p",
+                text: "Kami dapat memperbarui Ketentuan Penggunaan ini dari waktu ke waktu. Tanggal di bagian atas halaman ini menunjukkan kapan terakhir diperbarui. Jika Anda terus menggunakan situs setelah ada perubahan, Anda menyetujui ketentuan yang diperbarui."
+              }
+            ]
+          },
+          {
+            heading: "Hubungi kami",
+            blocks: [
+              {
+                type: "p",
+                text: "Jika Anda memiliki pertanyaan tentang Ketentuan Penggunaan ini, gunakan [formulir kontak](contact) kami atau kirim email ke contact@inchestopixel.com."
+              }
+            ]
+          }
+        ]
       } as InfoText,
     },
     hubs: {

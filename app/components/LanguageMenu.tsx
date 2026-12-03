@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { useI18n } from "../i18n/client";
+import { footerHeadingClass } from "./ui";
 import { LOCALES, LOCALE_INFO, localePath, splitLocale } from "../i18n/config";
 
 /** The current page's English path, so a language link opens the same page in that language. */
@@ -96,7 +97,7 @@ export function LanguageLinks({ title }: { title: string }) {
   const path = useEnglishPath();
   return (
     <nav aria-label={title}>
-      <p className="text-[11px] font-semibold tracking-widest text-ink-muted uppercase">{title}</p>
+      <h2 className={footerHeadingClass}>{title}</h2>
       <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
         {LOCALES.map((l) => (
           <li key={l}>

@@ -1,4 +1,4 @@
-import { AppWindow, House, Mail, Printer, Ruler, ShieldCheck, Table as TableIcon, UsersRound } from "lucide-react";
+import { AppWindow, House, Mail, Printer, Ruler, ScrollText, ShieldCheck, Table as TableIcon, UsersRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { InfoKey, PageKey } from "../../lib/hubs";
 
@@ -17,4 +17,5 @@ export const INFO_ICONS: Record<InfoKey, LucideIcon> = {
   about: UsersRound,
   contact: Mail,
   privacy: ShieldCheck,
+  terms: ScrollText,
 };

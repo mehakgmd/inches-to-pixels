@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUp, Map } from "lucide-react";
+import { ArrowRight, ArrowUp, Heart, Map } from "lucide-react";
 import { localePath, type Locale } from "../i18n/config";
 import { getMessages } from "../i18n/messages";
 import { INFO_KEYS, INFO_PATH, PAGE_KEYS, PAGE_PATH, SITEMAP_PATH } from "../lib/hubs";
 import { INFO_ICONS } from "./hub/icons";
 import { PAGE_ICONS } from "./hub/parts";
 import { LanguageLinks } from "./LanguageMenu";
+import { footerHeadingClass } from "./ui";
 
-const headingClass = "text-[11px] font-semibold tracking-widest text-ink-muted uppercase";
 const linkClass = "text-sm text-ink-soft transition-colors hover:text-brand-700";
 
 export default function Footer({ locale }: { locale: Locale }) {
@@ -47,7 +47,7 @@ export default function Footer({ locale }: { locale: Locale }) {
 
           {/* Pages */}
           <nav aria-label={t.pages} className="lg:col-span-4">
-            <p className={headingClass}>{t.pages}</p>
+            <h2 className={footerHeadingClass}>{t.pages}</h2>
             {/* Two columns, like the language list beside it */}
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
               {PAGE_KEYS.map((key) => {
@@ -90,8 +90,25 @@ export default function Footer({ locale }: { locale: Locale }) {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row">
-          <p dir="auto" className="text-center text-xs text-ink-muted sm:text-start">
-            {t.copyright}
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm font-medium text-ink sm:justify-start sm:text-start">
+            <span dir="ltr">{t.copyright}</span>
+            <span aria-hidden="true" className="text-ink-muted">
+              ·
+            </span>
+            {/* "Made with ♥": the heart is an icon, with the word for love for screen readers */}
+            <span className="inline-flex items-center gap-1.5">
+              {t.madeWith.split("{heart}").map((part, i) =>
+                i === 0 ? (
+                  part
+                ) : (
+                  <span key={i} className="contents">
+                    <Heart className="h-4 w-4 fill-red-500 text-red-500" aria-hidden="true" />
+                    <span className="sr-only">{t.love}</span>
+                    {part}
+                  </span>
+                ),
+              )}
+            </span>
           </p>
           <a
             href="#top"

@@ -39,7 +39,7 @@ export const fr: Messages = {
       language: "Langue",
       languageAria: "Choisir la langue",
       more: "Plus",
-      info: { about: "À propos", contact: "Contact", privacy: "Politique de confidentialité" },
+      info: { about: "À propos", contact: "Contact", privacy: "Politique de confidentialité", terms: "Conditions d’utilisation" },
     },
     /** 404 page. */
     notFound: {
@@ -351,7 +351,7 @@ export const fr: Messages = {
   },
   content: {
     meta: {
-      siteTitle: "Convertisseur pouces en pixels (in en px) - Calculez les pixels à tout DPI/PPI",
+      siteTitle: "Convertisseur pouces en pixels (in en px) - DPI/PPI personnalisable",
       siteDescription:
         "Convertisseur et calculateur pouces en pixels gratuit et instantané, à n’importe quel DPI. Convertissez (in en px) à 72, 96, 150, 300 ou un DPI personnalisé pour obtenir des tailles exactes en pixels.",
     },
@@ -366,10 +366,13 @@ export const fr: Messages = {
     },
     footer: {
       blurb:
-        "Convertisseur gratuit de pouces en pixels pour l’écran et l’impression. Convertissez n’importe quelle taille à n’importe quel DPI, vérifiez les formats d’impression et retrouvez les valeurs courantes au même endroit.",
+        "Convertisseur gratuit de pouces en pixels pour l’écran, l’impression et tout le reste. Convertissez n’importe quelle taille à n’importe quel DPI et PPI, vérifiez les formats et retrouvez les valeurs courantes au même endroit.",
       openConverter: "Ouvrir le convertisseur",
       pages: "Pages",
       copyright: "©2026 InchestoPixel.com",
+      /** Shown after the copyright; {heart} becomes a heart icon. */
+      madeWith: "Fait avec {heart}",
+      love: "amour",
       backToTop: "RETOUR EN HAUT",
     },
     // Content: Content/Home Page Content (1).docx
@@ -654,6 +657,156 @@ export const fr: Messages = {
             ],
           },
         ],
+      } as InfoText,
+      terms: {
+        h1: "Conditions d’utilisation",
+        description: "Les conditions d’utilisation d’Inches to Pixel : un convertisseur gratuit fourni en l’état, l’usage que vous pouvez faire du site et de ses résultats, et les limites de notre responsabilité.",
+        intro: "Les présentes Conditions d’utilisation s’appliquent à votre utilisation d’Inches to Pixel (InchestoPixel.com), y compris ses convertisseurs, calculateurs, tableaux de référence et guides. Veuillez les lire attentivement. En utilisant le site, vous acceptez ces conditions.",
+        sections: [
+          {
+            heading: "Acceptation des conditions",
+            blocks: [
+              {
+                type: "p",
+                text: "En accédant au site ou en l’utilisant, vous confirmez avoir lu, compris et accepté les présentes Conditions d’utilisation. Si vous ne les acceptez pas, veuillez ne pas utiliser le site."
+              }
+            ]
+          },
+          {
+            heading: "À propos du service",
+            blocks: [
+              {
+                type: "p",
+                text: "Inches to Pixel est un outil en ligne gratuit qui convertit des mesures physiques, comme les pouces, en dimensions en pixels selon le DPI ou le PPI choisi, et inversement. Le site propose aussi des tableaux de référence et des explications pour l’impression et l’écran."
+              },
+              {
+                type: "p",
+                text: "Le service est gratuit. Aucun compte n’est nécessaire et les calculs s’effectuent dans votre navigateur."
+              }
+            ]
+          },
+          {
+            heading: "Utilisation du site",
+            blocks: [
+              {
+                type: "p",
+                text: "Vous pouvez utiliser le site pour des travaux personnels, pédagogiques et commerciaux, y compris des projets pour des clients. En l’utilisant, vous vous engagez à ne pas :"
+              },
+              {
+                type: "list",
+                items: [
+                  "utiliser le site d’une manière contraire aux lois ou réglementations applicables ;",
+                  "tenter d’accéder sans autorisation au site, à ses serveurs ou aux systèmes associés ;",
+                  "perturber ou surcharger le site, par exemple au moyen de requêtes automatisées, d’extraction de données (scraping) ou d’attaques ;",
+                  "copier, republier ou vendre le site ou une partie importante de son contenu comme s’il s’agissait du vôtre ;",
+                  "envoyer des messages illicites, injurieux ou trompeurs au moyen du formulaire de contact."
+                ]
+              }
+            ]
+          },
+          {
+            heading: "Exactitude des résultats",
+            blocks: [
+              {
+                type: "p",
+                text: "Les conversions reposent sur la formule standard : pixels = pouces × DPI/PPI. Nous veillons à l’exactitude des calculateurs et des tableaux, mais les résultats peuvent être arrondis au pixel entier, et la bonne résolution dépend de votre projet."
+              },
+              {
+                type: "p",
+                text: "Vérifiez toujours les valeurs importantes, comme les formats d’impression, le fond perdu et les exigences de résolution, auprès de votre imprimeur, de votre éditeur ou selon la spécification que vous suivez avant la production finale. Vous êtes responsable de l’usage que vous faites des résultats."
+              }
+            ]
+          },
+          {
+            heading: "Aucun conseil professionnel",
+            blocks: [
+              {
+                type: "p",
+                text: "Le contenu du site est une information générale destinée à vous aider à comprendre les tailles d’image et la résolution. Il ne constitue pas un conseil professionnel en impression, en design ou en technique adapté à votre situation."
+              }
+            ]
+          },
+          {
+            heading: "Propriété intellectuelle",
+            blocks: [
+              {
+                type: "p",
+                text: "Le design, les textes, les graphismes, le logo et le code du site appartiennent à Inches to Pixel et sont protégés par le droit d’auteur et d’autres lois. Vous pouvez partager des liens vers n’importe quelle page. Vous ne pouvez pas copier ni réutiliser une partie importante du site sans notre autorisation écrite."
+              },
+              {
+                type: "p",
+                text: "Les valeurs que vous calculez vous appartiennent et vous pouvez les utiliser librement dans vos travaux."
+              }
+            ]
+          },
+          {
+            heading: "Liens vers d’autres sites",
+            blocks: [
+              {
+                type: "p",
+                text: "Certaines pages renvoient vers d’autres sites, comme des pages d’aide de logiciels. Ces liens sont fournis pour votre commodité. Nous ne contrôlons pas ces sites et ne sommes pas responsables de leur contenu, de leur disponibilité ni de leurs pratiques en matière de confidentialité."
+              }
+            ]
+          },
+          {
+            heading: "Disponibilité et modifications du site",
+            blocks: [
+              {
+                type: "p",
+                text: "Nous nous efforçons de maintenir le site accessible, mais nous ne garantissons pas qu’il sera toujours en ligne, sans interruption ni erreur. Nous pouvons modifier, ajouter ou supprimer des fonctionnalités, des pages ou du contenu à tout moment et sans préavis."
+              }
+            ]
+          },
+          {
+            heading: "Exclusion de garanties",
+            blocks: [
+              {
+                type: "p",
+                text: "Le site et son contenu sont fournis « en l’état » et « selon disponibilité », sans garantie d’aucune sorte, expresse ou implicite, y compris les garanties d’exactitude, d’adéquation à un usage particulier et d’absence de contrefaçon."
+              }
+            ]
+          },
+          {
+            heading: "Limitation de responsabilité",
+            blocks: [
+              {
+                type: "p",
+                text: "Dans toute la mesure permise par la loi, Inches to Pixel ne saurait être tenu responsable de toute perte ou de tout dommage direct, indirect, accessoire ou consécutif résultant de l’utilisation ou de l’impossibilité d’utiliser le site ou ses résultats. Cela comprend les frais de réimpression, le travail perdu et le manque à gagner."
+              },
+              {
+                type: "p",
+                text: "Aucune disposition des présentes conditions ne limite les droits dont vous disposez et qui ne peuvent pas être limités en vertu de la loi qui vous est applicable."
+              }
+            ]
+          },
+          {
+            heading: "Confidentialité",
+            blocks: [
+              {
+                type: "p",
+                text: "Notre [Politique de confidentialité](privacy) explique quelles informations le site traite et de quelle manière. En utilisant le site, vous acceptez également cette politique."
+              }
+            ]
+          },
+          {
+            heading: "Modifications des conditions",
+            blocks: [
+              {
+                type: "p",
+                text: "Nous pouvons mettre à jour les présentes Conditions d’utilisation de temps à autre. La date indiquée en haut de cette page correspond à leur dernière mise à jour. Si vous continuez à utiliser le site après une modification, vous acceptez les conditions mises à jour."
+              }
+            ]
+          },
+          {
+            heading: "Nous contacter",
+            blocks: [
+              {
+                type: "p",
+                text: "Pour toute question sur les présentes Conditions d’utilisation, utilisez notre [formulaire de contact](contact) ou écrivez à contact@inchestopixel.com."
+              }
+            ]
+          }
+        ]
       } as InfoText,
     },
     hubs: {

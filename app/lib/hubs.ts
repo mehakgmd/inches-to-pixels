@@ -195,18 +195,19 @@ export const PAGE_PATH: Record<PageKey, string> = {
 
 /* ---------- information pages (About Us, Privacy Policy) ---------- */
 
-export type InfoKey = "about" | "contact" | "privacy";
+export type InfoKey = "about" | "contact" | "privacy" | "terms";
 
 /** Human-readable sitemap page (linked from the footer only). */
 export const SITEMAP_PATH = "/sitemap/";
 
 /** Order in the "More" menu and the footer. */
-export const INFO_KEYS: InfoKey[] = ["about", "contact", "privacy"];
+export const INFO_KEYS: InfoKey[] = ["about", "contact", "privacy", "terms"];
 
 export const INFO_PATH: Record<InfoKey, string> = {
   about: "/about-us/",
   contact: "/contact-us/",
   privacy: "/privacy-policy/",
+  terms: "/terms-of-use/",
 };
 
 /** Date shown as "Last updated" on each information page (YYYY-MM-DD). Change it when the text changes. */
@@ -214,6 +215,7 @@ export const INFO_UPDATED: Record<InfoKey, string> = {
   about: "2026-11-25",
   contact: "2026-11-25",
   privacy: "2026-11-25",
+  terms: "2026-12-03",
 };
 
 /** Words of an information page. */
@@ -239,5 +241,20 @@ export const INFO_SECTION_IDS: Record<InfoKey, string[]> = {
     "childrens-privacy",
     "your-choices",
     "changes-to-this-policy",
+  ],
+  terms: [
+    "acceptance-of-these-terms",
+    "about-the-service",
+    "using-the-website",
+    "accuracy-of-results",
+    "no-professional-advice",
+    "intellectual-property",
+    "links-to-other-websites",
+    "availability-and-changes",
+    "disclaimer-of-warranties",
+    "limitation-of-liability",
+    "privacy",
+    "changes-to-these-terms",
+    "contact-us",
   ],
 };

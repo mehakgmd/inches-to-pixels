@@ -65,7 +65,7 @@ const ui = {
     language: "Language",
     languageAria: "Choose language",
     more: "More",
-    info: { about: "About Us", contact: "Contact Us", privacy: "Privacy Policy" },
+    info: { about: "About Us", contact: "Contact Us", privacy: "Privacy Policy", terms: "Terms of Use" },
   },
   /** 404 page. */
   notFound: {
@@ -392,7 +392,7 @@ const ui = {
 
 const content = {
   meta: {
-    siteTitle: "Inches to Pixels Converter (in to px) - Calculate Pixels at Any DPI/PPI",
+    siteTitle: "Inches to Pixels Converter (In to px) - Customizable DPI/PPI",
     siteDescription:
       "Free, instant inches to pixels converter and calculator at any DPI. Convert (in to px) at 72, 96, 150, 300, or custom DPI to get exact pixel sizes.",
   },
@@ -407,10 +407,13 @@ const content = {
   },
   footer: {
     blurb:
-      "Free inches to pixels converter for screens and print. Convert any size at any DPI, check print sizes and look up common values in one place.",
+      "Free inches to pixels converter for screens, print and anything. Convert any size at any DPI & PPI, check sizes and look up common values in one place.",
     openConverter: "Open the converter",
     pages: "Pages",
     copyright: "©2026 InchestoPixel.com",
+    /** Shown after the copyright; {heart} becomes a heart icon. */
+    madeWith: "Made with {heart}",
+    love: "love",
     backToTop: "BACK TO TOP",
   },
   // Content: Content/Home Page Content (1).docx
@@ -695,6 +698,156 @@ const content = {
           ],
         },
       ],
+    } as InfoText,
+    terms: {
+      h1: "Terms of Use",
+      description: "The terms for using Inches to Pixel: a free converter provided as is, how you may use the website and its results, and the limits of our responsibility.",
+      intro: "These Terms of Use apply to your use of Inches to Pixel (InchestoPixel.com), including its converters, calculators, reference tables and guides. Please read them carefully. By using the website, you agree to these terms.",
+      sections: [
+        {
+          heading: "Acceptance of these terms",
+          blocks: [
+            {
+              type: "p",
+              text: "By accessing or using the website, you confirm that you have read, understood and agree to these Terms of Use. If you do not agree, please do not use the website."
+            }
+          ]
+        },
+        {
+          heading: "About the service",
+          blocks: [
+            {
+              type: "p",
+              text: "Inches to Pixel is a free online tool that converts physical measurements, such as inches, into pixel dimensions at a chosen DPI or PPI, and back again. The website also offers reference tables and explanations for print and screen work."
+            },
+            {
+              type: "p",
+              text: "The service is free. You do not need an account, and calculations run in your browser."
+            }
+          ]
+        },
+        {
+          heading: "Using the website",
+          blocks: [
+            {
+              type: "p",
+              text: "You may use the website for personal, educational and commercial work, including client projects. When using it, you agree not to:"
+            },
+            {
+              type: "list",
+              items: [
+                "Use the website in any way that breaks applicable laws or regulations.",
+                "Try to gain unauthorized access to the website, its servers or related systems.",
+                "Disrupt or overload the website, for example with automated requests, scraping or attacks.",
+                "Copy, republish or sell the website or substantial parts of its content as your own.",
+                "Send unlawful, abusive or misleading messages through the contact form."
+              ]
+            }
+          ]
+        },
+        {
+          heading: "Accuracy of results",
+          blocks: [
+            {
+              type: "p",
+              text: "Conversions use the standard formula: pixels = inches × DPI/PPI. We work to keep the calculators and tables correct, but results may be rounded to whole pixels, and the right resolution depends on your project."
+            },
+            {
+              type: "p",
+              text: "Always check important values, such as print sizes, bleed and resolution requirements, with your printer, publisher or the specification you are working to before final production. You are responsible for how you use the results."
+            }
+          ]
+        },
+        {
+          heading: "No professional advice",
+          blocks: [
+            {
+              type: "p",
+              text: "Content on the website is general information to help you understand image sizes and resolution. It is not professional printing, design or technical advice for your specific situation."
+            }
+          ]
+        },
+        {
+          heading: "Intellectual property",
+          blocks: [
+            {
+              type: "p",
+              text: "The website’s design, text, graphics, logo and code belong to Inches to Pixel and are protected by copyright and other laws. You may share links to any page. You may not copy or reuse substantial parts of the website without our written permission."
+            },
+            {
+              type: "p",
+              text: "The numbers you calculate are yours to use freely in your own work."
+            }
+          ]
+        },
+        {
+          heading: "Links to other websites",
+          blocks: [
+            {
+              type: "p",
+              text: "Some pages link to other websites, such as software help pages. We provide these links for convenience. We do not control those websites and are not responsible for their content, availability or privacy practices."
+            }
+          ]
+        },
+        {
+          heading: "Availability and changes to the website",
+          blocks: [
+            {
+              type: "p",
+              text: "We aim to keep the website available, but we do not guarantee that it will always be online, uninterrupted or free of errors. We may change, add or remove features, pages or content at any time without notice."
+            }
+          ]
+        },
+        {
+          heading: "Disclaimer of warranties",
+          blocks: [
+            {
+              type: "p",
+              text: "The website and its content are provided “as is” and “as available”, without warranties of any kind, whether express or implied, including warranties of accuracy, fitness for a particular purpose and non-infringement."
+            }
+          ]
+        },
+        {
+          heading: "Limitation of liability",
+          blocks: [
+            {
+              type: "p",
+              text: "To the fullest extent permitted by law, Inches to Pixel is not liable for any direct, indirect, incidental or consequential loss or damage arising from your use of, or inability to use, the website or its results. This includes costs of reprinting, lost work or lost profits."
+            },
+            {
+              type: "p",
+              text: "Nothing in these terms limits any rights you have that cannot be limited under the law that applies to you."
+            }
+          ]
+        },
+        {
+          heading: "Privacy",
+          blocks: [
+            {
+              type: "p",
+              text: "Our [Privacy Policy](privacy) explains what information the website handles and how. By using the website, you also accept that policy."
+            }
+          ]
+        },
+        {
+          heading: "Changes to these terms",
+          blocks: [
+            {
+              type: "p",
+              text: "We may update these Terms of Use from time to time. The date at the top of this page shows when they were last updated. If you keep using the website after a change, you accept the updated terms."
+            }
+          ]
+        },
+        {
+          heading: "Contact us",
+          blocks: [
+            {
+              type: "p",
+              text: "If you have questions about these Terms of Use, please use our [contact form](contact) or email contact@inchestopixel.com."
+            }
+          ]
+        }
+      ]
     } as InfoText,
   },
   hubs: {
