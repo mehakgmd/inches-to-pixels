@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import Navbar from "../Navbar";
 import FaqSection from "../FaqSection";
 import HubCalculator from "./HubCalculator";
+import SingleLengthConverter from "./SingleLengthConverter";
 import Blocks from "./Blocks";
 import { AnswerBox, DataTable, PAGE_ICONS, RelatedLinks, SectionCard } from "./parts";
 import { localePath, type Locale } from "../../i18n/config";
@@ -63,7 +64,11 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
             ))}
 
             <div className="mt-7">
-              <HubCalculator config={hub.calc} />
+              {hub.calc.single ? (
+                <SingleLengthConverter length={hub.calc.w} dpi={hub.calc.dpi} />
+              ) : (
+                <HubCalculator config={hub.calc} />
+              )}
             </div>
           </div>
         </section>

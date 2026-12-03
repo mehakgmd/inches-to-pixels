@@ -210,7 +210,8 @@ export default function HubCalculator({ config }: { config: CalcConfig }) {
                 reverse ? "text-brand-700" : "text-violet-700"
               }`}
             >
-              {result.main}
+              {/* Numbers and units read left to right in every language, also in Arabic */}
+              <span dir="ltr">{result.main}</span>
             </p>
             <p className="mt-0.5 text-sm text-ink-muted tabular-nums">{result.sub}</p>
           </>

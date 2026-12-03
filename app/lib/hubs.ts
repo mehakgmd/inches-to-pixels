@@ -56,6 +56,8 @@ export interface CalcConfig {
   presets?: boolean;
   /** Label the resolution "PPI" instead of "DPI". */
   ppi?: boolean;
+  /** Show the homepage's single-length converter instead of the compact calculator (`w` is the starting length). */
+  single?: boolean;
 }
 
 /** Words of a topic page. */
@@ -156,7 +158,7 @@ export const HUB_CONFIG: Record<HubKey, Pick<Hub, "path" | "calc" | "showRelated
   software: { path: "/inches-to-pixels-software/", calc: { mode: "in", w: 4, h: 6, dpi: 300, ppi: true } },
   print: { path: "/inches-to-pixels-for-print-and-photos/", calc: { mode: "in", w: 4, h: 6, dpi: 300, ppi: true } },
   sizes: { path: "/common-sizes-in-pixels/", calc: { mode: "in", w: 8.5, h: 11, dpi: 300, presets: true, ppi: true } },
-  chart: { path: "/inches-to-pixels-chart/", calc: { mode: "in", w: 2, h: 2, dpi: 300 } },
+  chart: { path: "/inches-to-pixels-chart/", calc: { mode: "in", w: 2, h: 2, dpi: 300, single: true } },
 };
 
 /** Section ids per page, in section order. Kept in English so links and anchors work in every language. */
