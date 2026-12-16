@@ -14,12 +14,6 @@ interface InchesConverterProps {
   widthInches: number;
   heightInches: number;
   onDimensionsChange: (w: number, h: number) => void;
-  /** Show only the single-length converter, without the width × height tab (chart page). */
-  singleOnly?: boolean;
-  /** Starting length in inches for the single-length converter. */
-  initialSingle?: number;
-  /** Call the resolution "DPI" only, without "/PPI" (chart page). */
-  dpiOnly?: boolean;
 }
 
 const QUICK_SIZES = [
@@ -133,13 +127,9 @@ export default function InchesConverter({
   widthInches,
   heightInches,
   onDimensionsChange,
-  singleOnly = false,
-  initialSingle = 8,
-  dpiOnly = false,
 }: InchesConverterProps) {
   const { t: all, f } = useI18n();
   const t = all.converter;
-  const unit = (text: string) => (dpiOnly ? text.replace("DPI/PPI", "DPI") : text);
   const uid = useId();
   const ids = {
     tab2d: `${uid}-tab-2d`,
@@ -152,7 +142,7 @@ export default function InchesConverter({
   const [activeTab, setActiveTab] = useState<Tab>("1d");
   // Raw text of the field being edited. Every other field is derived from props.
   const [draft, setDraft] = useState<{ field: Field; value: string } | null>(null);
-  const [singleInches, setSingleInches] = useState(initialSingle);
+  const [singleInches, setSingleInches] = useState(8);
   const [lockAspectRatio, setLockAspectRatio] = useState(false);
   const [copied, setCopied] = useState<{ key: CopyKey; ok: boolean } | null>(null);
   const copyTimer = useRef<number | undefined>(undefined);
@@ -291,55 +281,48 @@ export default function InchesConverter({
       </h2>
       {/* Mode tabs and DPI control */}
       <div className="flex flex-col gap-4 border-b border-brand-400/20 pb-6 lg:flex-row lg:items-center lg:justify-between">
-        {singleOnly ? (
-          <p className="flex items-center gap-2 self-start rounded-xl bg-gradient-to-r from-brand-500 to-violet-500 px-4 py-2 text-xs font-bold tracking-wider text-on-brand uppercase shadow-md">
-            <ArrowRightLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            {t.tabLength}
-          </p>
-        ) : (
-          <div
-            role="tablist"
-            aria-label={t.modeAria}
-            className="flex rounded-xl border border-brand-400/25 bg-surface p-1"
+        <div
+          role="tablist"
+          aria-label={t.modeAria}
+          className="flex rounded-xl border border-brand-400/25 bg-surface p-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            id={ids.tab1d}
+            ref={(el) => {
+              tabRefs.current["1d"] = el;
+            }}
+            aria-selected={activeTab === "1d"}
+            aria-controls={ids.panel1d}
+            tabIndex={activeTab === "1d" ? 0 : -1}
+            onClick={() => setActiveTab("1d")}
+            onKeyDown={onTabKeyDown}
+            className={tabClass(activeTab === "1d")}
           >
-            <button
-              type="button"
-              role="tab"
-              id={ids.tab1d}
-              ref={(el) => {
-                tabRefs.current["1d"] = el;
-              }}
-              aria-selected={activeTab === "1d"}
-              aria-controls={ids.panel1d}
-              tabIndex={activeTab === "1d" ? 0 : -1}
-              onClick={() => setActiveTab("1d")}
-              onKeyDown={onTabKeyDown}
-              className={tabClass(activeTab === "1d")}
-            >
-              <ArrowRightLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="sm:hidden">{t.tabLengthShort}</span>
-              <span className="hidden sm:inline">{t.tabLength}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id={ids.tab2d}
-              ref={(el) => {
-                tabRefs.current["2d"] = el;
-              }}
-              aria-selected={activeTab === "2d"}
-              aria-controls={ids.panel2d}
-              tabIndex={activeTab === "2d" ? 0 : -1}
-              onClick={() => setActiveTab("2d")}
-              onKeyDown={onTabKeyDown}
-              className={tabClass(activeTab === "2d")}
-            >
-              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="sm:hidden">{t.tabSizeShort}</span>
-              <span className="hidden sm:inline">{t.tabSize}</span>
-            </button>
-          </div>
-        )}
+            <ArrowRightLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="sm:hidden">{t.tabLengthShort}</span>
+            <span className="hidden sm:inline">{t.tabLength}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id={ids.tab2d}
+            ref={(el) => {
+              tabRefs.current["2d"] = el;
+            }}
+            aria-selected={activeTab === "2d"}
+            aria-controls={ids.panel2d}
+            tabIndex={activeTab === "2d" ? 0 : -1}
+            onClick={() => setActiveTab("2d")}
+            onKeyDown={onTabKeyDown}
+            className={tabClass(activeTab === "2d")}
+          >
+            <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="sm:hidden">{t.tabSizeShort}</span>
+            <span className="hidden sm:inline">{t.tabSize}</span>
+          </button>
+        </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <label htmlFor={ids.dpi} className="text-xs font-semibold tracking-wider text-ink-soft uppercase">
@@ -365,7 +348,7 @@ export default function InchesConverter({
               className="w-16 bg-transparent text-end tabular-nums text-sm font-bold text-brand-700 focus:outline-none"
             />
             <span aria-hidden="true" className="ms-1.5 text-xs font-medium text-ink-muted">
-              {unit("DPI/PPI")}
+              DPI/PPI
             </span>
           </div>
           <span
@@ -569,12 +552,7 @@ export default function InchesConverter({
           </dl>
         </div>
       ) : (
-        <div
-          id={ids.panel1d}
-          role={singleOnly ? undefined : "tabpanel"}
-          aria-labelledby={singleOnly ? undefined : ids.tab1d}
-          className="mt-8"
-        >
+        <div id={ids.panel1d} role="tabpanel" aria-labelledby={ids.tab1d} className="mt-8">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-line bg-surface-muted p-5 shadow-md sm:p-6">
               <NumberField
@@ -678,14 +656,14 @@ export default function InchesConverter({
               {t.formulaTitle}
             </span>
             <p className="tabular-nums text-sm font-bold break-words text-ink">
-              {unit(t.formula)}{" "}
+              {t.formula}{" "}
               <span dir="ltr" className="block text-brand-700 sm:inline">
                 {activeTab === "2d"
                   ? `${canonical.wIn} in × ${currentDpi} = ${wPx} px`
                   : `${canonical.single} in × ${currentDpi} = ${singlePx} px`}
               </span>
             </p>
-            <p className="text-xs text-ink-muted">{unit(t.reverse)}</p>
+            <p className="text-xs text-ink-muted">{t.reverse}</p>
           </div>
 
           {activeTab === "2d" && (
