@@ -138,7 +138,7 @@ export const fr: Messages = {
       title: "Aperçu en direct",
       highlight: "des pouces en pixels",
       description:
-        "Voyez l’échelle physique en pouces se transformer en structures de pixels numériques en direct. Passez du dessin de précision à la loupe de joaillier, puis à l’exposition en galerie.",
+        "Visualisez comment vos dimensions en pouces se traduisent en pixels au PPI choisi. Modifiez la résolution pour comparer le résultat.",
       modeAria: "Mode d’aperçu",
       modes: { canvas: "Plan technique", loupe: "Loupe à pixels", gallery: "Salon de galerie" },
       zoomOut: "Zoom arrière",
@@ -446,7 +446,7 @@ export const fr: Messages = {
         intro:
           "Repérez votre mesure dans la colonne de gauche, puis lisez la ligne jusqu’à la résolution requise. Toutes les valeurs de conversion sont en pixels (px) et sont exactes.",
         dpiNote:
-          "Ici, les en-têtes DPI désignent la [résolution de l’image en PPI](print), et non la résolution matérielle de l’imprimante.",
+          "Ici, les en-têtes DPI désignent la [résolution de l’image en PPI](print), et non la résolution matérielle de l’imprimante. Pour d’autres longueurs, consultez le [tableau de conversion des pouces en pixels](chart).",
         table: homeTable("fr", { corner: "Taille (pouces)", col: "{ppi} DPI" }),
         caption: "Pouces en pixels à 72, 96, 150 et 300 DPI",
         after:
@@ -943,7 +943,7 @@ export const fr: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Chaque cellule indique les pixels d’une dimension au PPI indiqué. Appliquez le calcul séparément à la largeur et à la hauteur."
+                text: "Chaque cellule indique les pixels d’une dimension au PPI indiqué. Appliquez le calcul séparément à la largeur et à la hauteur. Pour des longueurs de 1/8 de pouce à 96 pouces, consultez le [tableau de conversion des pouces en pixels](chart)."
               },
               {
                 type: "table",
@@ -975,7 +975,7 @@ export const fr: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "Pour un travail dans Illustrator ou Adobe InDesign, déterminez d’abord si l’exigence porte sur une page physique ou sur une image matricielle. Utilisez la conversion pour calculer les pixels nécessaires à une image à sa taille d’impression prévue."
+                    text: "Pour un travail dans Illustrator ou Adobe InDesign, déterminez d’abord si l’exigence porte sur une page physique ou sur une image matricielle. Utilisez la conversion pour calculer les pixels nécessaires à une image à sa taille d’impression prévue. Pour les formats photo et d’impression, consultez [pouces en pixels pour l’impression et les photos](print)."
                   },
                   {
                     type: "p",
@@ -1178,7 +1178,7 @@ export const fr: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Ce sont des calculs exacts pour les dimensions indiquées, sans fond perdu ni bordures. La colonne 150 PPI sert de comparaison ; ce n’est pas une recommandation pour tous les tirages."
+                text: "Ce sont des calculs exacts pour les dimensions indiquées, sans fond perdu ni bordures. La colonne 150 PPI sert de comparaison ; ce n’est pas une recommandation pour tous les tirages. Pour les formats de papier comme US Letter et A4, consultez [les formats de papier courants en pixels](sizes)."
               },
               {
                 type: "table",
@@ -1302,6 +1302,7 @@ export const fr: Messages = {
       // Content: Content/Size Page Content.docx
       sizes: {
         nav: "Formats",
+        crumb: "Formats courants",
         h1: "Formats courants en pixels",
         seoTitle: "Formats courants en pixels à 72, 96, 150 et 300 PPI",
         description:
@@ -1350,11 +1351,11 @@ export const fr: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Pour de nombreux tirages de qualité, 300 PPI est un bon point de départ. Suivez les spécifications de votre imprimeur ; les grands tirages vus de loin peuvent nécessiter moins de résolution.",
+                text: "Pour de nombreux tirages de qualité, 300 PPI est un bon point de départ. Suivez les spécifications de votre imprimeur ; les grands tirages vus de loin peuvent nécessiter moins de résolution. Pour choisir la résolution de vos tirages, consultez [comment choisir le PPI pour l’impression photo](print).",
               },
               {
                 type: "p",
-                text: "Pour les sites web et les visuels numériques, choisissez des dimensions en pixels adaptées à l’écran ou à la plateforme visés. Le CSS définit 1 pouce comme 96 pixels CSS, mais cela ne signifie pas que chaque écran compte 96 pixels physiques par pouce. Ni 72 ni 96 PPI ne sont une exigence universelle pour les images web.",
+                text: "Pour les sites web et les visuels numériques, choisissez des dimensions en pixels adaptées à l’écran ou à la plateforme visés. Le CSS définit 1 pouce comme 96 pixels CSS, mais cela ne signifie pas que chaque écran compte 96 pixels physiques par pouce. Ni 72 ni 96 PPI ne sont une exigence universelle pour les images web. Pour les images dans les logiciels de création et de bureautique, consultez [pouces en pixels dans les logiciels](software).",
               },
             ],
           },
@@ -1420,13 +1421,14 @@ export const fr: Messages = {
       // Content: Content/Chart Page Content.docx
       chart: chartHub("fr", {
         nav: "Tableau",
+        crumb: "Tableau de conversion",
         h1: "Tableau de conversion des pouces en pixels",
         seoTitle: "Tableau de conversion pouces en pixels (72, 96, 150, 300 DPI)",
         description:
           "Tableau des pouces en pixels de 1/8 de pouce à 96 pouces à 72, 96, 150 et 300 DPI, avec les conversions courantes et la formule Pixels = Pouces × DPI.",
         answer: "Formule : Pixels = Pouces × DPI",
         intro:
-          "Ce tableau convertit des longueurs de 1/8 de pouce à 96 pouces en pixels à 72, 96, 150 et 300 DPI. Ici, DPI désigne la résolution de l’image en pixels par pouce (PPI). Repérez votre longueur dans la première colonne et lisez la valeur dans la colonne de votre résolution, ou utilisez le convertisseur ci-dessous pour toute autre valeur.",
+          "Ce tableau convertit des longueurs de 1/8 de pouce à 96 pouces en pixels à 72, 96, 150 et 300 DPI. Ici, DPI désigne la résolution de l’image en pixels par pouce (PPI). Repérez votre longueur dans la première colonne et lisez la valeur dans la colonne de votre résolution, ou utilisez le convertisseur ci-dessous pour toute autre valeur. Pour les formats de papier complets comme US Letter et A4, consultez [les formats de papier courants en pixels](sizes).",
         chart: {
           heading: "Pouces en pixels à 72, 96, 150 et 300 DPI",
           caption: "Tableau de conversion des pouces en pixels à 72, 96, 150 et 300 DPI",

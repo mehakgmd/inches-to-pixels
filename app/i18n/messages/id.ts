@@ -138,7 +138,7 @@ export const id: Messages = {
       title: "Pratinjau langsung",
       highlight: "inci ke piksel",
       description:
-        "Lihat skala fisik dalam inci berubah menjadi struktur piksel digital secara langsung. Beralih antara gambar teknik presisi, kaca pembesar piksel ala perhiasan, dan pameran galeri.",
+        "Pratinjau bagaimana ukuran inci pilihan Anda menjadi piksel pada PPI yang dipilih. Ubah resolusi untuk membandingkan hasilnya.",
       modeAria: "Mode pratinjau",
       modes: { canvas: "Kanvas teknik", loupe: "Kaca pembesar piksel", gallery: "Salon galeri" },
       zoomOut: "Perkecil",
@@ -446,7 +446,7 @@ export const id: Messages = {
         intro:
           "Cari ukuran Anda di kolom kiri, lalu baca ke kanan hingga resolusi yang dibutuhkan. Semua nilai konversi dalam piksel (px) dan bersifat tepat.",
         dpiNote:
-          "Di sini, judul kolom DPI mengacu pada [resolusi gambar dalam PPI](print), bukan resolusi perangkat keras printer.",
+          "Di sini, judul kolom DPI mengacu pada [resolusi gambar dalam PPI](print), bukan resolusi perangkat keras printer. Untuk panjang lainnya, lihat [tabel konversi inci ke piksel](chart).",
         table: homeTable("id", { corner: "Ukuran (inci)", col: "{ppi} DPI" }),
         caption: "Inci ke piksel pada 72, 96, 150, dan 300 DPI",
         after:
@@ -943,7 +943,7 @@ export const id: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Setiap sel menunjukkan piksel untuk satu dimensi pada PPI yang tertera. Terapkan perhitungan secara terpisah untuk lebar dan tinggi."
+                text: "Setiap sel menunjukkan piksel untuk satu dimensi pada PPI yang tertera. Terapkan perhitungan secara terpisah untuk lebar dan tinggi. Untuk panjang 1/8 inci hingga 96 inci, lihat [tabel konversi inci ke piksel](chart)."
               },
               {
                 type: "table",
@@ -975,7 +975,7 @@ export const id: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "Untuk pekerjaan di Illustrator atau Adobe InDesign, tentukan dulu apakah persyaratannya menyangkut halaman fisik atau gambar raster. Gunakan konversi untuk menghitung piksel yang dibutuhkan gambar pada ukuran cetak yang dimaksud."
+                    text: "Untuk pekerjaan di Illustrator atau Adobe InDesign, tentukan dulu apakah persyaratannya menyangkut halaman fisik atau gambar raster. Gunakan konversi untuk menghitung piksel yang dibutuhkan gambar pada ukuran cetak yang dimaksud. Untuk ukuran foto dan cetak, lihat [inci ke piksel untuk cetak dan foto](print)."
                   },
                   {
                     type: "p",
@@ -1178,7 +1178,7 @@ export const id: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Ini adalah perhitungan tepat untuk dimensi yang disebutkan, tanpa bleed dan bingkai. Kolom 150 PPI hanya sebagai perbandingan, bukan rekomendasi untuk semua cetakan."
+                text: "Ini adalah perhitungan tepat untuk dimensi yang disebutkan, tanpa bleed dan bingkai. Kolom 150 PPI hanya sebagai perbandingan, bukan rekomendasi untuk semua cetakan. Untuk ukuran kertas seperti US Letter dan A4, lihat [ukuran kertas umum dalam piksel](sizes)."
               },
               {
                 type: "table",
@@ -1302,6 +1302,7 @@ export const id: Messages = {
       // Content: Content/Size Page Content.docx
       sizes: {
         nav: "Ukuran",
+        crumb: "Ukuran umum",
         h1: "Ukuran Umum dalam Piksel",
         seoTitle: "Ukuran Umum dalam Piksel pada 72, 96, 150, dan 300 PPI",
         description:
@@ -1350,11 +1351,11 @@ export const id: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Untuk banyak cetakan berkualitas tinggi, 300 PPI adalah titik awal yang baik. Ikuti spesifikasi percetakan Anda; cetakan besar yang dilihat dari jauh mungkin membutuhkan resolusi lebih rendah.",
+                text: "Untuk banyak cetakan berkualitas tinggi, 300 PPI adalah titik awal yang baik. Ikuti spesifikasi percetakan Anda; cetakan besar yang dilihat dari jauh mungkin membutuhkan resolusi lebih rendah. Untuk memilih resolusi cetakan, lihat [cara memilih PPI untuk cetak foto](print).",
               },
               {
                 type: "p",
-                text: "Untuk situs web dan grafis digital, pilih dimensi piksel yang sesuai dengan layar atau platform tujuan. CSS mendefinisikan 1 inci sebagai 96 piksel CSS, tetapi itu tidak berarti setiap layar memiliki 96 piksel fisik per inci. Baik 72 maupun 96 PPI bukan persyaratan universal untuk gambar web.",
+                text: "Untuk situs web dan grafis digital, pilih dimensi piksel yang sesuai dengan layar atau platform tujuan. CSS mendefinisikan 1 inci sebagai 96 piksel CSS, tetapi itu tidak berarti setiap layar memiliki 96 piksel fisik per inci. Baik 72 maupun 96 PPI bukan persyaratan universal untuk gambar web. Untuk gambar di aplikasi desain dan perkantoran, lihat [inci ke piksel di perangkat lunak](software).",
               },
             ],
           },
@@ -1420,13 +1421,14 @@ export const id: Messages = {
       // Content: Content/Chart Page Content.docx
       chart: chartHub("id", {
         nav: "Tabel",
+        crumb: "Tabel konversi",
         h1: "Tabel Konversi Inci ke Piksel",
         seoTitle: "Tabel Konversi Inci ke Piksel (72, 96, 150, 300 DPI)",
         description:
           "Tabel inci ke piksel dari 1/8 inci hingga 96 inci pada 72, 96, 150, dan 300 DPI, lengkap dengan konversi umum dan rumus Piksel = Inci × DPI.",
         answer: "Rumus: Piksel = Inci × DPI",
         intro:
-          "Tabel ini mengonversi panjang dari 1/8 inci hingga 96 inci ke piksel pada 72, 96, 150, dan 300 DPI. Di sini, DPI berarti resolusi gambar dalam piksel per inci (PPI). Cari panjang Anda di kolom pertama lalu baca nilainya di kolom resolusi Anda, atau gunakan konverter di bawah untuk nilai lainnya.",
+          "Tabel ini mengonversi panjang dari 1/8 inci hingga 96 inci ke piksel pada 72, 96, 150, dan 300 DPI. Di sini, DPI berarti resolusi gambar dalam piksel per inci (PPI). Cari panjang Anda di kolom pertama lalu baca nilainya di kolom resolusi Anda, atau gunakan konverter di bawah untuk nilai lainnya. Untuk ukuran kertas lengkap seperti US Letter dan A4, lihat [ukuran kertas umum dalam piksel](sizes).",
         chart: {
           heading: "Inci ke piksel pada 72, 96, 150, dan 300 DPI",
           caption: "Tabel konversi inci ke piksel pada 72, 96, 150, dan 300 DPI",

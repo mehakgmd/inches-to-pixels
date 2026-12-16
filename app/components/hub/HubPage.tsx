@@ -5,6 +5,7 @@ import FaqSection from "../FaqSection";
 import HubCalculator from "./HubCalculator";
 import SingleLengthConverter from "./SingleLengthConverter";
 import Blocks from "./Blocks";
+import LinkedText from "./LinkedText";
 import { AnswerBox, DataTable, PAGE_ICONS, RelatedLinks, SectionCard } from "./parts";
 import { localePath, type Locale } from "../../i18n/config";
 import { getMessages } from "../../i18n/messages";
@@ -27,7 +28,7 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
           name: hub.h1,
           description: hub.description,
           home: ui.common.pageNames.home,
-          crumb: hub.nav,
+          crumb: hub.crumb ?? hub.nav,
           dateModified: PAGE_UPDATED[hub.key],
         })}
       />
@@ -60,7 +61,7 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
                 </li>
                 <li aria-current="page" className="flex items-center gap-1.5 truncate text-brand-700">
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  {hub.nav}
+                  {hub.crumb ?? hub.nav}
                 </li>
               </ol>
             </nav>
@@ -77,7 +78,7 @@ export default function HubPage({ locale, hub }: { locale: Locale; hub: Hub }) {
                 key={note}
                 className="mx-auto mt-3 max-w-2xl text-start text-sm leading-relaxed text-pretty text-ink-soft"
               >
-                {note}
+                <LinkedText text={note} locale={locale} />
               </p>
             ))}
 

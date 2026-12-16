@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { localePath, type Locale } from "../../i18n/config";
 import { getMessages } from "../../i18n/messages";
 import { HUB_KEYS, PAGE_KEYS, PAGE_PATH, type HubKey, type Table } from "../../lib/hubs";
-import { chipClass } from "../ui";
 import { PAGE_ICONS } from "./icons";
 import { AnswerBox } from "./AnswerBox";
 
@@ -90,16 +89,20 @@ export function TopicGrid({ locale }: { locale: Locale }) {
 
 /** Chip links to every page except the current one. */
 export function RelatedLinks({ locale, current }: { locale: Locale; current: HubKey }) {
-  const { ui, content } = getMessages(locale);
+  const { content } = getMessages(locale);
   return (
-    <ul className="mt-4 flex flex-wrap gap-2">
+    <ul className="mt-4 grid gap-2 sm:grid-cols-2">
       {PAGE_KEYS.filter((k) => k !== current).map((key) => {
         const Icon = PAGE_ICONS[key];
         return (
           <li key={key}>
-            <Link href={localePath(locale, PAGE_PATH[key])} className={chipClass(false, "sm")}>
-              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-              {key === "home" ? content.page.relatedHome : ui.common.pageNames[key]}
+            {/* Anchor text is the target page's own heading, so it says exactly where the link goes */}
+            <Link
+              href={localePath(locale, PAGE_PATH[key])}
+              className="flex h-full items-center gap-2.5 rounded-xl border border-line bg-surface-muted px-3.5 py-2.5 text-sm font-semibold text-ink-soft transition-colors hover:border-brand-400/50 hover:text-brand-700"
+            >
+              <Icon className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+              {key === "home" ? content.page.relatedHome : content.hubs[key].h1}
             </Link>
           </li>
         );

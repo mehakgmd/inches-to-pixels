@@ -138,7 +138,7 @@ export const pt: Messages = {
       title: "Pré-visualização ao vivo",
       highlight: "de polegadas para píxeis",
       description:
-        "Veja a escala física em polegadas transformar-se em estruturas de píxeis digitais em tempo real. Alterne entre o desenho de precisão, a lupa de joalheiro e a exposição em galeria.",
+        "Pré-visualize como as dimensões em polegadas selecionadas correspondem a píxeis no PPI escolhido. Altere a resolução para comparar o resultado.",
       modeAria: "Modo de pré-visualização",
       modes: { canvas: "Tela técnica", loupe: "Lupa de píxeis", gallery: "Salão de galeria" },
       zoomOut: "Diminuir zoom",
@@ -446,7 +446,7 @@ export const pt: Messages = {
         intro:
           "Encontre a sua medida na coluna da esquerda e leia na horizontal até à resolução pretendida. Todos os valores de conversão estão em píxeis (px) e são exatos.",
         dpiNote:
-          "Aqui, os cabeçalhos DPI referem-se à [resolução da imagem em PPI](print) e não à resolução de hardware da impressora.",
+          "Aqui, os cabeçalhos DPI referem-se à [resolução da imagem em PPI](print) e não à resolução de hardware da impressora. Para mais comprimentos, consulte a [tabela de conversão de polegadas para píxeis](chart).",
         table: homeTable("pt", { corner: "Tamanho (polegadas)", col: "{ppi} DPI" }),
         caption: "Polegadas para píxeis a 72, 96, 150 e 300 DPI",
         after:
@@ -943,7 +943,7 @@ export const pt: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Cada célula mostra os píxeis de uma dimensão ao PPI indicado. Aplique o cálculo separadamente à largura e à altura."
+                text: "Cada célula mostra os píxeis de uma dimensão ao PPI indicado. Aplique o cálculo separadamente à largura e à altura. Para comprimentos de 1/8 de polegada a 96 polegadas, consulte a [tabela de conversão de polegadas para píxeis](chart)."
               },
               {
                 type: "table",
@@ -975,7 +975,7 @@ export const pt: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "Em trabalhos no Illustrator ou no Adobe InDesign, identifique primeiro se o requisito diz respeito a uma página física ou a uma imagem rasterizada. Use a conversão para calcular os píxeis necessários para uma imagem no tamanho de impressão pretendido."
+                    text: "Em trabalhos no Illustrator ou no Adobe InDesign, identifique primeiro se o requisito diz respeito a uma página física ou a uma imagem rasterizada. Use a conversão para calcular os píxeis necessários para uma imagem no tamanho de impressão pretendido. Para tamanhos de fotografia e impressão, consulte [polegadas para píxeis para impressão e fotografias](print)."
                   },
                   {
                     type: "p",
@@ -1178,7 +1178,7 @@ export const pt: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "São cálculos exatos para as dimensões indicadas, sem sangria nem margens. A coluna de 150 PPI serve de comparação e não é uma recomendação para todas as impressões."
+                text: "São cálculos exatos para as dimensões indicadas, sem sangria nem margens. A coluna de 150 PPI serve de comparação e não é uma recomendação para todas as impressões. Para formatos de papel como US Letter e A4, consulte [formatos de papel comuns em píxeis](sizes)."
               },
               {
                 type: "table",
@@ -1302,6 +1302,7 @@ export const pt: Messages = {
       // Content: Content/Size Page Content.docx
       sizes: {
         nav: "Tamanhos",
+        crumb: "Tamanhos comuns",
         h1: "Tamanhos comuns em píxeis",
         seoTitle: "Tamanhos comuns em píxeis a 72, 96, 150 e 300 PPI",
         description:
@@ -1350,11 +1351,11 @@ export const pt: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Para muitas impressões de alta qualidade, 300 PPI é um bom ponto de partida. Siga as especificações da sua gráfica; impressões grandes vistas à distância podem precisar de menos resolução.",
+                text: "Para muitas impressões de alta qualidade, 300 PPI é um bom ponto de partida. Siga as especificações da sua gráfica; impressões grandes vistas à distância podem precisar de menos resolução. Para escolher a resolução das suas impressões, consulte [como escolher o PPI para impressões fotográficas](print).",
               },
               {
                 type: "p",
-                text: "Para sites e gráficos digitais, escolha dimensões em píxeis adequadas ao ecrã ou à plataforma pretendidos. O CSS define 1 polegada como 96 píxeis CSS, mas isso não significa que todos os ecrãs tenham 96 píxeis físicos por polegada. Nem 72 nem 96 PPI são um requisito universal para imagens web.",
+                text: "Para sites e gráficos digitais, escolha dimensões em píxeis adequadas ao ecrã ou à plataforma pretendidos. O CSS define 1 polegada como 96 píxeis CSS, mas isso não significa que todos os ecrãs tenham 96 píxeis físicos por polegada. Nem 72 nem 96 PPI são um requisito universal para imagens web. Para imagens em aplicações de design e escritório, consulte [polegadas para píxeis em software](software).",
               },
             ],
           },
@@ -1420,13 +1421,14 @@ export const pt: Messages = {
       // Content: Content/Chart Page Content.docx
       chart: chartHub("pt", {
         nav: "Tabela",
+        crumb: "Tabela de conversão",
         h1: "Tabela de conversão de polegadas para píxeis",
         seoTitle: "Tabela de polegadas para píxeis (72, 96, 150, 300 DPI)",
         description:
           "Tabela de polegadas para píxeis de 1/8 de polegada a 96 polegadas a 72, 96, 150 e 300 DPI, com conversões comuns e a fórmula Píxeis = Polegadas × DPI.",
         answer: "Fórmula: Píxeis = Polegadas × DPI",
         intro:
-          "Esta tabela converte comprimentos de 1/8 de polegada a 96 polegadas em píxeis a 72, 96, 150 e 300 DPI. Aqui, DPI significa a resolução da imagem em píxeis por polegada (PPI). Encontre o seu comprimento na primeira coluna e leia o valor na coluna da sua resolução, ou use o conversor abaixo para qualquer outro valor.",
+          "Esta tabela converte comprimentos de 1/8 de polegada a 96 polegadas em píxeis a 72, 96, 150 e 300 DPI. Aqui, DPI significa a resolução da imagem em píxeis por polegada (PPI). Encontre o seu comprimento na primeira coluna e leia o valor na coluna da sua resolução, ou use o conversor abaixo para qualquer outro valor. Para formatos de papel completos como US Letter e A4, consulte [formatos de papel comuns em píxeis](sizes).",
         chart: {
           heading: "Polegadas para píxeis a 72, 96, 150 e 300 DPI",
           caption: "Tabela de conversão de polegadas para píxeis a 72, 96, 150 e 300 DPI",

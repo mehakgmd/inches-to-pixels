@@ -80,6 +80,8 @@ export function paperTable(locale: Locale, t: { corner: string; inches: string; 
 
 export interface ChartText {
   nav: string;
+  /** Breadcrumb label. */
+  crumb: string;
   h1: string;
   seoTitle: string;
   description: string;
@@ -113,6 +115,7 @@ export function chartHub(locale: Locale, t: ChartText): HubText {
   const nums = (text: string) => text.replace(/\{#([\d.]+)\}/g, (_, n: string) => f.dec(Number(n), 3));
   return {
     nav: t.nav,
+    crumb: t.crumb,
     h1: t.h1,
     seoTitle: t.seoTitle,
     description: t.description,

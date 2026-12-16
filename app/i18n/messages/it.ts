@@ -138,7 +138,7 @@ export const it: Messages = {
       title: "Anteprima dal vivo",
       highlight: "da pollici a pixel",
       description:
-        "Guarda la scala fisica in pollici trasformarsi in strutture di pixel digitali dal vivo. Passa dal disegno di precisione alla lente da gioielliere fino all’esposizione in galleria.",
+        "Visualizza come le dimensioni in pollici selezionate diventano pixel al PPI scelto. Cambia la risoluzione per confrontare il risultato.",
       modeAria: "Modalità di anteprima",
       modes: { canvas: "Tavola tecnica", loupe: "Lente sui pixel", gallery: "Salone galleria" },
       zoomOut: "Riduci",
@@ -446,7 +446,7 @@ export const it: Messages = {
         intro:
           "Trova la tua misura nella colonna di sinistra, poi leggi lungo la riga fino alla risoluzione richiesta. Tutti i valori di conversione sono in pixel (px) ed esatti.",
         dpiNote:
-          "Qui le intestazioni DPI indicano la [risoluzione dell’immagine in PPI](print), non la risoluzione hardware della stampante.",
+          "Qui le intestazioni DPI indicano la [risoluzione dell’immagine in PPI](print), non la risoluzione hardware della stampante. Per altre lunghezze, consulta la [tabella di conversione da pollici a pixel](chart).",
         table: homeTable("it", { corner: "Misura (pollici)", col: "{ppi} DPI" }),
         caption: "Pollici in pixel a 72, 96, 150 e 300 DPI",
         after:
@@ -943,7 +943,7 @@ export const it: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Ogni cella mostra i pixel per una dimensione ai PPI indicati. Applica il calcolo separatamente a larghezza e altezza."
+                text: "Ogni cella mostra i pixel per una dimensione ai PPI indicati. Applica il calcolo separatamente a larghezza e altezza. Per lunghezze da 1/8 di pollice a 96 pollici, consulta la [tabella di conversione da pollici a pixel](chart)."
               },
               {
                 type: "table",
@@ -975,7 +975,7 @@ export const it: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "Nei lavori con Illustrator o Adobe InDesign, stabilisci prima se il requisito riguarda una pagina fisica o un’immagine raster. Usa la conversione per calcolare i pixel necessari a un’immagine alla dimensione di stampa prevista."
+                    text: "Nei lavori con Illustrator o Adobe InDesign, stabilisci prima se il requisito riguarda una pagina fisica o un’immagine raster. Usa la conversione per calcolare i pixel necessari a un’immagine alla dimensione di stampa prevista. Per i formati di foto e stampa, consulta [pollici in pixel per stampa e foto](print)."
                   },
                   {
                     type: "p",
@@ -1178,7 +1178,7 @@ export const it: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Sono calcoli esatti per le dimensioni indicate, senza abbondanza e bordi. La colonna a 150 PPI serve da confronto e non è una raccomandazione per ogni stampa."
+                text: "Sono calcoli esatti per le dimensioni indicate, senza abbondanza e bordi. La colonna a 150 PPI serve da confronto e non è una raccomandazione per ogni stampa. Per formati di carta come US Letter e A4, consulta [i formati di carta comuni in pixel](sizes)."
               },
               {
                 type: "table",
@@ -1302,6 +1302,7 @@ export const it: Messages = {
       // Content: Content/Size Page Content.docx
       sizes: {
         nav: "Formati",
+        crumb: "Formati comuni",
         h1: "Formati comuni in pixel",
         seoTitle: "Formati comuni in pixel a 72, 96, 150 e 300 PPI",
         description:
@@ -1350,11 +1351,11 @@ export const it: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Per molte stampe di alta qualità, 300 PPI è un buon punto di partenza. Segui le specifiche del tuo stampatore; le stampe grandi viste da lontano possono richiedere meno risoluzione.",
+                text: "Per molte stampe di alta qualità, 300 PPI è un buon punto di partenza. Segui le specifiche del tuo stampatore; le stampe grandi viste da lontano possono richiedere meno risoluzione. Per scegliere la risoluzione delle stampe, consulta [come scegliere il PPI per le stampe fotografiche](print).",
               },
               {
                 type: "p",
-                text: "Per siti web e grafica digitale, scegli dimensioni in pixel adatte al display o alla piattaforma previsti. Il CSS definisce 1 pollice come 96 pixel CSS, ma ciò non significa che ogni schermo abbia 96 pixel fisici per pollice. Né 72 né 96 PPI sono un requisito universale per le immagini web.",
+                text: "Per siti web e grafica digitale, scegli dimensioni in pixel adatte al display o alla piattaforma previsti. Il CSS definisce 1 pollice come 96 pixel CSS, ma ciò non significa che ogni schermo abbia 96 pixel fisici per pollice. Né 72 né 96 PPI sono un requisito universale per le immagini web. Per le immagini nelle app di grafica e d’ufficio, consulta [pollici in pixel nei software](software).",
               },
             ],
           },
@@ -1420,13 +1421,14 @@ export const it: Messages = {
       // Content: Content/Chart Page Content.docx
       chart: chartHub("it", {
         nav: "Tabella",
+        crumb: "Tabella di conversione",
         h1: "Tabella di conversione da pollici a pixel",
         seoTitle: "Tabella di conversione pollici in pixel (72, 96, 150, 300 DPI)",
         description:
           "Tabella da pollici a pixel da 1/8 di pollice a 96 pollici a 72, 96, 150 e 300 DPI, con le conversioni più comuni e la formula Pixel = Pollici × DPI.",
         answer: "Formula: Pixel = Pollici × DPI",
         intro:
-          "Questa tabella converte lunghezze da 1/8 di pollice a 96 pollici in pixel a 72, 96, 150 e 300 DPI. Qui DPI indica la risoluzione dell’immagine in pixel per pollice (PPI). Trova la tua lunghezza nella prima colonna e leggi il valore nella colonna della tua risoluzione, oppure usa il convertitore qui sotto per qualsiasi altro valore.",
+          "Questa tabella converte lunghezze da 1/8 di pollice a 96 pollici in pixel a 72, 96, 150 e 300 DPI. Qui DPI indica la risoluzione dell’immagine in pixel per pollice (PPI). Trova la tua lunghezza nella prima colonna e leggi il valore nella colonna della tua risoluzione, oppure usa il convertitore qui sotto per qualsiasi altro valore. Per i formati di carta completi come US Letter e A4, consulta [i formati di carta comuni in pixel](sizes).",
         chart: {
           heading: "Pollici in pixel a 72, 96, 150 e 300 DPI",
           caption: "Tabella di conversione da pollici a pixel a 72, 96, 150 e 300 DPI",

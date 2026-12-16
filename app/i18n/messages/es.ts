@@ -138,7 +138,7 @@ export const es: Messages = {
       title: "Vista previa en vivo de",
       highlight: "pulgadas a píxeles",
       description:
-        "Observa cómo la escala física en pulgadas se traduce en estructuras de píxeles digitales en vivo. Alterna entre el dibujo de precisión, la lupa de píxeles de joyero y la exposición de galería.",
+        "Previsualiza cómo tus medidas en pulgadas se convierten en píxeles con el PPI elegido. Cambia la resolución para comparar el resultado.",
       modeAria: "Modo de vista previa",
       modes: { canvas: "Lienzo técnico", loupe: "Lupa de píxeles", gallery: "Salón de galería" },
       zoomOut: "Alejar",
@@ -446,7 +446,7 @@ export const es: Messages = {
         intro:
           "Busca tu medida en la columna izquierda y lee en horizontal hasta la resolución requerida. Todos los valores de conversión están en píxeles (px) y son exactos.",
         dpiNote:
-          "Aquí, los encabezados DPI se refieren a la [resolución de imagen en PPI](print), no a la resolución de hardware de la impresora.",
+          "Aquí, los encabezados DPI se refieren a la [resolución de imagen en PPI](print), no a la resolución de hardware de la impresora. Para más longitudes, consulta la [tabla de conversión de pulgadas a píxeles](chart).",
         table: homeTable("es", { corner: "Tamaño (pulgadas)", col: "{ppi} DPI" }),
         caption: "Pulgadas a píxeles a 72, 96, 150 y 300 DPI",
         after:
@@ -943,7 +943,7 @@ export const es: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Cada celda muestra los píxeles de una dimensión a los PPI indicados. Aplica el cálculo por separado al ancho y al alto."
+                text: "Cada celda muestra los píxeles de una dimensión a los PPI indicados. Aplica el cálculo por separado al ancho y al alto. Para longitudes de 1/8 de pulgada a 96 pulgadas, consulta la [tabla de conversión de pulgadas a píxeles](chart)."
               },
               {
                 type: "table",
@@ -975,7 +975,7 @@ export const es: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "En trabajos con Illustrator o Adobe InDesign, identifica primero si el requisito se refiere a una página física o a una imagen rasterizada. Usa la conversión para calcular los píxeles que necesita una imagen a su tamaño impreso previsto."
+                    text: "En trabajos con Illustrator o Adobe InDesign, identifica primero si el requisito se refiere a una página física o a una imagen rasterizada. Usa la conversión para calcular los píxeles que necesita una imagen a su tamaño impreso previsto. Para tamaños de foto e impresión, consulta [pulgadas a píxeles para impresión y fotos](print)."
                   },
                   {
                     type: "p",
@@ -1178,7 +1178,7 @@ export const es: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Son cálculos exactos para las dimensiones indicadas, sin sangrado ni bordes. La columna de 150 PPI es una comparación, no una recomendación para todas las impresiones."
+                text: "Son cálculos exactos para las dimensiones indicadas, sin sangrado ni bordes. La columna de 150 PPI es una comparación, no una recomendación para todas las impresiones. Para tamaños de papel como US Letter y A4, consulta [tamaños de papel comunes en píxeles](sizes)."
               },
               {
                 type: "table",
@@ -1302,6 +1302,7 @@ export const es: Messages = {
       // Content: Content/Size Page Content.docx
       sizes: {
         nav: "Tamaños",
+        crumb: "Tamaños comunes",
         h1: "Tamaños comunes en píxeles",
         seoTitle: "Tamaños comunes en píxeles a 72, 96, 150 y 300 PPI",
         description:
@@ -1350,11 +1351,11 @@ export const es: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Para muchas impresiones de alta calidad, 300 PPI es un buen punto de partida. Sigue las especificaciones de tu proveedor de impresión; las impresiones grandes que se ven a distancia pueden necesitar menos resolución.",
+                text: "Para muchas impresiones de alta calidad, 300 PPI es un buen punto de partida. Sigue las especificaciones de tu proveedor de impresión; las impresiones grandes que se ven a distancia pueden necesitar menos resolución. Para elegir la resolución de tus impresiones, consulta [cómo elegir el PPI para fotos impresas](print).",
               },
               {
                 type: "p",
-                text: "Para sitios web y gráficos digitales, elige dimensiones en píxeles que se ajusten a la pantalla o plataforma prevista. CSS define 1 pulgada como 96 píxeles CSS, pero eso no significa que todas las pantallas tengan 96 píxeles físicos por pulgada. Ni 72 ni 96 PPI son un requisito universal para las imágenes web.",
+                text: "Para sitios web y gráficos digitales, elige dimensiones en píxeles que se ajusten a la pantalla o plataforma prevista. CSS define 1 pulgada como 96 píxeles CSS, pero eso no significa que todas las pantallas tengan 96 píxeles físicos por pulgada. Ni 72 ni 96 PPI son un requisito universal para las imágenes web. Para imágenes en apps de diseño y ofimática, consulta [pulgadas a píxeles en software](software).",
               },
             ],
           },
@@ -1420,13 +1421,14 @@ export const es: Messages = {
       // Content: Content/Chart Page Content.docx
       chart: chartHub("es", {
         nav: "Tabla",
+        crumb: "Tabla de conversión",
         h1: "Tabla de conversión de pulgadas a píxeles",
         seoTitle: "Tabla de conversión de pulgadas a píxeles (72, 96, 150, 300 DPI)",
         description:
           "Tabla de pulgadas a píxeles de 1/8 de pulgada a 96 pulgadas a 72, 96, 150 y 300 DPI, con conversiones comunes y la fórmula Píxeles = Pulgadas × DPI.",
         answer: "Fórmula: Píxeles = Pulgadas × DPI",
         intro:
-          "Esta tabla convierte longitudes de 1/8 de pulgada a 96 pulgadas en píxeles a 72, 96, 150 y 300 DPI. Aquí, DPI significa la resolución de la imagen en píxeles por pulgada (PPI). Busca tu longitud en la primera columna y lee el valor en la columna de tu resolución, o usa el conversor de abajo para cualquier otro valor.",
+          "Esta tabla convierte longitudes de 1/8 de pulgada a 96 pulgadas en píxeles a 72, 96, 150 y 300 DPI. Aquí, DPI significa la resolución de la imagen en píxeles por pulgada (PPI). Busca tu longitud en la primera columna y lee el valor en la columna de tu resolución, o usa el conversor de abajo para cualquier otro valor. Para tamaños de papel completos como US Letter y A4, consulta [tamaños de papel comunes en píxeles](sizes).",
         chart: {
           heading: "Tabla de pulgadas a píxeles a 72, 96, 150 y 300 DPI",
           caption: "Tabla de conversión de pulgadas a píxeles a 72, 96, 150 y 300 DPI",

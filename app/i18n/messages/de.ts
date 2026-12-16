@@ -138,7 +138,7 @@ export const de: Messages = {
       title: "Live-Vorschau:",
       highlight: "Zoll in Pixel",
       description:
-        "Sehen Sie, wie physische Zollmaße live zu digitalen Pixelstrukturen werden. Wechseln Sie zwischen Präzisionszeichnung, Juwelierlupe für Pixel und Galerieansicht.",
+        "Sehen Sie, wie Ihre gewählten Zollmaße beim eingestellten PPI in Pixel umgerechnet werden. Ändern Sie die Auflösung, um das Ergebnis zu vergleichen.",
       modeAria: "Vorschaumodus",
       modes: { canvas: "Zeichenfläche", loupe: "Pixel-Lupe", gallery: "Galerie-Salon" },
       zoomOut: "Verkleinern",
@@ -446,7 +446,7 @@ export const de: Messages = {
         intro:
           "Suchen Sie Ihr Maß in der linken Spalte und lesen Sie in der Zeile bis zur geforderten Auflösung ab. Alle Umrechnungswerte sind in Pixeln (px) angegeben und exakt.",
         dpiNote:
-          "Die DPI-Spaltenköpfe stehen hier für die [Bildauflösung in PPI](print), nicht für die Hardware-Auflösung des Druckers.",
+          "Die DPI-Spaltenköpfe stehen hier für die [Bildauflösung in PPI](print), nicht für die Hardware-Auflösung des Druckers. Weitere Längen finden Sie in der [Umrechnungstabelle Zoll in Pixel](chart).",
         table: homeTable("de", { corner: "Größe (Zoll)", col: "{ppi} DPI" }),
         caption: "Zoll in Pixel bei 72, 96, 150 und 300 DPI",
         after:
@@ -943,7 +943,7 @@ export const de: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Jede Zelle zeigt die Pixel für eine Abmessung bei der angegebenen PPI. Wenden Sie die Berechnung getrennt auf Breite und Höhe an."
+                text: "Jede Zelle zeigt die Pixel für eine Abmessung bei der angegebenen PPI. Wenden Sie die Berechnung getrennt auf Breite und Höhe an. Für Längen von 1/8 Zoll bis 96 Zoll finden Sie alle Werte in der [Umrechnungstabelle Zoll in Pixel](chart)."
               },
               {
                 type: "table",
@@ -975,7 +975,7 @@ export const de: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "Klären Sie bei Arbeiten in Illustrator oder Adobe InDesign zuerst, ob sich die Vorgabe auf eine physische Seite oder auf ein Rasterbild bezieht. Berechnen Sie mit der Umrechnung, wie viele Pixel ein Bild bei seiner vorgesehenen Druckgröße braucht."
+                    text: "Klären Sie bei Arbeiten in Illustrator oder Adobe InDesign zuerst, ob sich die Vorgabe auf eine physische Seite oder auf ein Rasterbild bezieht. Berechnen Sie mit der Umrechnung, wie viele Pixel ein Bild bei seiner vorgesehenen Druckgröße braucht. Für Foto- und Druckformate lesen Sie [Zoll in Pixel für Druck und Fotos](print)."
                   },
                   {
                     type: "p",
@@ -1178,7 +1178,7 @@ export const de: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Das sind exakte Berechnungen für die angegebenen Maße, ohne Beschnittzugabe und Ränder. Die Spalte mit 150 PPI dient dem Vergleich und ist keine Empfehlung für jeden Druck."
+                text: "Das sind exakte Berechnungen für die angegebenen Maße, ohne Beschnittzugabe und Ränder. Die Spalte mit 150 PPI dient dem Vergleich und ist keine Empfehlung für jeden Druck. Für Papierformate wie US Letter und A4 lesen Sie [gängige Papierformate in Pixeln](sizes)."
               },
               {
                 type: "table",
@@ -1302,6 +1302,7 @@ export const de: Messages = {
       // Content: Content/Size Page Content.docx
       sizes: {
         nav: "Formate",
+        crumb: "Gängige Formate",
         h1: "Gängige Formate in Pixeln",
         seoTitle: "Gängige Formate in Pixeln bei 72, 96, 150 und 300 PPI",
         description:
@@ -1350,11 +1351,11 @@ export const de: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Für viele hochwertige Drucke sind 300 PPI ein guter Ausgangspunkt. Halten Sie sich an die Vorgaben Ihrer Druckerei; große Drucke, die aus der Entfernung betrachtet werden, brauchen oft weniger Auflösung.",
+                text: "Für viele hochwertige Drucke sind 300 PPI ein guter Ausgangspunkt. Halten Sie sich an die Vorgaben Ihrer Druckerei; große Drucke, die aus der Entfernung betrachtet werden, brauchen oft weniger Auflösung. Hilfe bei der Wahl der Auflösung für Drucke finden Sie unter [PPI für Fotodrucke wählen](print).",
               },
               {
                 type: "p",
-                text: "Für Websites und digitale Grafiken wählen Sie Pixelmaße, die zum vorgesehenen Bildschirm oder zur Plattform passen. CSS definiert 1 Zoll als 96 CSS-Pixel, doch das heißt nicht, dass jeder Bildschirm 96 physische Pixel pro Zoll hat. Weder 72 noch 96 PPI sind eine allgemeingültige Vorgabe für Webbilder.",
+                text: "Für Websites und digitale Grafiken wählen Sie Pixelmaße, die zum vorgesehenen Bildschirm oder zur Plattform passen. CSS definiert 1 Zoll als 96 CSS-Pixel, doch das heißt nicht, dass jeder Bildschirm 96 physische Pixel pro Zoll hat. Weder 72 noch 96 PPI sind eine allgemeingültige Vorgabe für Webbilder. Für Bilder in Design- und Office-Programmen lesen Sie [Zoll in Pixel in Software](software).",
               },
             ],
           },
@@ -1420,13 +1421,14 @@ export const de: Messages = {
       // Content: Content/Chart Page Content.docx
       chart: chartHub("de", {
         nav: "Tabelle",
+        crumb: "Umrechnungstabelle",
         h1: "Umrechnungstabelle Zoll in Pixel",
         seoTitle: "Umrechnungstabelle Zoll in Pixel (72, 96, 150, 300 DPI)",
         description:
           "Tabelle Zoll in Pixel von 1/8 Zoll bis 96 Zoll bei 72, 96, 150 und 300 DPI, mit gängigen Umrechnungen und der Formel Pixel = Zoll × DPI.",
         answer: "Formel: Pixel = Zoll × DPI",
         intro:
-          "Diese Tabelle rechnet Längen von 1/8 Zoll bis 96 Zoll in Pixel bei 72, 96, 150 und 300 DPI um. DPI steht hier für die Bildauflösung in Pixeln pro Zoll (PPI). Suchen Sie Ihre Länge in der ersten Spalte und lesen Sie den Wert in der Spalte Ihrer Auflösung ab, oder nutzen Sie den Umrechner unten für jeden anderen Wert.",
+          "Diese Tabelle rechnet Längen von 1/8 Zoll bis 96 Zoll in Pixel bei 72, 96, 150 und 300 DPI um. DPI steht hier für die Bildauflösung in Pixeln pro Zoll (PPI). Suchen Sie Ihre Länge in der ersten Spalte und lesen Sie den Wert in der Spalte Ihrer Auflösung ab, oder nutzen Sie den Umrechner unten für jeden anderen Wert. Vollständige Papierformate wie US Letter und A4 finden Sie unter [gängige Papierformate in Pixeln](sizes).",
         chart: {
           heading: "Zoll in Pixel bei 72, 96, 150 und 300 DPI",
           caption: "Umrechnungstabelle Zoll in Pixel bei 72, 96, 150 und 300 DPI",

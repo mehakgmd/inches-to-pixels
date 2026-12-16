@@ -138,7 +138,7 @@ export const sv: Messages = {
       title: "Liveförhandsvisning:",
       highlight: "tum till pixlar",
       description:
-        "Se hur fysisk skala i tum blir till levande digitala pixelstrukturer. Växla mellan precisionsritning, juvelerarens pixellupp och galleriutställning.",
+        "Förhandsgranska hur dina valda mått i tum blir pixlar vid vald PPI. Ändra upplösningen för att jämföra resultatet.",
       modeAria: "Förhandsvisningsläge",
       modes: { canvas: "Ritduk", loupe: "Pixellupp", gallery: "Gallerisalong" },
       zoomOut: "Zooma ut",
@@ -446,7 +446,7 @@ export const sv: Messages = {
         intro:
           "Hitta ditt mått i vänstra kolumnen och läs sedan av raden vid den upplösning som krävs. Alla omvandlingsvärden anges i pixlar (px) och är exakta.",
         dpiNote:
-          "Här avser DPI-rubrikerna [bildupplösning i PPI](print), inte skrivarens hårdvaruupplösning.",
+          "Här avser DPI-rubrikerna [bildupplösning i PPI](print), inte skrivarens hårdvaruupplösning. Fler längder finns i [omvandlingstabellen för tum till pixlar](chart).",
         table: homeTable("sv", { corner: "Storlek (tum)", col: "{ppi} DPI" }),
         caption: "Tum till pixlar vid 72, 96, 150 och 300 DPI",
         after:
@@ -943,7 +943,7 @@ export const sv: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Varje cell visar pixlar för ett mått vid angiven PPI. Gör beräkningen separat för bredd och höjd."
+                text: "Varje cell visar pixlar för ett mått vid angiven PPI. Gör beräkningen separat för bredd och höjd. För längder från 1/8 tum till 96 tum, se [omvandlingstabellen för tum till pixlar](chart)."
               },
               {
                 type: "table",
@@ -975,7 +975,7 @@ export const sv: Messages = {
                 blocks: [
                   {
                     type: "p",
-                    text: "När du arbetar i Illustrator eller Adobe InDesign tar du först reda på om kravet gäller en fysisk sida eller en rasterbild. Använd omvandlingen för att räkna ut hur många pixlar en bild behöver vid den avsedda utskriftsstorleken."
+                    text: "När du arbetar i Illustrator eller Adobe InDesign tar du först reda på om kravet gäller en fysisk sida eller en rasterbild. Använd omvandlingen för att räkna ut hur många pixlar en bild behöver vid den avsedda utskriftsstorleken. För foto- och utskriftsformat, se [tum till pixlar för tryck och foton](print)."
                   },
                   {
                     type: "p",
@@ -1178,7 +1178,7 @@ export const sv: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "Det här är exakta beräkningar för angivna mått, utan utfall och ramar. Kolumnen för 150 PPI är en jämförelse, inte en rekommendation för alla utskrifter."
+                text: "Det här är exakta beräkningar för angivna mått, utan utfall och ramar. Kolumnen för 150 PPI är en jämförelse, inte en rekommendation för alla utskrifter. För pappersformat som US Letter och A4, se [vanliga pappersformat i pixlar](sizes)."
               },
               {
                 type: "table",
@@ -1302,6 +1302,7 @@ export const sv: Messages = {
       // Content: Content/Size Page Content.docx
       sizes: {
         nav: "Format",
+        crumb: "Vanliga format",
         h1: "Vanliga format i pixlar",
         seoTitle: "Vanliga format i pixlar vid 72, 96, 150 och 300 PPI",
         description:
@@ -1350,11 +1351,11 @@ export const sv: Messages = {
             blocks: [
               {
                 type: "p",
-                text: "För många tryck av hög kvalitet är 300 PPI en bra utgångspunkt. Följ tryckeriets specifikationer; stora tryck som betraktas på avstånd kan behöva lägre upplösning.",
+                text: "För många tryck av hög kvalitet är 300 PPI en bra utgångspunkt. Följ tryckeriets specifikationer; stora tryck som betraktas på avstånd kan behöva lägre upplösning. För hjälp att välja upplösning för tryck, se [så väljer du PPI för fotoutskrifter](print).",
               },
               {
                 type: "p",
-                text: "För webbplatser och digital grafik väljer du pixelmått som passar den tänkta skärmen eller plattformen. CSS definierar 1 tum som 96 CSS-pixlar, men det betyder inte att varje skärm har 96 fysiska pixlar per tum. Varken 72 eller 96 PPI är ett allmänt krav för webbilder.",
+                text: "För webbplatser och digital grafik väljer du pixelmått som passar den tänkta skärmen eller plattformen. CSS definierar 1 tum som 96 CSS-pixlar, men det betyder inte att varje skärm har 96 fysiska pixlar per tum. Varken 72 eller 96 PPI är ett allmänt krav för webbilder. För bilder i design- och kontorsprogram, se [tum till pixlar i program](software).",
               },
             ],
           },
@@ -1420,13 +1421,14 @@ export const sv: Messages = {
       // Content: Content/Chart Page Content.docx
       chart: chartHub("sv", {
         nav: "Tabell",
+        crumb: "Omvandlingstabell",
         h1: "Omvandlingstabell tum till pixlar",
         seoTitle: "Omvandlingstabell tum till pixlar (72, 96, 150, 300 DPI)",
         description:
           "Tabell från tum till pixlar, från 1/8 tum till 96 tum vid 72, 96, 150 och 300 DPI, med vanliga omvandlingar och formeln Pixlar = Tum × DPI.",
         answer: "Formel: Pixlar = Tum × DPI",
         intro:
-          "Tabellen omvandlar längder från 1/8 tum till 96 tum till pixlar vid 72, 96, 150 och 300 DPI. Här betyder DPI bildens upplösning i pixlar per tum (PPI). Hitta din längd i första kolumnen och läs av värdet i kolumnen för din upplösning, eller använd omvandlaren nedan för andra värden.",
+          "Tabellen omvandlar längder från 1/8 tum till 96 tum till pixlar vid 72, 96, 150 och 300 DPI. Här betyder DPI bildens upplösning i pixlar per tum (PPI). Hitta din längd i första kolumnen och läs av värdet i kolumnen för din upplösning, eller använd omvandlaren nedan för andra värden. För hela pappersformat som US Letter och A4, se [vanliga pappersformat i pixlar](sizes).",
         chart: {
           heading: "Tum till pixlar vid 72, 96, 150 och 300 DPI",
           caption: "Omvandlingstabell tum till pixlar vid 72, 96, 150 och 300 DPI",

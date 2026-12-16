@@ -64,6 +64,8 @@ export interface CalcConfig {
 export interface HubText {
   /** Short name in menus. */
   nav: string;
+  /** Breadcrumb label when the menu name is too short to describe the page (defaults to `nav`). */
+  crumb?: string;
   h1: string;
   /** Shorter title for search results when the H1 is too long (Google shows about 60 characters). */
   title?: string;
@@ -72,7 +74,7 @@ export interface HubText {
   /** Meta description for search results. */
   description: string;
   answer: string;
-  /** Extra intro paragraphs shown under the answer box. */
+  /** Extra intro paragraphs shown under the answer box. [words](pageKey) becomes a link. */
   introNotes?: string[];
   sections: HubSectionText[];
   faq: FaqEntry[];

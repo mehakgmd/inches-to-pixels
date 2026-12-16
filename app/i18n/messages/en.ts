@@ -177,7 +177,7 @@ const ui = {
     title: "Live Inches to Pixels",
     highlight: "Preview",
     description:
-      "Witness physical imperial scale translated into live digital raster structures. Switch between precision drafting, jeweler's pixel loupe, and luxury gallery exhibition.",
+      "Preview how your selected inch dimensions map to pixels at the chosen PPI. Change the resolution to compare the output.",
     modeAria: "Preview mode",
     modes: { canvas: "Drafting Canvas", loupe: "Pixel Loupe", gallery: "Gallery Salon" },
     zoomOut: "Zoom out",
@@ -487,7 +487,7 @@ const content = {
       intro:
         "Find your measurement in the left column, then read across to the required resolution. All conversion values are in pixels (px) and are exact.",
       dpiNote:
-        "Here, the DPI headings refer to [image resolution in PPI](print), rather than printer hardware resolution.",
+        "Here, the DPI headings refer to [image resolution in PPI](print), rather than printer hardware resolution. For more lengths, see the [inches to pixels conversion chart](chart).",
       table: homeTable("en", { corner: "Size (inches)", col: "{ppi} DPI" }),
       caption: "Inches to pixels at 72, 96, 150 and 300 DPI",
       after:
@@ -984,7 +984,7 @@ const content = {
           blocks: [
             {
               type: "p",
-              text: "Each cell shows pixels for one dimension at the stated PPI. Apply the calculation separately to width and height."
+              text: "Each cell shows pixels for one dimension at the stated PPI. Apply the calculation separately to width and height. For lengths from 1/8 inch to 96 inches, see the [inches to pixels conversion chart](chart)."
             },
             {
               type: "table",
@@ -1016,7 +1016,7 @@ const content = {
               blocks: [
                 {
                   type: "p",
-                  text: "For Illustrator or Adobe InDesign work, first identify whether the requirement concerns a physical page or a raster image. Use the conversion to calculate the pixels needed for an image at its intended printed size."
+                  text: "For Illustrator or Adobe InDesign work, first identify whether the requirement concerns a physical page or a raster image. Use the conversion to calculate the pixels needed for an image at its intended printed size. For photo and print sizes, see [inches to pixels for printing and photos](print)."
                 },
                 {
                   type: "p",
@@ -1219,7 +1219,7 @@ const content = {
           blocks: [
             {
               type: "p",
-              text: "These are exact calculations for the stated dimensions, excluding bleed and borders. The 150 PPI column is a comparison, not a recommendation for every print."
+              text: "These are exact calculations for the stated dimensions, excluding bleed and borders. The 150 PPI column is a comparison, not a recommendation for every print. For paper sizes such as US Letter and A4, see [common paper sizes in pixels](sizes)."
             },
             {
               type: "table",
@@ -1343,6 +1343,7 @@ const content = {
     // Content: Content/Size Page Content.docx
     sizes: {
       nav: "Sizes",
+      crumb: "Common sizes",
       h1: "Common Sizes in Pixels",
       seoTitle: "Common Sizes in Pixels at 72, 96, 150 and 300 PPI",
       description:
@@ -1391,11 +1392,11 @@ const content = {
           blocks: [
             {
               type: "p",
-              text: "For many high-quality prints, 300 PPI is a useful starting point. Follow your print provider’s specifications; larger prints viewed from a distance may need less resolution.",
+              text: "For many high-quality prints, 300 PPI is a useful starting point. Follow your print provider’s specifications; larger prints viewed from a distance may need less resolution. For help choosing a resolution for prints, see [how to choose PPI for photo prints](print).",
             },
             {
               type: "p",
-              text: "For websites and digital graphics, choose pixel dimensions that fit the intended display or platform. CSS defines 1 inch as 96 CSS pixels, but this does not mean every screen has 96 physical pixels per inch. Neither 72 nor 96 PPI is a universal requirement for web images.",
+              text: "For websites and digital graphics, choose pixel dimensions that fit the intended display or platform. CSS defines 1 inch as 96 CSS pixels, but this does not mean every screen has 96 physical pixels per inch. Neither 72 nor 96 PPI is a universal requirement for web images. For images in design and office apps, see [inches to pixels in software](software).",
             },
           ],
         },
@@ -1461,13 +1462,14 @@ const content = {
     // Content: Content/Chart Page Content.docx
     chart: chartHub("en", {
       nav: "Chart",
+      crumb: "Conversion chart",
       h1: "Inches to Pixels Conversion Chart",
       seoTitle: "Inches to Pixels Conversion Chart (72, 96, 150, 300 DPI)",
       description:
         "Inches to pixels chart from 1/8 inch to 96 inches at 72, 96, 150 and 300 DPI, with common conversions and the formula Pixels = Inches × DPI.",
       answer: "Formula: Pixels = Inches × DPI",
       intro:
-        "This chart converts lengths from 1/8 inch to 96 inches into pixels at 72, 96, 150 and 300 DPI. Here, DPI means the image resolution in pixels per inch (PPI). Find your length in the first column and read across to your resolution, or use the converter below for any other value.",
+        "This chart converts lengths from 1/8 inch to 96 inches into pixels at 72, 96, 150 and 300 DPI. Here, DPI means the image resolution in pixels per inch (PPI). Find your length in the first column and read across to your resolution, or use the converter below for any other value. For full paper sizes such as US Letter and A4, see [common paper sizes in pixels](sizes).",
       chart: {
         heading: "Inches to pixels chart at 72, 96, 150 and 300 DPI",
         caption: "Inches to pixels conversion chart at 72, 96, 150 and 300 DPI",
