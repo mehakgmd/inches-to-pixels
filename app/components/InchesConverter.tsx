@@ -18,6 +18,8 @@ interface InchesConverterProps {
   singleOnly?: boolean;
   /** Starting length in inches for the single-length converter. */
   initialSingle?: number;
+  /** Call the resolution "DPI" only, without "/PPI" (chart page). */
+  dpiOnly?: boolean;
 }
 
 const QUICK_SIZES = [
@@ -133,9 +135,11 @@ export default function InchesConverter({
   onDimensionsChange,
   singleOnly = false,
   initialSingle = 8,
+  dpiOnly = false,
 }: InchesConverterProps) {
   const { t: all, f } = useI18n();
   const t = all.converter;
+  const unit = (text: string) => (dpiOnly ? text.replace("DPI/PPI", "DPI") : text);
   const uid = useId();
   const ids = {
     tab2d: `${uid}-tab-2d`,
@@ -361,7 +365,7 @@ export default function InchesConverter({
               className="w-16 bg-transparent text-end tabular-nums text-sm font-bold text-brand-700 focus:outline-none"
             />
             <span aria-hidden="true" className="ms-1.5 text-xs font-medium text-ink-muted">
-              DPI/PPI
+              {unit("DPI/PPI")}
             </span>
           </div>
           <span
@@ -674,14 +678,14 @@ export default function InchesConverter({
               {t.formulaTitle}
             </span>
             <p className="tabular-nums text-sm font-bold break-words text-ink">
-              {t.formula}{" "}
+              {unit(t.formula)}{" "}
               <span dir="ltr" className="block text-brand-700 sm:inline">
                 {activeTab === "2d"
                   ? `${canonical.wIn} in × ${currentDpi} = ${wPx} px`
                   : `${canonical.single} in × ${currentDpi} = ${singlePx} px`}
               </span>
             </p>
-            <p className="text-xs text-ink-muted">{t.reverse}</p>
+            <p className="text-xs text-ink-muted">{unit(t.reverse)}</p>
           </div>
 
           {activeTab === "2d" && (

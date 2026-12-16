@@ -1437,7 +1437,7 @@ export const pt: Messages = {
           "Tabela de polegadas para píxeis de 1/8 de polegada a 96 polegadas a 72, 96, 150 e 300 DPI, com conversões comuns e a fórmula Píxeis = Polegadas × DPI.",
         answer: "Fórmula: Píxeis = Polegadas × DPI",
         intro:
-          "Esta tabela converte comprimentos de 1/8 de polegada a 96 polegadas em píxeis a 72, 96, 150 e 300 DPI. Aqui, DPI significa a resolução da imagem em píxeis por polegada (PPI). Encontre o seu comprimento na primeira coluna e leia o valor na coluna da sua resolução, ou use o conversor abaixo para qualquer outro valor. Para formatos de papel completos como US Letter e A4, consulte [formatos de papel comuns em píxeis](sizes).",
+          "Esta tabela converte comprimentos de 1/8 de polegada a 96 polegadas em píxeis a 72, 96, 150 e 300 DPI. Aqui, DPI significa a resolução da imagem em píxeis por polegada. Encontre o seu comprimento na primeira coluna e leia o valor na coluna da sua resolução, ou use o conversor abaixo para qualquer outro valor. Para formatos de papel completos como US Letter e A4, consulte [formatos de papel comuns em píxeis](sizes).",
         chart: {
           heading: "Polegadas para píxeis a 72, 96, 150 e 300 DPI",
           caption: "Tabela de conversão de polegadas para píxeis a 72, 96, 150 e 300 DPI",

@@ -1437,7 +1437,7 @@ export const it: Messages = {
           "Tabella da pollici a pixel da 1/8 di pollice a 96 pollici a 72, 96, 150 e 300 DPI, con le conversioni più comuni e la formula Pixel = Pollici × DPI.",
         answer: "Formula: Pixel = Pollici × DPI",
         intro:
-          "Questa tabella converte lunghezze da 1/8 di pollice a 96 pollici in pixel a 72, 96, 150 e 300 DPI. Qui DPI indica la risoluzione dell’immagine in pixel per pollice (PPI). Trova la tua lunghezza nella prima colonna e leggi il valore nella colonna della tua risoluzione, oppure usa il convertitore qui sotto per qualsiasi altro valore. Per i formati di carta completi come US Letter e A4, consulta [i formati di carta comuni in pixel](sizes).",
+          "Questa tabella converte lunghezze da 1/8 di pollice a 96 pollici in pixel a 72, 96, 150 e 300 DPI. Qui DPI indica la risoluzione dell’immagine in pixel per pollice. Trova la tua lunghezza nella prima colonna e leggi il valore nella colonna della tua risoluzione, oppure usa il convertitore qui sotto per qualsiasi altro valore. Per i formati di carta completi come US Letter e A4, consulta [i formati di carta comuni in pixel](sizes).",
         chart: {
           heading: "Pollici in pixel a 72, 96, 150 e 300 DPI",
           caption: "Tabella di conversione da pollici a pixel a 72, 96, 150 e 300 DPI",

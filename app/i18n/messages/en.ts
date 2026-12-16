@@ -1478,7 +1478,7 @@ const content = {
         "Inches to pixels chart from 1/8 inch to 96 inches at 72, 96, 150 and 300 DPI, with common conversions and the formula Pixels = Inches × DPI.",
       answer: "Formula: Pixels = Inches × DPI",
       intro:
-        "This chart converts lengths from 1/8 inch to 96 inches into pixels at 72, 96, 150 and 300 DPI. Here, DPI means the image resolution in pixels per inch (PPI). Find your length in the first column and read across to your resolution, or use the converter below for any other value. For full paper sizes such as US Letter and A4, see [common paper sizes in pixels](sizes).",
+        "This chart converts lengths from 1/8 inch to 96 inches into pixels at 72, 96, 150 and 300 DPI. Here, DPI means the image resolution in pixels per inch. Find your length in the first column and read across to your resolution, or use the converter below for any other value. For full paper sizes such as US Letter and A4, see [common paper sizes in pixels](sizes).",
       chart: {
         heading: "Inches to pixels chart at 72, 96, 150 and 300 DPI",
         caption: "Inches to pixels conversion chart at 72, 96, 150 and 300 DPI",

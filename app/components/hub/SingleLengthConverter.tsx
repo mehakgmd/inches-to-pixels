@@ -13,6 +13,7 @@ export default function SingleLengthConverter({ length, dpi }: { length: number;
   return (
     <InchesConverter
       singleOnly
+      dpiOnly
       initialSingle={length}
       currentDpi={currentDpi}
       onDpiChange={(next) => setDpi(clampDpi(next))}

@@ -1437,7 +1437,7 @@ export const id: Messages = {
           "Tabel inci ke piksel dari 1/8 inci hingga 96 inci pada 72, 96, 150, dan 300 DPI, lengkap dengan konversi umum dan rumus Piksel = Inci × DPI.",
         answer: "Rumus: Piksel = Inci × DPI",
         intro:
-          "Tabel ini mengonversi panjang dari 1/8 inci hingga 96 inci ke piksel pada 72, 96, 150, dan 300 DPI. Di sini, DPI berarti resolusi gambar dalam piksel per inci (PPI). Cari panjang Anda di kolom pertama lalu baca nilainya di kolom resolusi Anda, atau gunakan konverter di bawah untuk nilai lainnya. Untuk ukuran kertas lengkap seperti US Letter dan A4, lihat [ukuran kertas umum dalam piksel](sizes).",
+          "Tabel ini mengonversi panjang dari 1/8 inci hingga 96 inci ke piksel pada 72, 96, 150, dan 300 DPI. Di sini, DPI berarti resolusi gambar dalam piksel per inci. Cari panjang Anda di kolom pertama lalu baca nilainya di kolom resolusi Anda, atau gunakan konverter di bawah untuk nilai lainnya. Untuk ukuran kertas lengkap seperti US Letter dan A4, lihat [ukuran kertas umum dalam piksel](sizes).",
         chart: {
           heading: "Inci ke piksel pada 72, 96, 150, dan 300 DPI",
           caption: "Tabel konversi inci ke piksel pada 72, 96, 150, dan 300 DPI",

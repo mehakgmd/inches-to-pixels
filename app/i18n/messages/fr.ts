@@ -1437,7 +1437,7 @@ export const fr: Messages = {
           "Tableau des pouces en pixels de 1/8 de pouce à 96 pouces à 72, 96, 150 et 300 DPI, avec les conversions courantes et la formule Pixels = Pouces × DPI.",
         answer: "Formule : Pixels = Pouces × DPI",
         intro:
-          "Ce tableau convertit des longueurs de 1/8 de pouce à 96 pouces en pixels à 72, 96, 150 et 300 DPI. Ici, DPI désigne la résolution de l’image en pixels par pouce (PPI). Repérez votre longueur dans la première colonne et lisez la valeur dans la colonne de votre résolution, ou utilisez le convertisseur ci-dessous pour toute autre valeur. Pour les formats de papier complets comme US Letter et A4, consultez [les formats de papier courants en pixels](sizes).",
+          "Ce tableau convertit des longueurs de 1/8 de pouce à 96 pouces en pixels à 72, 96, 150 et 300 DPI. Ici, DPI désigne la résolution de l’image en pixels par pouce. Repérez votre longueur dans la première colonne et lisez la valeur dans la colonne de votre résolution, ou utilisez le convertisseur ci-dessous pour toute autre valeur. Pour les formats de papier complets comme US Letter et A4, consultez [les formats de papier courants en pixels](sizes).",
         chart: {
           heading: "Pouces en pixels à 72, 96, 150 et 300 DPI",
           caption: "Tableau de conversion des pouces en pixels à 72, 96, 150 et 300 DPI",

@@ -1437,7 +1437,7 @@ export const es: Messages = {
           "Tabla de pulgadas a píxeles de 1/8 de pulgada a 96 pulgadas a 72, 96, 150 y 300 DPI, con conversiones comunes y la fórmula Píxeles = Pulgadas × DPI.",
         answer: "Fórmula: Píxeles = Pulgadas × DPI",
         intro:
-          "Esta tabla convierte longitudes de 1/8 de pulgada a 96 pulgadas en píxeles a 72, 96, 150 y 300 DPI. Aquí, DPI significa la resolución de la imagen en píxeles por pulgada (PPI). Busca tu longitud en la primera columna y lee el valor en la columna de tu resolución, o usa el conversor de abajo para cualquier otro valor. Para tamaños de papel completos como US Letter y A4, consulta [tamaños de papel comunes en píxeles](sizes).",
+          "Esta tabla convierte longitudes de 1/8 de pulgada a 96 pulgadas en píxeles a 72, 96, 150 y 300 DPI. Aquí, DPI significa la resolución de la imagen en píxeles por pulgada. Busca tu longitud en la primera columna y lee el valor en la columna de tu resolución, o usa el conversor de abajo para cualquier otro valor. Para tamaños de papel completos como US Letter y A4, consulta [tamaños de papel comunes en píxeles](sizes).",
         chart: {
           heading: "Tabla de pulgadas a píxeles a 72, 96, 150 y 300 DPI",
           caption: "Tabla de conversión de pulgadas a píxeles a 72, 96, 150 y 300 DPI",

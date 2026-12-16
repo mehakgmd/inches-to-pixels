@@ -1437,7 +1437,7 @@ export const sv: Messages = {
           "Tabell från tum till pixlar, från 1/8 tum till 96 tum vid 72, 96, 150 och 300 DPI, med vanliga omvandlingar och formeln Pixlar = Tum × DPI.",
         answer: "Formel: Pixlar = Tum × DPI",
         intro:
-          "Tabellen omvandlar längder från 1/8 tum till 96 tum till pixlar vid 72, 96, 150 och 300 DPI. Här betyder DPI bildens upplösning i pixlar per tum (PPI). Hitta din längd i första kolumnen och läs av värdet i kolumnen för din upplösning, eller använd omvandlaren nedan för andra värden. För hela pappersformat som US Letter och A4, se [vanliga pappersformat i pixlar](sizes).",
+          "Tabellen omvandlar längder från 1/8 tum till 96 tum till pixlar vid 72, 96, 150 och 300 DPI. Här betyder DPI bildens upplösning i pixlar per tum. Hitta din längd i första kolumnen och läs av värdet i kolumnen för din upplösning, eller använd omvandlaren nedan för andra värden. För hela pappersformat som US Letter och A4, se [vanliga pappersformat i pixlar](sizes).",
         chart: {
           heading: "Tum till pixlar vid 72, 96, 150 och 300 DPI",
           caption: "Omvandlingstabell tum till pixlar vid 72, 96, 150 och 300 DPI",

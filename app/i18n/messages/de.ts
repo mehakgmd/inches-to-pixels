@@ -1437,7 +1437,7 @@ export const de: Messages = {
           "Tabelle Zoll in Pixel von 1/8 Zoll bis 96 Zoll bei 72, 96, 150 und 300 DPI, mit gängigen Umrechnungen und der Formel Pixel = Zoll × DPI.",
         answer: "Formel: Pixel = Zoll × DPI",
         intro:
-          "Diese Tabelle rechnet Längen von 1/8 Zoll bis 96 Zoll in Pixel bei 72, 96, 150 und 300 DPI um. DPI steht hier für die Bildauflösung in Pixeln pro Zoll (PPI). Suchen Sie Ihre Länge in der ersten Spalte und lesen Sie den Wert in der Spalte Ihrer Auflösung ab, oder nutzen Sie den Umrechner unten für jeden anderen Wert. Vollständige Papierformate wie US Letter und A4 finden Sie unter [gängige Papierformate in Pixeln](sizes).",
+          "Diese Tabelle rechnet Längen von 1/8 Zoll bis 96 Zoll in Pixel bei 72, 96, 150 und 300 DPI um. DPI steht hier für die Bildauflösung in Pixeln pro Zoll. Suchen Sie Ihre Länge in der ersten Spalte und lesen Sie den Wert in der Spalte Ihrer Auflösung ab, oder nutzen Sie den Umrechner unten für jeden anderen Wert. Vollständige Papierformate wie US Letter und A4 finden Sie unter [gängige Papierformate in Pixeln](sizes).",
         chart: {
           heading: "Zoll in Pixel bei 72, 96, 150 und 300 DPI",
           caption: "Umrechnungstabelle Zoll in Pixel bei 72, 96, 150 und 300 DPI",
