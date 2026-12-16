@@ -1303,8 +1303,8 @@ export const sv: Messages = {
             answer: "Nej. DPI anger bara hur många pixlar som skrivs ut per tum, så den ändrar utskriftsstorleken. Bildens pixelmått förblir desamma om du inte omsamplar den."
           },
           {
-            question: "Vilken DPI ska jag använda för utskrift?",
-            answer: "300 DPI är standard för skarpa utskrifter av hög kvalitet. 150 DPI räcker ofta för stora affischer och banderoller som ses på avstånd."
+            question: "Vilken PPI ska jag använda för utskrift?",
+            answer: "300 PPI är en bra utgångspunkt för detaljerade utskrifter som betraktas på nära håll. Rätt upplösning beror dock på utskriftsstorlek, betraktningsavstånd, bildkvalitet och tryckeriets specifikationer. PPI beskriver bildens pixeltäthet, medan DPI beskriver skrivarens punktupplösning."
           }
         ]
       } as HubText,

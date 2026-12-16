@@ -1303,8 +1303,8 @@ export const id: Messages = {
             answer: "Tidak. DPI hanya menentukan berapa piksel yang dicetak per inci, sehingga mengubah ukuran cetak. Dimensi piksel gambar tetap sama kecuali Anda melakukan resampling."
           },
           {
-            question: "DPI berapa yang sebaiknya saya gunakan untuk mencetak?",
-            answer: "300 DPI adalah standar untuk cetakan yang tajam dan berkualitas tinggi. 150 DPI sering kali cukup untuk poster dan spanduk besar yang dilihat dari kejauhan."
+            question: "PPI berapa yang sebaiknya digunakan untuk mencetak?",
+            answer: "300 PPI adalah titik awal yang baik untuk cetakan detail yang dilihat dari dekat. Namun, resolusi yang tepat bergantung pada ukuran cetak, jarak pandang, kualitas gambar, dan spesifikasi penyedia jasa cetak. PPI menggambarkan kerapatan piksel gambar, sedangkan DPI menggambarkan resolusi titik printer."
           }
         ]
       } as HubText,

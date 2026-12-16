@@ -1303,8 +1303,8 @@ export const de: Messages = {
             answer: "Nein. Die DPI legt nur fest, wie viele Pixel pro Zoll gedruckt werden, und ändert damit die Druckgröße. Die Pixelmaße des Bildes bleiben gleich, solange Sie es nicht neu berechnen."
           },
           {
-            question: "Welche DPI sollte ich zum Drucken verwenden?",
-            answer: "300 DPI sind der Standard für scharfe, hochwertige Drucke. 150 DPI reichen oft für große Poster und Banner, die aus der Entfernung betrachtet werden."
+            question: "Welchen PPI-Wert sollte ich für den Druck verwenden?",
+            answer: "300 PPI sind ein guter Ausgangspunkt für detailreiche Drucke, die aus der Nähe betrachtet werden. Die richtige Auflösung hängt jedoch von der Druckgröße, dem Betrachtungsabstand, der Bildqualität und den Vorgaben des Druckdienstleisters ab. PPI beschreibt die Pixeldichte des Bildes, DPI dagegen die Punktauflösung des Druckers."
           }
         ]
       } as HubText,

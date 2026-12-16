@@ -1344,8 +1344,8 @@ const content = {
           answer: "No. DPI only sets how many pixels are printed per inch, so it changes the printed size. The pixel dimensions of the image stay the same unless you resample it."
         },
         {
-          question: "Which DPI should I use for printing?",
-          answer: "300 DPI is the standard for sharp, high-quality prints. 150 DPI is often enough for large posters and banners viewed from a distance."
+          question: "Which PPI should I use for printing?",
+          answer: "300 PPI is a useful starting point for detailed prints viewed up close. However, the correct resolution depends on print size, viewing distance, image quality and the print provider's specifications. PPI describes image pixel density, while DPI describes printer dot resolution."
         }
       ]
     } as HubText,

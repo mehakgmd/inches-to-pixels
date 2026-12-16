@@ -1303,8 +1303,8 @@ export const it: Messages = {
             answer: "No. I DPI indicano solo quanti pixel vengono stampati per pollice, quindi cambiano il formato stampato. Le dimensioni in pixel dell’immagine restano le stesse, a meno che tu non la ricampioni."
           },
           {
-            question: "Quali DPI devo usare per la stampa?",
-            answer: "300 DPI sono lo standard per stampe nitide e di alta qualità. 150 DPI sono spesso sufficienti per poster e striscioni di grandi dimensioni visti da lontano."
+            question: "Quale PPI devo usare per la stampa?",
+            answer: "300 PPI sono un buon punto di partenza per stampe dettagliate viste da vicino. Tuttavia, la risoluzione corretta dipende dal formato di stampa, dalla distanza di visione, dalla qualità dell’immagine e dalle specifiche del servizio di stampa. I PPI descrivono la densità di pixel dell’immagine, mentre i DPI descrivono la risoluzione in punti della stampante."
           }
         ]
       } as HubText,

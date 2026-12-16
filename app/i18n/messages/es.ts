@@ -1303,8 +1303,8 @@ export const es: Messages = {
             answer: "No. Los DPI solo indican cuántos píxeles se imprimen por pulgada, así que cambian el tamaño impreso. Las dimensiones en píxeles de la imagen siguen siendo las mismas a menos que la remuestrees."
           },
           {
-            question: "¿Qué DPI debo usar para imprimir?",
-            answer: "300 DPI es el estándar para impresiones nítidas y de alta calidad. 150 DPI suele ser suficiente para pósteres y pancartas grandes que se ven a distancia."
+            question: "¿Qué PPI debo usar para imprimir?",
+            answer: "300 PPI es un buen punto de partida para impresiones detalladas que se ven de cerca. Sin embargo, la resolución adecuada depende del tamaño de impresión, la distancia de visualización, la calidad de la imagen y las especificaciones del proveedor de impresión. PPI describe la densidad de píxeles de la imagen, mientras que DPI describe la resolución de puntos de la impresora."
           }
         ]
       } as HubText,
