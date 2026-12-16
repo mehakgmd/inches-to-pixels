@@ -202,11 +202,11 @@ export const PAGE_PATH: Record<PageKey, string> = {
  * in the page's structured data. Change a date when that page's text or tool changes.
  */
 export const PAGE_UPDATED: Record<PageKey, string> = {
-  home: "2026-12-03",
-  software: "2026-12-03",
-  print: "2026-12-03",
-  sizes: "2026-12-03",
-  chart: "2026-12-03",
+  home: "2026-12-16",
+  software: "2026-12-16",
+  print: "2026-12-16",
+  sizes: "2026-12-16",
+  chart: "2026-12-16",
 };
 
 /* ---------- information pages (About Us, Privacy Policy) ---------- */
@@ -231,7 +231,7 @@ export const INFO_PATH: Record<InfoKey, string> = {
 
 /** Date shown as "Last updated" on each information page (YYYY-MM-DD). Change it when the text changes. */
 export const INFO_UPDATED: Record<InfoKey, string> = {
-  about: "2026-11-25",
+  about: "2026-12-16",
   contact: "2026-11-25",
   privacy: "2026-11-25",
   terms: "2026-12-03",
@@ -248,7 +248,14 @@ export interface InfoText {
 
 /** Section ids per information page, in section order. */
 export const INFO_SECTION_IDS: Record<InfoKey, string[]> = {
-  about: ["what-we-offer", "how-we-calculate", "our-approach", "free-and-multilingual", "privacy"],
+  about: [
+    "what-we-offer",
+    "how-we-calculate",
+    "sources-and-standards",
+    "our-approach",
+    "free-and-multilingual",
+    "privacy",
+  ],
   // The contact page shows the form instead of text sections.
   contact: [],
   privacy: [

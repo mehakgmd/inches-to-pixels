@@ -26,7 +26,7 @@ const SLIDE_SPECS: SlideSpec[] = [
   { id: 1, wIn: 1, hIn: 1, targetDpi: 300, visualType: "spectrum" },
   { id: 2, wIn: 8.5, hIn: 11, targetDpi: 96, visualType: "w3c" },
   { id: 3, wIn: 16, hIn: 20, targetDpi: 300, visualType: "fineart" },
-  { id: 4, wIn: 6.1, hIn: 2.8, targetDpi: 458, visualType: "retina" },
+  { id: 4, wIn: 2.622, hIn: 5.7, targetDpi: 460, visualType: "retina" }, // iPhone 16 Pro screen: 1206 × 2622 px
   { id: 5, wIn: 24, hIn: 36, targetDpi: 300, visualType: "framing" },
 ];
 

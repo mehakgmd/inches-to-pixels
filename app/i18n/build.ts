@@ -68,8 +68,8 @@ export function paperTable(locale: Locale, t: { corner: string; inches: string; 
       return {
         label: t.names[i],
         cells: [
-          `${f.dec(size.w)} x ${f.dec(size.h)}${size.mm ? "*" : ""}`,
-          ...ppis.map((p) => `${Math.round(w * p)} x ${Math.round(h * p)}`),
+          `${f.dec(size.w)} × ${f.dec(size.h)}${size.mm ? "*" : ""}`,
+          ...ppis.map((p) => `${f.px(w, p)} × ${f.px(h, p)}`),
         ],
       };
     }),

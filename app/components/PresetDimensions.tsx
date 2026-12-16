@@ -19,22 +19,23 @@ interface PresetItem {
 
 /** Sizes in the matrix. Names and descriptions are in the language files (presets.items), same order. */
 const PRESETS: PresetItem[] = [
-  // Fine Art & Framing
+  // Photo & frame prints
   { id: "art-8x10", category: "art", wIn: 8, hIn: 10, aspect: "4:5", recommendedDpi: 300 },
   { id: "art-11x14", category: "art", wIn: 11, hIn: 14, aspect: "11:14", recommendedDpi: 300 },
   { id: "art-16x20", category: "art", wIn: 16, hIn: 20, aspect: "4:5", recommendedDpi: 300 },
   { id: "art-24x36", category: "art", wIn: 24, hIn: 36, aspect: "2:3", recommendedDpi: 300 },
   { id: "art-30x40", category: "art", wIn: 30, hIn: 40, aspect: "3:4", recommendedDpi: 300 },
-  // Editorial & Stationery
+  // Paper & print
   { id: "ed-us-letter", category: "editorial", wIn: 8.5, hIn: 11, aspect: "1:1.29", recommendedDpi: 300 },
   { id: "ed-a4", category: "editorial", wIn: 8.2677, hIn: 11.6929, aspect: "1:√2", recommendedDpi: 300 },
   { id: "ed-biz-card", category: "editorial", wIn: 3.5, hIn: 2.0, aspect: "7:4", recommendedDpi: 300 },
   { id: "ed-coffee-table", category: "editorial", wIn: 12, hIn: 12, aspect: "1:1", recommendedDpi: 300 },
-  // Devices & Screen
-  { id: "dev-iphone", category: "device", wIn: 2.81, hIn: 5.89, aspect: "19.5:9", recommendedDpi: 460 },
-  { id: "dev-macbook", category: "device", wIn: 13.9, hIn: 8.95, aspect: "16:10", recommendedDpi: 254 },
-  { id: "dev-4k", category: "device", wIn: 47.9, hIn: 27.0, aspect: "16:9", recommendedDpi: 80 },
-  // Social & Digital
+  // Screens
+  // Screen area in inches = pixels ÷ PPI (1206 × 2622 at 460, 3456 × 2234 at 254, 3840 × 2160 at 80).
+  { id: "dev-iphone", category: "device", wIn: 2.622, hIn: 5.7, aspect: "19.5:9", recommendedDpi: 460 },
+  { id: "dev-macbook", category: "device", wIn: 13.606, hIn: 8.795, aspect: "16:10", recommendedDpi: 254 },
+  { id: "dev-4k", category: "device", wIn: 48, hIn: 27, aspect: "16:9", recommendedDpi: 80 },
+  // Social media
   { id: "soc-ig-square", category: "social", wIn: 11.25, hIn: 11.25, aspect: "1:1", recommendedDpi: 96 },
   { id: "soc-ig-story", category: "social", wIn: 11.25, hIn: 20.0, aspect: "9:16", recommendedDpi: 96 },
 ];
