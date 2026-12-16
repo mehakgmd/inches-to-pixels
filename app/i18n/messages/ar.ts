@@ -379,8 +379,7 @@ export const ar: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro:
-        "حوّل البوصة إلى بكسل بضرب القياس بالبوصة في الدقة التي تختارها. عند 300 DPI/PPI تساوي البوصة الواحدة 300 بكسل، وعند 96 DPI/PPI تساوي 96 بكسل. وتعتمد النتيجة الصحيحة على قيمة DPI/PPI التي تستخدمها.",
+      intro: "حوّل البوصة إلى بكسل باستخدام قيمة PPI/DPI التي تختارها.",
       pixelsPerInch: {
         heading: "كم بكسل في البوصة الواحدة؟",
         intro:

@@ -379,8 +379,7 @@ export const id: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro:
-        "Konversikan inci ke piksel dengan mengalikan ukuran dalam inci dengan resolusi yang dipilih. Pada 300 DPI/PPI, 1 inci sama dengan 300 piksel; pada 96 DPI/PPI, sama dengan 96 piksel. Hasil yang benar bergantung pada nilai DPI/PPI yang Anda gunakan.",
+      intro: "Konversi inci ke piksel dengan PPI/DPI pilihan Anda.",
       pixelsPerInch: {
         heading: "Berapa piksel dalam satu inci?",
         intro:

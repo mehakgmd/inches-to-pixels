@@ -379,8 +379,7 @@ export const sv: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro:
-        "Omvandla tum till pixlar genom att multiplicera måttet i tum med vald upplösning. Vid 300 DPI/PPI motsvarar 1 tum 300 pixlar; vid 96 DPI/PPI motsvarar det 96 pixlar. Rätt resultat beror på vilket DPI/PPI-värde du använder.",
+      intro: "Omvandla tum till pixlar med den PPI/DPI du väljer.",
       pixelsPerInch: {
         heading: "Hur många pixlar är det på en tum?",
         intro:

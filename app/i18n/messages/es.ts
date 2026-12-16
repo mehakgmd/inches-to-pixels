@@ -379,8 +379,7 @@ export const es: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro:
-        "Convierte pulgadas a píxeles multiplicando la medida en pulgadas por la resolución elegida. A 300 DPI/PPI, 1 pulgada equivale a 300 píxeles; a 96 DPI/PPI, equivale a 96 píxeles. El resultado correcto depende del valor de DPI/PPI que uses.",
+      intro: "Convierte pulgadas a píxeles con el PPI/DPI que elijas.",
       pixelsPerInch: {
         heading: "¿Cuántos píxeles hay en una pulgada?",
         intro:

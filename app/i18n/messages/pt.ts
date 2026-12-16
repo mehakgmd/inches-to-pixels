@@ -379,8 +379,7 @@ export const pt: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro:
-        "Converta polegadas em píxeis multiplicando a medida em polegadas pela resolução escolhida. A 300 DPI/PPI, 1 polegada equivale a 300 píxeis; a 96 DPI/PPI, equivale a 96 píxeis. O resultado correto depende do valor de DPI/PPI que utilizar.",
+      intro: "Converta polegadas em píxeis com o PPI/DPI que escolher.",
       pixelsPerInch: {
         heading: "Quantos píxeis tem uma polegada?",
         intro:

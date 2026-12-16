@@ -420,8 +420,7 @@ const content = {
   },
   // Content: Content/Home Page Content (1).docx
   home: {
-    intro:
-      "Convert inches to pixels by multiplying the measurement in inches by your chosen resolution. At 300 DPI/PPI, 1 inch equals 300 pixels; at 96 DPI/PPI, it equals 96 pixels. The correct result depends on the DPI/PPI value you use.",
+    intro: "Convert inches to pixels using your chosen PPI/DPI.",
     pixelsPerInch: {
       heading: "How many pixels are in an inch?",
       intro:

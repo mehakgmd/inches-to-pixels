@@ -379,8 +379,7 @@ export const fr: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro:
-        "Convertissez des pouces en pixels en multipliant la mesure en pouces par la résolution choisie. À 300 DPI/PPI, 1 pouce équivaut à 300 pixels ; à 96 DPI/PPI, il équivaut à 96 pixels. Le bon résultat dépend de la valeur DPI/PPI utilisée.",
+      intro: "Convertissez des pouces en pixels avec le PPI/DPI de votre choix.",
       pixelsPerInch: {
         heading: "Combien de pixels y a-t-il dans un pouce ?",
         intro:

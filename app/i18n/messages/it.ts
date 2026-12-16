@@ -379,8 +379,7 @@ export const it: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro:
-        "Converti i pollici in pixel moltiplicando la misura in pollici per la risoluzione scelta. A 300 DPI/PPI, 1 pollice corrisponde a 300 pixel; a 96 DPI/PPI, corrisponde a 96 pixel. Il risultato corretto dipende dal valore DPI/PPI che usi.",
+      intro: "Converti i pollici in pixel con il PPI/DPI che preferisci.",
       pixelsPerInch: {
         heading: "Quanti pixel ci sono in un pollice?",
         intro:
