@@ -73,8 +73,8 @@ export const fr: Messages = {
     },
     faq: { eyebrow: "FAQ", title: "Questions", highlight: "fréquentes" },
     hero: {
-      badge: "L’art de l’échelle numérique",
-      badgeRule: "1 PO = 96 PX",
+      badge: "Calculateur de pixels gratuit",
+      badgeRule: "Écran et impression",
       h1Before: "Convertisseur de pouces en ",
       h1Highlight: "pixels",
       h1After: "",
@@ -379,7 +379,8 @@ export const fr: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro: "Convertissez des pouces en pixels avec le PPI/DPI de votre choix.",
+      intro:
+        "Convertissez des pouces en pixels en multipliant la mesure en pouces par la résolution choisie. À 300 DPI/PPI, 1 pouce équivaut à 300 pixels ; à 96 DPI/PPI, il équivaut à 96 pixels. Le bon résultat dépend de la valeur DPI/PPI utilisée.",
       pixelsPerInch: {
         heading: "Combien de pixels y a-t-il dans un pouce ?",
         intro:

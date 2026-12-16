@@ -73,8 +73,8 @@ export const ar: Messages = {
     },
     faq: { eyebrow: "أسئلة وأجوبة", title: "الأسئلة", highlight: "الشائعة" },
     hero: {
-      badge: "فن المقياس الرقمي",
-      badgeRule: "1 بوصة = 96 بكسل",
+      badge: "حاسبة بكسل مجانية",
+      badgeRule: "للشاشة والطباعة",
       h1Before: "محوّل البوصة إلى ",
       h1Highlight: "بكسل",
       h1After: "",
@@ -379,7 +379,8 @@ export const ar: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro: "حوّل البوصة إلى بكسل باستخدام قيمة PPI/DPI التي تختارها.",
+      intro:
+        "حوّل البوصة إلى بكسل بضرب القياس بالبوصة في الدقة التي تختارها. عند 300 DPI/PPI تساوي البوصة الواحدة 300 بكسل، وعند 96 DPI/PPI تساوي 96 بكسل. وتعتمد النتيجة الصحيحة على قيمة DPI/PPI التي تستخدمها.",
       pixelsPerInch: {
         heading: "كم بكسل في البوصة الواحدة؟",
         intro:

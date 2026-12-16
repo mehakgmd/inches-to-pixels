@@ -10,7 +10,7 @@ import { useI18n } from "../i18n/client";
 interface HeroProps {
   currentDpi: number;
   onDpiSelect: (dpi: number) => void;
-  /** One-line tagline under the headline. */
+  /** Short answer under the headline. */
   intro: string;
   /** The converter, shown directly under the headline. */
   children: ReactNode;
@@ -40,7 +40,7 @@ export default function Hero({ currentDpi, onDpiSelect, intro, children }: HeroP
             {h.badge}
           </span>
           <span aria-hidden="true" className="hidden h-1 w-1 shrink-0 rounded-full bg-brand-400 sm:block" />
-          <span className="hidden shrink-0 tabular-nums text-[11px] tracking-widest text-ink-muted sm:inline">
+          <span className="hidden shrink-0 tabular-nums text-[11px] tracking-widest text-ink-muted uppercase sm:inline">
             {h.badgeRule}
           </span>
         </div>
@@ -56,8 +56,8 @@ export default function Hero({ currentDpi, onDpiSelect, intro, children }: HeroP
           {h.h1After}
         </h1>
 
-        {/* One-line tagline: short enough to show on phones too, with the converter still right below */}
-        <AnswerBox>{intro}</AnswerBox>
+        {/* Hidden on phones so the converter sits right under the headline */}
+        <AnswerBox className="hidden sm:block">{intro}</AnswerBox>
 
         {/* Converter sits right under the headline so no scrolling is needed */}
         <div className="mt-7 text-start sm:mt-8">{children}</div>

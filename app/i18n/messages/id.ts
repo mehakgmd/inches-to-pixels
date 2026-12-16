@@ -73,8 +73,8 @@ export const id: Messages = {
     },
     faq: { eyebrow: "FAQ", title: "Pertanyaan yang", highlight: "Sering Diajukan" },
     hero: {
-      badge: "Seni skala digital",
-      badgeRule: "1 INCI = 96 PX",
+      badge: "Kalkulator piksel gratis",
+      badgeRule: "Layar & cetak",
       h1Before: "Konverter inci ke ",
       h1Highlight: "piksel",
       h1After: "",
@@ -379,7 +379,8 @@ export const id: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro: "Konversi inci ke piksel dengan PPI/DPI pilihan Anda.",
+      intro:
+        "Konversikan inci ke piksel dengan mengalikan ukuran dalam inci dengan resolusi yang dipilih. Pada 300 DPI/PPI, 1 inci sama dengan 300 piksel; pada 96 DPI/PPI, sama dengan 96 piksel. Hasil yang benar bergantung pada nilai DPI/PPI yang Anda gunakan.",
       pixelsPerInch: {
         heading: "Berapa piksel dalam satu inci?",
         intro:

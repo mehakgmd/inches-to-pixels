@@ -73,8 +73,8 @@ export const ru: Messages = {
     },
     faq: { eyebrow: "FAQ", title: "Частые", highlight: "вопросы" },
     hero: {
-      badge: "Искусство цифрового масштаба",
-      badgeRule: "1 ДЮЙМ = 96 PX",
+      badge: "Бесплатный калькулятор пикселей",
+      badgeRule: "Экран и печать",
       h1Before: "Конвертер дюймов в ",
       h1Highlight: "пиксели",
       h1After: "",
@@ -379,7 +379,8 @@ export const ru: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro: "Переводите дюймы в пиксели с выбранным значением PPI/DPI.",
+      intro:
+        "Чтобы перевести дюймы в пиксели, умножьте размер в дюймах на выбранное разрешение. При 300 DPI/PPI 1 дюйм равен 300 пикселям, при 96 DPI/PPI — 96 пикселям. Правильный результат зависит от значения DPI/PPI, которое вы используете.",
       pixelsPerInch: {
         heading: "Сколько пикселей в одном дюйме?",
         intro:

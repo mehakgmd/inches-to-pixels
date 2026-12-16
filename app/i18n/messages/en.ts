@@ -110,8 +110,8 @@ const ui = {
     highlight: "Questions",
   },
   hero: {
-    badge: "The Fine Art of Digital Scale",
-    badgeRule: "1 IN = 96 PX",
+    badge: "Free Pixel Size Calculator",
+    badgeRule: "Screen & Print",
     h1Before: "Inches to ",
     h1Highlight: "Pixels",
     h1After: " Converter",
@@ -420,7 +420,8 @@ const content = {
   },
   // Content: Content/Home Page Content (1).docx
   home: {
-    intro: "Convert inches to pixels using your chosen PPI/DPI.",
+    intro:
+      "Convert inches to pixels by multiplying the measurement in inches by your chosen resolution. At 300 DPI/PPI, 1 inch equals 300 pixels; at 96 DPI/PPI, it equals 96 pixels. The correct result depends on the DPI/PPI value you use.",
     pixelsPerInch: {
       heading: "How many pixels are in an inch?",
       intro:

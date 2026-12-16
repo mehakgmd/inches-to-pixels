@@ -73,8 +73,8 @@ export const it: Messages = {
     },
     faq: { eyebrow: "FAQ", title: "Domande", highlight: "frequenti" },
     hero: {
-      badge: "L’arte della scala digitale",
-      badgeRule: "1 POLL = 96 PX",
+      badge: "Calcolatore di pixel gratuito",
+      badgeRule: "Schermo e stampa",
       h1Before: "Convertitore da pollici a ",
       h1Highlight: "pixel",
       h1After: "",
@@ -379,7 +379,8 @@ export const it: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro: "Converti i pollici in pixel con il PPI/DPI che preferisci.",
+      intro:
+        "Converti i pollici in pixel moltiplicando la misura in pollici per la risoluzione scelta. A 300 DPI/PPI, 1 pollice corrisponde a 300 pixel; a 96 DPI/PPI, corrisponde a 96 pixel. Il risultato corretto dipende dal valore DPI/PPI che usi.",
       pixelsPerInch: {
         heading: "Quanti pixel ci sono in un pollice?",
         intro:

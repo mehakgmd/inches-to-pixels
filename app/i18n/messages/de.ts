@@ -73,8 +73,8 @@ export const de: Messages = {
     },
     faq: { eyebrow: "FAQ", title: "Häufige", highlight: "Fragen" },
     hero: {
-      badge: "Die Kunst des digitalen Maßstabs",
-      badgeRule: "1 ZOLL = 96 PX",
+      badge: "Kostenloser Pixelrechner",
+      badgeRule: "Bildschirm & Druck",
       h1Before: "Zoll-in-",
       h1Highlight: "Pixel",
       h1After: "-Umrechner",
@@ -379,7 +379,8 @@ export const de: Messages = {
     },
     // Content: Content/Home Page Content (1).docx
     home: {
-      intro: "Rechnen Sie Zoll in Pixel um – mit dem PPI/DPI-Wert Ihrer Wahl.",
+      intro:
+        "Rechnen Sie Zoll in Pixel um, indem Sie das Maß in Zoll mit der gewählten Auflösung multiplizieren. Bei 300 DPI/PPI entspricht 1 Zoll 300 Pixeln, bei 96 DPI/PPI 96 Pixeln. Das richtige Ergebnis hängt vom verwendeten DPI/PPI-Wert ab.",
       pixelsPerInch: {
         heading: "Wie viele Pixel hat ein Zoll?",
         intro:
